@@ -6,10 +6,43 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColor" content="#f6f8f7">
 <script>
-(function(){var th="light";try{var saved=localStorage.getItem("petropars-theme");
-if(saved==="dark"||saved==="light"){th=saved;}
+(function(){
+var root=document.documentElement;
+/* theme: saved choice, else system preference */
+var th="light";try{var savedTheme=localStorage.getItem("petropars-theme");
+if(savedTheme==="dark"||savedTheme==="light"){th=savedTheme;}
 else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){th="dark";}}catch(e){}
-document.documentElement.setAttribute("data-theme",th);})();
+root.setAttribute("data-theme",th);
+/* language, resolved before first paint so there is no flash of the wrong
+   language or direction. Priority: ?lang= link > saved manual choice >
+   browser language preferences > English (default for foreign buyers). */
+var SUPPORTED={fa:1,en:1,ar:1,tr:1,hi:1};
+function normLang(v){
+  if(!v)return null;
+  var primary=String(v).toLowerCase().replace(/_/g,"-").split("-")[0];
+  return SUPPORTED[primary]?primary:null;
+}
+var chosen=null,fromUrl=false;
+try{chosen=normLang(new URLSearchParams(window.location.search).get("lang"));if(chosen)fromUrl=true;}catch(e){}
+if(!chosen){try{chosen=normLang(localStorage.getItem("petropars-lang"));}catch(e){}}
+if(!chosen){
+  var prefs=[];
+  try{prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language];}catch(e){}
+  for(var i=0;i<prefs.length;i++){chosen=normLang(prefs[i]);if(chosen)break;}
+  if(!chosen)chosen="en";
+}
+if(fromUrl){try{localStorage.setItem("petropars-lang",chosen);}catch(e){}}
+root.lang=chosen;
+root.dir=(chosen==="fa"||chosen==="ar")?"rtl":"ltr";
+root.setAttribute("data-lang",chosen);
+/* Static markup ships in Persian; hold paint until the main script has
+   rendered the detected language (with a safety timeout so the page can
+   never stay blank). */
+if(chosen!=="fa"){
+  root.classList.add("i18n-pending");
+  setTimeout(function(){root.classList.remove("i18n-pending");},2500);
+}
+})();
 </script>
 <title>Recycled Base Oil Manufacturer in Iran | Petro Pars Diyako Sanat</title>
 <meta name="description" content="Manufacturer of recycled, re-refined base oil SN150, SN180, SN350 and SN500 in Eshtehard, Iran. Bulk export, full documents, SGS/Bureau Veritas inspection.">
@@ -17,6 +50,11 @@ document.documentElement.setAttribute("data-theme",th);})();
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://petroparsdiyakosanat.loc.cc/">
 <link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/">
+<link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa">
+<link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar">
+<link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr">
+<link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Petro Pars Diyako Sanat">
 <meta property="og:title" content="Recycled Base Oil Manufacturer in Iran | Petro Pars Diyako Sanat">
@@ -94,6 +132,7 @@ document.documentElement.setAttribute("data-theme",th);})();
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.i18n-pending body{visibility:hidden}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:"Vazirmatn","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -435,8 +474,9 @@ header{box-shadow:0 1px 0 rgba(6,63,61,.04)}
 .rv.in{opacity:1;transform:none}
 @media print{.rv{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){.hero-in{animation:none}.rv{opacity:1;transform:none;transition:none}}
-@media (max-width:1600px){.head-in{width:min(1500px,calc(100% - 28px));gap:8px;flex-wrap:nowrap}nav.main{gap:0;flex-wrap:nowrap}nav.main a{padding:8px 4px;font-size:13px}.langs{padding:3px}.langs button{min-width:36px;padding:6px 6px;font-size:12.5px}.theme-toggle{padding:8px 11px;font-size:13px;white-space:nowrap}.head-panel{padding:9px 13px;white-space:nowrap}.brand{gap:9px}.brand-mark{width:42px;height:42px}.brand b{font-size:16px;white-space:nowrap}.brand .brand-text span{display:none}}
-@media (max-width:1120px){.head-in{flex-wrap:wrap}}
+@media (max-width:1600px){.head-in{width:min(1500px,calc(100% - 28px));gap:6px;flex-wrap:nowrap}nav.main{gap:0;flex-wrap:nowrap}nav.main a{padding:8px 3px;font-size:12.5px}.langs{padding:3px}.langs button{min-width:32px;padding:6px 5px;font-size:12px}.theme-toggle{padding:8px 9px;font-size:12.5px;white-space:nowrap}.head-panel{padding:9px 11px;white-space:nowrap}.brand{gap:8px}.brand-mark{width:42px;height:42px}.brand b{font-size:15.5px;white-space:nowrap}.brand .brand-text span{display:none}}
+/* Wrap the header before longer LTR labels (en/tr) can overflow. */
+@media (max-width:1240px){.head-in{flex-wrap:wrap}}
 @media (max-width:560px){.theme-toggle{order:2;padding:8px 13px}.head-panel{order:2}}
 /* ===== remaining upgrade: animated droplet, grade colors, trust, speed/mobile ===== */
 body{overflow-x:clip}
@@ -1501,8 +1541,10 @@ faqsExtra:[["शिपमेंट आयतन व पैकेजिंग स
 };
 function x(){return X[lang];}
 
-/* ============ STATE (in-memory only) ============ */
-var lang="fa", curGrade="SN150", guideApp=null, guideDuty=null;
+/* ============ STATE ============ */
+/* Initial language was resolved in <head> (?lang > saved > browser > en). */
+var lang=({fa:1,en:1,ar:1,tr:1,hi:1}[document.documentElement.lang]?document.documentElement.lang:"fa");
+var curGrade="SN150", guideApp=null, guideDuty=null;
 var calcGrade="SN500", calcTons=100, mapDest="me";
 var account=null, user=null, myRequests=[], panelTab="register", dashTab="inquiry", pendingGrade=null, lastMessage="";
 
@@ -1545,6 +1587,7 @@ function renderStatic(){
   var d=t();
   document.documentElement.lang=lang;
   document.documentElement.dir=d.dir;
+  document.documentElement.setAttribute("data-lang",lang);
   document.querySelectorAll("[data-i18n]").forEach(function(el){
     var k=el.getAttribute("data-i18n");
     if(d[k]!=null) el.textContent=d[k];
@@ -1553,7 +1596,9 @@ function renderStatic(){
   $("#aboutImg").alt=d.aboutImgAlt;
   $("#exportImg").alt=d.exportImgAlt;
 document.querySelectorAll(".langs button").forEach(function(b){
-    b.classList.toggle("on",b.getAttribute("data-lang")===lang);
+    var on=b.getAttribute("data-lang")===lang;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
   });
   $("#heroChips").innerHTML=d.chips.map(function(c){
     return '<div class="chip"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>';
@@ -1590,6 +1635,7 @@ document.querySelectorAll(".langs button").forEach(function(b){
   $("#calcKicker").textContent=x().calcKicker;$("#calcTitle").textContent=x().calcTitle;$("#calcLead").textContent=x().calcLead;
   $("#floatWaLabel").textContent=x().floatWa;$("#floatTgLabel").textContent=x().floatTg;
   $("#floatWa").setAttribute("aria-label",x().floatWa);$("#floatTg").setAttribute("aria-label",x().floatTg);
+  document.documentElement.classList.remove("i18n-pending");
 }
 
 function renderProducts(){
@@ -2229,7 +2275,12 @@ $("#themeToggle").addEventListener("click",function(){
   setTheme(curTheme()==="dark"?"light":"dark",true);
 });
 document.querySelectorAll(".langs button").forEach(function(b){
-  b.addEventListener("click",function(){lang=b.getAttribute("data-lang");renderStatic();});
+  b.addEventListener("click",function(){
+    lang=b.getAttribute("data-lang");
+    /* A manual choice always wins over auto-detection on later visits. */
+    try{localStorage.setItem("petropars-lang",lang);}catch(e){}
+    renderStatic();
+  });
 });
 renderStatic();
 </script>
