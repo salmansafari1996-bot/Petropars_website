@@ -985,26 +985,69 @@ html[data-view="mobile"] .toast{max-width:min(440px,calc(100vw - 40px))}
   html[data-view="desktop"] .float-btn{width:56px;height:56px}
   html[data-view="desktop"] .float-btn svg{width:28px;height:28px;margin:0 14px}
 }
+/* ===== automatic device fit: header/hero corrections per real width =====
+   Auto mode is the norm; these rules only stop the header orphaning a
+   button row (or the hero droplet covering the tag) at widths the
+   earlier breakpoints did not cover. Nothing else changes. */
+html{overflow-x:clip}
+/* Large monitors: widen the header row so brand, nav, languages and the
+   three buttons stay on one line instead of wrapping at 1920px. */
+@media (min-width:1601px){
+  .head-in{width:min(1720px,calc(100% - 48px));gap:8px}
+  .brand b{font-size:16.5px}
+  nav.main{gap:2px;flex-wrap:nowrap}
+  nav.main a{padding:8px 5px;font-size:13px}
+  .langs{padding:3px}
+  .langs button{min-width:34px;padding:6px 7px;font-size:12.5px}
+  .theme-toggle,.view-toggle{padding:8px 11px;font-size:13px}
+  .head-panel{padding:9px 14px;font-size:15px}
+}
+/* Tablets: two balanced header rows (brand + menu/theme/view, then
+   languages + panel) instead of the menu button orphaned on its own. */
+@media (min-width:561px) and (max-width:1020px){
+  .menu-btn,.theme-toggle,.view-toggle{order:1}
+  .langs,.head-panel{order:2}
+  /* When the panel button wraps to the second row it stretches across
+     it as a deliberate CTA bar instead of sitting orphaned. */
+  .head-panel{flex:1 1 auto}
+}
+/* Small phones: view + menu + panel share one row in every language,
+   so the sticky header stays three rows, never four. */
+@media (max-width:430px){
+  .head-in{gap:6px}
+  .view-toggle,.menu-btn{padding:8px 8px;font-size:13px}
+  .head-panel{flex:1 1 auto;padding:9px 8px;font-size:13.5px}
+}
+/* Phones: the droplet sits beside the headline (which already reserves
+   room for it), clear of the hero tag above. */
+@media (max-width:640px){
+  .hero-drop{top:118px}
+}
 @media print{
   html{zoom:1!important}
   html[data-view="mobile"] body{width:auto;margin-inline:0;box-shadow:none}
 }
 </style>
 <script>
-/* Display mode, resolved before first paint: saved choice, else auto.
-   Desktop on a phone = a 1280px layout viewport scaled to fit.
-   Mobile on a big screen = every max-width rule replayed under
+/* Display mode, resolved before first paint: ALWAYS auto on a fresh
+   load, so the layout takes the visitor's real device dimensions —
+   phone layout on a phone, full layout on Windows/desktop, tablet in
+   between (the responsive rules below key off the actual width).
+   The header button can still force mobile/desktop, but only for that
+   visit: nothing is saved, any legacy saved choice is deleted here so
+   it can never lock the site to the wrong dimensions, and a reload
+   returns to auto. data-device records the detected class and is kept
+   current live by the main script (resize / rotation).
+   Forced desktop on a phone = a 1280px layout viewport scaled to fit.
+   Forced mobile on a big screen = every max-width rule replayed under
    html[data-view="mobile"] (inserted before the site stylesheet so the
    hand-written mobile corrections there win on equal specificity). */
 (function(){
-var root=document.documentElement,mode="auto";
-try{mode=localStorage.getItem("petropars-view")||"auto";}catch(e){}
-if(mode!=="mobile"&&mode!=="desktop")mode="auto";
-root.setAttribute("data-view",mode);
-if(mode==="desktop"){
-  var meta=document.getElementById("viewportMeta");
-  if(meta)meta.setAttribute("content","width=1280, viewport-fit=cover");
-}
+var root=document.documentElement;
+try{localStorage.removeItem("petropars-view");}catch(e){}
+root.setAttribute("data-view","auto");
+var w=window.innerWidth||0;
+root.setAttribute("data-device",w<=640?"mobile":(w<=1024?"tablet":"desktop"));
 try{
   var sheet=document.getElementById("siteStyle").sheet,out=[];
   var addRule=function(rule){
@@ -2742,11 +2785,18 @@ $("#themeToggle").addEventListener("click",function(){
 });
 
 /* ===== display mode: auto -> mobile -> desktop -> auto =====
-   The choice is saved and restored before first paint by the head script.
-   Desktop: a 1280px viewport on phones; on a narrow desktop window the
-   viewport tag is ignored, so zoom scales a 1280px layout to fit instead
-   (checked after two frames, once a phone has applied the viewport tag
-   and reports innerWidth 1280, so it never gets zoomed twice). */
+   Auto is the default on every fresh load (head script): the layout
+   follows the visitor's real device width, live — CSS breakpoints do
+   the reflow on resize/rotation, syncDevice() below keeps the detected
+   device class and header height current and closes the tablet/phone
+   menu when the width crosses into desktop. A manual tap on the button
+   applies only to this visit and is never saved, so a reload always
+   returns to auto on the device's own dimensions.
+   Forced desktop: a 1280px viewport on phones; on a narrow desktop
+   window the viewport tag is ignored, so zoom scales a 1280px layout
+   to fit instead (checked after two frames, once a phone has applied
+   the viewport tag and reports innerWidth 1280, so it never gets
+   zoomed twice). */
 var VIEW_MODES=["auto","mobile","desktop"];
 var VIEW_I18N={
   fa:{auto:"خودکار",mobile:"موبایل",desktop:"دسکتاپ",mode:"حالت نمایش",next:"حالت بعدی"},
@@ -2790,14 +2840,19 @@ function scheduleDesktopZoom(){
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     if(viewMode!=="desktop")return;
     var root=document.documentElement;
-    var cur=parseFloat(root.style.zoom)||1;
-    var base=window.innerWidth*cur;
+    /* Measure unzoomed: innerWidth is the real window width, so any
+       zoom already applied must come off first — otherwise resizing a
+       narrow window would shrink the layout a second time. On a phone
+       the 1280px viewport tag has applied by now, innerWidth reads
+       1280 and no zoom is set. */
+    root.style.zoom="";
+    var base=window.innerWidth;
     root.style.zoom=base<1279?String(base/1280):"";
     updateHeadH();
     restoreViewRatio();
   });});
 }
-function applyView(save){
+function applyView(){
   var root=document.documentElement;
   root.setAttribute("data-view",viewMode);
   var meta=document.getElementById("viewportMeta");
@@ -2808,19 +2863,54 @@ function applyView(save){
   else{root.style.zoom="";restoreViewRatio();}
   closeMenu();
   paintViewBtn();
-  if(save){try{localStorage.setItem("petropars-view",viewMode);}catch(e){}}
-  requestAnimationFrame(updateHeadH);
+  /* Manual choice is for this visit only — never saved. */
+  try{localStorage.removeItem("petropars-view");}catch(e){}
+  requestAnimationFrame(function(){updateHeadH();syncDevice();});
 }
 $("#viewToggle").addEventListener("click",function(){
   var max=document.documentElement.scrollHeight-window.innerHeight;
   pendingViewRatio=max>0?window.scrollY/max:0;
   viewMode=VIEW_MODES[(VIEW_MODES.indexOf(viewMode)+1)%VIEW_MODES.length];
-  applyView(true);
+  applyView();
 });
-window.addEventListener("resize",function(){
+/* Live device detection: classify by the real current width (the CSS
+   breakpoints reflow the layout in the same frame). Skipped while
+   desktop is forced, when innerWidth reports the 1280px layout
+   viewport rather than the device. Crossing into desktop width
+   closes the phone/tablet menu so it cannot linger open. */
+var lastNarrow=null;
+function syncDevice(){
+  if(viewMode!=="desktop"){
+    var w=window.innerWidth||0;
+    var device=w<=640?"mobile":(w<=1024?"tablet":"desktop");
+    var root=document.documentElement;
+    if(root.getAttribute("data-device")!==device)root.setAttribute("data-device",device);
+    var narrow=w<=1020;
+    if(lastNarrow===true&&!narrow)closeMenu();
+    lastNarrow=narrow;
+  }
   updateHeadH();
+}
+window.addEventListener("resize",function(){
+  syncDevice();
   if(viewMode==="desktop")scheduleDesktopZoom();
 });
+window.addEventListener("orientationchange",function(){
+  /* Dimensions settle a beat after rotation on some phones. */
+  requestAnimationFrame(syncDevice);
+  setTimeout(syncDevice,80);
+  setTimeout(syncDevice,300);
+});
+if(window.visualViewport&&window.visualViewport.addEventListener){
+  window.visualViewport.addEventListener("resize",syncDevice);
+}
+if(window.matchMedia){
+  ["(max-width:640px)","(max-width:820px)","(max-width:1020px)"].forEach(function(q){
+    var mq=window.matchMedia(q);
+    if(mq.addEventListener)mq.addEventListener("change",syncDevice);
+    else if(mq.addListener)mq.addListener(syncDevice);
+  });
+}
 if("ResizeObserver" in window){
   new ResizeObserver(updateHeadH).observe(document.querySelector("header"));
 }
@@ -2869,8 +2959,8 @@ document.addEventListener("keydown",function(ev){
   v.addEventListener("error",function(){b.classList.add("hide");},true);
 })();
 renderStatic();
-applyView(false);
-updateHeadH();
+applyView();
+syncDevice();
 </script>
 </body>
 </html>
