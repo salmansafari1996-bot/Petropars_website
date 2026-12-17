@@ -596,6 +596,17 @@ body{overflow-x:clip}
 .catalog-card p{margin:0;color:#c9dedb;max-width:520px}
 [data-theme="dark"] .catalog-card p{color:#d8c9a8}
 .catalog-card .btn{margin-inline-start:auto}
+.catalog-contact{margin-top:14px!important;font-size:15px;font-weight:700;color:#ffd9a0!important;display:flex;flex-wrap:wrap;gap:6px 18px}
+.catalog-contact a{white-space:nowrap}
+.catalog-contact a:hover{text-decoration:underline}
+.contact-row>div{min-width:0}
+.contact-row b{overflow-wrap:anywhere}
+@media (max-width:560px){
+  .contact-card{padding:26px 22px}
+  .contact-row{gap:12px}
+  .contact-row .ic{width:44px;height:44px}
+  .contact-row b{font-size:15.5px;white-space:nowrap}
+}
 .float-btns{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;display:flex;flex-direction:column;gap:12px}
 .float-btn{display:flex;align-items:center;gap:0;width:56px;height:56px;border-radius:999px;color:#fff;box-shadow:0 16px 34px -12px rgba(0,0,0,.55);overflow:hidden;transition:width .28s ease;white-space:nowrap}
 .float-btn svg{width:28px;height:28px;flex:none;margin:0 14px}
@@ -1978,8 +1989,11 @@ function renderMap(){
 
 /* ============ CATALOG (client-side PDF) ============ */
 function renderCatalog(){
-  var e=x();
-  $("#catalogCard").innerHTML='<div><h3>'+esc(e.catalogTitle)+'</h3><p>'+esc(e.catalogText)+'</p></div>'+
+  var d=t(),e=x();
+  $("#catalogCard").innerHTML='<div><h3>'+esc(e.catalogTitle)+'</h3><p>'+esc(e.catalogText)+'</p>'+
+    '<p class="catalog-contact"><span>'+esc(d.managerRole)+': '+esc(d.managerName)+'</span>'+
+    '<a class="ltr" href="tel:+989029090743">+98 902 909 0743</a>'+
+    '<a class="ltr" href="mailto:salmansafari1996@gmail.com">salmansafari1996@gmail.com</a></p></div>'+
     '<button type="button" class="btn btn-amber" id="catalogBtn">'+esc(e.catalogBtn)+'</button>';
   $("#catalogBtn").addEventListener("click",function(){downloadCatalog();});
 }
@@ -2041,30 +2055,122 @@ function drawCatalogPage(page){
       y+=16;
     });
   }else{
-    var y2=text(e.catServices,400,44,"#063f3d",900);
-    d.services.forEach(function(sv){
-      y2=text("• "+sv[1],y2+14,34,"#12211f",800);
-      y2=text(sv[2],y2+2,30,"#4d625f",500);
-    });
-    y2=text(e.catPack,y2+40,44,"#063f3d",900);
-    y2=text(d.packs.map(function(p){return p[1];}).join(" · "),y2+16,34,"#12211f",800);
-    y2=text(d.bulkNote,y2+8,30,"#4d625f",500);
-    y2=text(e.catExport,y2+40,44,"#063f3d",900);
+    /* Page 3: services / packaging / export, with the contact card anchored
+       above the footer so it can never overflow or be cut off. The upper
+       block is measured first and scaled down if a language wraps longer. */
+    var innerW=W-2*M,footerTop=H-86;
+    var contactRows=[
+      [d.managerRole,d.managerName,false],
+      [d.phoneLabel,"+98 902 909 0743",true],
+      [d.emailLabel,"salmansafari1996@gmail.com",true],
+      ["WhatsApp","wa.me/989029090743",true],
+      ["Telegram","t.me/EhsanRaptorbot",true],
+      ["YouTube","youtube.com/@petroparsdiyakosanat",true],
+      [d.factoryLabel,d.factoryVal,false]
+    ];
+    var rowStep=53,cardH=56+(contactRows.length-1)*rowStep+32;
+    var cardBottom=footerTop-36,cardTop=cardBottom-cardH;
+    var contactTitleY=cardTop-24;              /* baseline of contact heading */
+    var upperLimit=contactTitleY-56;           /* upper block must end above this */
+    function linesOf(str,size,weight,maxW){
+      ctx.font=font(size,weight);return wrapLines(ctx,str,maxW);
+    }
+    function upperHeight(s){
+      var colW=(innerW-36)/2,h=0,i,rowH,cellH;
+      h+=56*s;                                  /* services heading */
+      for(i=0;i<d.services.length;i+=2){
+        rowH=0;
+        [d.services[i],d.services[i+1]].forEach(function(sv){
+          if(!sv)return;
+          cellH=linesOf(sv[1],27*s,800,colW-26).length*36*s
+               +linesOf(sv[2],24*s,500,colW-26).length*34*s;
+          if(cellH>rowH)rowH=cellH;
+        });
+        h+=rowH+16*s;
+      }
+      h+=84*s;                                  /* packaging heading */
+      h+=linesOf(d.packs.map(function(p){return p[1];}).join(" · "),28*s,800,innerW).length*38*s;
+      h+=linesOf(d.bulkNote,25*s,500,innerW).length*36*s;
+      h+=84*s;                                  /* export heading */
+      d.regions.forEach(function(r){
+        h+=linesOf(r[1]+" — "+r[2],25*s,600,innerW-26).length*36*s+8*s;
+      });
+      return h;
+    }
+    var s=1,scales=[1,.95,.9,.85,.8];
+    for(var si=0;si<scales.length;si++){s=scales[si];if(384+upperHeight(s)<=upperLimit)break;}
+    function secTitle(str,y){
+      ctx.fillStyle="#e8a33d";
+      ctx.fillRect(rtl?W-M-6:M,y-30*s,6,38*s);
+      ctx.font=font(38*s,900);ctx.fillStyle="#063f3d";ctx.textAlign=align;
+      ctx.direction=rtl?"rtl":"ltr";
+      ctx.fillText(str,rtl?W-M-20:M+20,y);
+      return y+56*s;
+    }
+    function blockText(str,x,y,size,weight,color,maxW,lh){
+      ctx.font=font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;
+      ctx.direction=rtl?"rtl":"ltr";
+      var ls=wrapLines(ctx,str,maxW);
+      ls.forEach(function(l,i){ctx.fillText(l,x,y+i*lh);});
+      return ls.length*lh;
+    }
+    var y=384;
+    y=secTitle(e.catServices,y);
+    var colW=(innerW-36)/2;
+    for(var i=0;i<d.services.length;i+=2){
+      var rowH=0;
+      [d.services[i],d.services[i+1]].forEach(function(sv,col){
+        if(!sv)return;
+        var cellLeft=rtl?W-M-colW-col*(colW+36):M+col*(colW+36);
+        var tx=rtl?cellLeft+colW-26:cellLeft+26;
+        ctx.beginPath();ctx.arc(rtl?cellLeft+colW-7:cellLeft+7,y-9*s,6*s,0,Math.PI*2);
+        ctx.fillStyle="#e8a33d";ctx.fill();
+        var th=blockText(sv[1],tx,y,27*s,800,"#12211f",colW-26,36*s);
+        var dh=blockText(sv[2],tx,y+th+2*s,24*s,500,"#4d625f",colW-26,34*s);
+        if(th+dh>rowH)rowH=th+dh;
+      });
+      y+=rowH+16*s;
+    }
+    y=secTitle(e.catPack,y+28*s);
+    y+=blockText(d.packs.map(function(p){return p[1];}).join(" · "),startX,y,28*s,800,"#12211f",innerW,38*s);
+    y+=blockText(d.bulkNote,startX,y+2*s,25*s,500,"#4d625f",innerW,36*s);
+    y=secTitle(e.catExport,y+28*s);
     d.regions.forEach(function(r){
-      y2=text("• "+r[1]+" — "+r[2],y2+14,31,"#33413f",600);
+      ctx.beginPath();ctx.arc(rtl?W-M-7:M+7,y-9*s,6*s,0,Math.PI*2);
+      ctx.fillStyle="#e8a33d";ctx.fill();
+      y+=blockText(r[1]+" — "+r[2],rtl?W-M-26:M+26,y,25*s,600,"#33413f",innerW-26,36*s)+8*s;
     });
-    y2=text(e.catContact,y2+44,44,"#063f3d",900);
-    ctx.fillStyle="#fdf6ea";ctx.fillRect(M,y2-10,W-2*M,330);
-    var cy=y2+58;
-    cy=text(d.managerRole+": "+d.managerName,cy,34,"#12211f",800);
-    ctx.direction="ltr";ctx.textAlign=align;ctx.font=font(34,800);ctx.fillStyle="#12211f";
-    ctx.fillText(d.phoneLabel+": +98 902 909 0743",startX,cy);cy+=56;
-    ctx.fillText(d.emailLabel+": salmansafari1996@gmail.com",startX,cy);cy+=56;
-    ctx.fillText("WhatsApp: wa.me/989029090743",startX,cy);cy+=56;
-    ctx.fillText("Telegram: t.me/EhsanRaptorbot",startX,cy);cy+=56;
-    ctx.fillText("YouTube: youtube.com/@petroparsdiyakosanat",startX,cy);
-    ctx.direction=rtl?"rtl":"ltr";
-    text(d.factoryLabel+": "+d.factoryVal,cy+58,32,"#33413f",700);
+    /* contact heading + card (fixed position above the footer) */
+    secTitle(e.catContact,contactTitleY);
+    var r=22;
+    ctx.beginPath();
+    ctx.moveTo(M+r,cardTop);ctx.lineTo(W-M-r,cardTop);ctx.arcTo(W-M,cardTop,W-M,cardTop+r,r);
+    ctx.lineTo(W-M,cardBottom-r);ctx.arcTo(W-M,cardBottom,W-M-r,cardBottom,r);
+    ctx.lineTo(M+r,cardBottom);ctx.arcTo(M,cardBottom,M,cardBottom-r,r);
+    ctx.lineTo(M,cardTop+r);ctx.arcTo(M,cardTop,M+r,cardTop,r);ctx.closePath();
+    ctx.fillStyle="#fdf6ea";ctx.fill();
+    ctx.strokeStyle="#e8c07a";ctx.lineWidth=2;ctx.stroke();
+    var pad=38,labelX=rtl?W-M-pad:M+pad,valueX=rtl?M+pad:W-M-pad;
+    contactRows.forEach(function(row,idx){
+      var cy=cardTop+56+idx*rowStep;
+      if(idx>0){
+        ctx.strokeStyle="#f0dcb4";ctx.lineWidth=1.5;ctx.beginPath();
+        ctx.moveTo(M+pad,cy-rowStep+15);ctx.lineTo(W-M-pad,cy-rowStep+15);ctx.stroke();
+      }
+      ctx.direction=rtl?"rtl":"ltr";ctx.textAlign=align;
+      ctx.font=font(27,800);ctx.fillStyle="#8a5a10";
+      ctx.fillText(row[0],labelX,cy);
+      var labelW=ctx.measureText(row[0]).width;
+      var vSize=29,avail=innerW-2*pad-labelW-36;
+      ctx.font=font(vSize,800);
+      while(ctx.measureText(row[1]).width>avail&&vSize>20){vSize--;ctx.font=font(vSize,800);}
+      /* LTR-isolate phone / email / links so they never render reversed */
+      ctx.direction=row[2]?"ltr":(rtl?"rtl":"ltr");
+      ctx.textAlign=rtl?"left":"right";
+      ctx.fillStyle="#12211f";
+      ctx.fillText(row[1],valueX,cy);
+      ctx.direction=rtl?"rtl":"ltr";
+    });
   }
   ctx.fillStyle="#063f3d";ctx.fillRect(0,H-86,W,86);
   ctx.font=font(26,700);ctx.fillStyle="#ffffff";ctx.textAlign="center";
