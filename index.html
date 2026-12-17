@@ -472,6 +472,102 @@ body{overflow-x:clip}
   .hero-bg img,.hero-drop svg,.drop-shine,.drop-ring,.drop-mini{animation:none!important}
 }
 
+
+/* ===== calculator / comparison / map / catalog / floating ===== */
+.compare-box{margin-top:44px}
+.compare-box h3{font-size:clamp(22px,3vw,30px);margin:0 0 8px;color:var(--teal-900)}
+[data-theme="dark"] .compare-box h3{color:#e8c07a}
+.compare-box>p{color:var(--muted);margin:0 0 20px}
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.cmp-row{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row>div{padding:15px 18px;border-inline-end:1px solid var(--line);min-width:0}
+.cmp-row>div:last-child{border-inline-end:0}
+.cmp-head{background:var(--bg-soft);font-weight:900;font-size:18px}
+.cmp-head .gname{color:var(--grade)}
+.cmp-prop{font-weight:800;color:var(--muted)}
+.cmp-val{font-weight:900;color:var(--teal-900);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[data-theme="dark"] .cmp-val{color:#eec987}
+.cmp-coa{color:var(--amber-600);font-weight:800;font-size:14px}
+.cmp-row:nth-child(even):not(.cmp-head){background:color-mix(in srgb,var(--bg-soft) 55%,var(--card))}
+.calc-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:38px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:28px}
+.calc-label{font-weight:900;font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.tons-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.tons-row .pills{flex:1}
+.tons-input{flex:1 1 150px;min-width:130px}
+.tons-input input{width:100%;height:100%;min-height:52px;border:2px solid var(--line);border-radius:999px;padding:11px 20px;background:var(--bg);font-size:18px;font-weight:900;text-align:center;outline:none}
+.tons-input input:focus{border-color:var(--teal-500)}
+.calc-vol{display:flex;gap:22px;flex-wrap:wrap;align-items:center;background:linear-gradient(150deg,var(--teal-900),var(--teal-950));color:#fff;border-radius:20px;padding:26px 30px;margin-bottom:18px}
+[data-theme="dark"] .calc-vol{background:linear-gradient(160deg,#1a150d,#050505);border:1px solid #57451f}
+.calc-vol .big{font-size:clamp(30px,4.6vw,46px);font-weight:900;line-height:1.25;color:var(--amber)}
+.calc-vol small{display:block;color:#c9dedb;font-weight:700;font-size:14px}
+[data-theme="dark"] .calc-vol small{color:#d8c9a8}
+.calc-vol .vol-meta{margin-inline-start:auto;text-align:end;font-weight:800;color:#dcecea}
+.calc-packs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.calc-pack{border:1px solid var(--line);border-top:4px solid var(--amber);background:var(--bg);border-radius:18px;padding:22px 18px;text-align:center}
+.calc-pack .ic{width:50px;height:50px;margin:0 auto 10px;border-radius:15px;background:var(--bg-warm);display:grid;place-items:center}
+.calc-pack .ic svg{width:26px;height:26px;stroke:var(--amber-600)}
+.calc-pack b.pack-name{display:block;font-size:16px}
+.calc-pack .count{font-size:38px;font-weight:900;line-height:1.3;color:var(--teal-900)}
+[data-theme="dark"] .calc-pack .count{color:#eec987}
+.calc-pack span{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.calc-note{margin:20px 0 0;background:var(--bg-warm);border:1px solid #f0dcb4;border-radius:14px;padding:15px 19px;font-weight:700;font-size:14.5px}
+[data-theme="dark"] .calc-note{border-color:#57451f}
+.map-box{background:linear-gradient(160deg,var(--teal-950),var(--teal-900));border-radius:26px;padding:30px;box-shadow:var(--shadow);color:#fff;margin-top:26px}
+[data-theme="dark"] .map-box{background:linear-gradient(160deg,#1a150d,#050505);border:1px solid #57451f}
+.map-box h3{margin:0 0 6px;font-size:clamp(21px,3vw,28px)}
+.map-box>p{margin:0 0 16px;color:#c9dedb}
+[data-theme="dark"] .map-box>p{color:#d8c9a8}
+.map-svg{width:100%;height:auto;display:block}
+.map-land{fill:rgba(255,255,255,.13);stroke:rgba(255,255,255,.28);stroke-width:1.4}
+.map-route{fill:none;stroke:rgba(255,217,138,.4);stroke-width:2.2;stroke-dasharray:7 7;transition:stroke .25s ease,opacity .25s ease}
+.map-route.on{stroke:var(--amber);stroke-width:3.4;stroke-dasharray:9 6;animation:routeDash 1.1s linear infinite}
+@keyframes routeDash{to{stroke-dashoffset:-30}}
+.map-pin{cursor:pointer}
+.map-pin circle.core{fill:#ffd98a;stroke:#7a4d05;stroke-width:1.6}
+.map-pin circle.halo{fill:rgba(232,163,61,.28);animation:pinPulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pinPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.map-pin text{fill:#fff;font-size:16px;font-weight:800;paint-order:stroke;stroke:rgba(4,46,44,.85);stroke-width:4px}
+.map-origin circle.core{fill:var(--amber);stroke:#fff;stroke-width:2.4}
+.map-dests{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.map-dests button{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;min-height:46px}
+.map-dests button.on{background:var(--amber);border-color:var(--amber);color:#2b1a02}
+.map-info{margin-top:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:17px 21px;font-weight:600;color:#e6f0ee}
+[data-theme="dark"] .map-info{color:#eadfc6}
+.map-info b{color:#ffd98a}
+.catalog-card{margin-top:26px;max-width:860px;background:linear-gradient(150deg,var(--teal-900),var(--teal-950));color:#fff;border-radius:22px;padding:30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+[data-theme="dark"] .catalog-card{background:linear-gradient(160deg,#1a150d,#050505);border:1px solid #57451f}
+.catalog-card h3{margin:0 0 6px;font-size:22px}
+.catalog-card p{margin:0;color:#c9dedb;max-width:520px}
+[data-theme="dark"] .catalog-card p{color:#d8c9a8}
+.catalog-card .btn{margin-inline-start:auto}
+.float-btns{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;display:flex;flex-direction:column;gap:12px}
+.float-btn{display:flex;align-items:center;gap:0;width:56px;height:56px;border-radius:999px;color:#fff;box-shadow:0 16px 34px -12px rgba(0,0,0,.55);overflow:hidden;transition:width .28s ease;white-space:nowrap}
+.float-btn svg{width:28px;height:28px;flex:none;margin:0 14px}
+.float-btn span{font-weight:800;font-size:15px;opacity:0;transition:opacity .2s ease;padding-inline-end:18px}
+.float-wa{background:#1faa55}.float-tg{background:#229ed9}
+@media (hover:hover){.float-btn:hover{width:196px}.float-btn:hover span{opacity:1}}
+.toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:900px){.calc-packs{grid-template-columns:repeat(2,1fr)}.calc-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .calc-card{padding:26px 20px}.map-box{padding:22px 14px}
+  .tons-row{flex-direction:column}.tons-row .pills{display:grid;grid-template-columns:repeat(4,1fr)}
+  .tons-row .pills button{padding:11px 4px}.tons-input{flex:none}.tons-input input{height:52px}
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:1fr 1fr;padding:8px 4px}
+  .cmp-row>div{border-inline-end:0;padding:9px 14px}
+  .cmp-prop{grid-column:1/-1;padding-bottom:2px}
+  .cmp-val::before,.cmp-coa::before{content:attr(data-grade);display:block;font-size:12.5px;color:var(--muted);font-weight:800}
+  .calc-vol{padding:22px}.calc-vol .vol-meta{margin-inline-start:0;text-align:start}
+  .catalog-card .btn{margin-inline-start:0;flex:1}
+  .float-btns{inset-inline-end:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .float-btn{width:48px;height:48px}.float-btn svg{width:25px;height:25px;margin:0 11.5px}
+  .hero-ctas,.hero-chips{padding-inline-end:60px}
+  .map-pin text{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.map-route.on,.map-pin circle.halo{animation:none}.float-btn{transition:none}}
+
 </style>
 </head>
 <body>
@@ -488,6 +584,7 @@ body{overflow-x:clip}
       <a href="#about" data-i18n="navAbout"></a>
       <a href="#products" data-i18n="navProducts"></a>
       <a href="#guide" data-i18n="navGuide"></a>
+      <a href="#calculator" id="navCalc"></a>
       <a href="#services" data-i18n="navServices"></a>
       <a href="#export" data-i18n="navExport"></a>
       <a href="#faq" data-i18n="navFaq"></a>
@@ -576,6 +673,7 @@ body{overflow-x:clip}
       <div class="grade-tabs" id="gradeTabs" role="tablist"></div>
       <div class="product-card" id="productCard"></div>
       <div class="grade-mini" id="gradeMini"></div>
+      <div class="compare-box" id="compareBox"></div>
     </div>
   </section>
 
@@ -602,8 +700,21 @@ body{overflow-x:clip}
     </div>
   </section>
 
+
+  <!-- CALCULATOR -->
+  <section id="calculator" class="sec-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" id="calcKicker"></span>
+        <h2 id="calcTitle"></h2>
+        <p id="calcLead"></p>
+      </div>
+      <div class="calc-card" id="calcCard"></div>
+    </div>
+  </section>
+
   <!-- SERVICES -->
-  <section id="services" class="sec-soft">
+  <section id="services">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker" data-i18n="servKicker"></span>
@@ -616,7 +727,7 @@ body{overflow-x:clip}
   </section>
 
   <!-- PACKAGING + EXPORT -->
-  <section id="export">
+  <section id="export" class="sec-soft">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker" data-i18n="packKicker"></span>
@@ -632,12 +743,13 @@ body{overflow-x:clip}
         <p data-i18n="exportLead"></p>
       </div>
       <div class="cards3" id="regionCards"></div>
+      <div class="map-box" id="mapBox"></div>
       <div class="docs-note"><span data-i18n="bulkNote"></span></div>
     </div>
   </section>
 
   <!-- HOW TO ORDER -->
-  <section class="sec-soft">
+  <section>
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker" data-i18n="orderKicker"></span>
@@ -674,6 +786,7 @@ body{overflow-x:clip}
         <h2 data-i18n="faqTitle"></h2>
       </div>
       <div class="faq-list" id="faqList"></div>
+      <div class="catalog-card" id="catalogCard"></div>
     </div>
   </section>
 
@@ -738,6 +851,18 @@ body{overflow-x:clip}
     </div>
   </div>
 </footer>
+
+
+<div class="float-btns">
+  <a class="float-btn float-wa" href="https://wa.me/989029090743" target="_blank" rel="noopener" id="floatWa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.2 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .5 0 .6.5l.3 1.5c0 .2 0 .4-.2.6l-.5.6a6.4 6.4 0 0 0 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.5.7c.4.2.4.4.3.7-.3.9-1.1 1.4-2 1.3-3.6-.4-6.9-3.7-7.3-7.3-.1-.9.4-1.7 1.2-2Z" fill="currentColor" stroke="none"/></svg>
+    <span id="floatWaLabel"></span>
+  </a>
+  <a class="float-btn float-tg" href="https://t.me/EhsanRaptorbot" target="_blank" rel="noopener" id="floatTg">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.5 1.3Z"/></svg>
+    <span id="floatTgLabel"></span>
+  </a>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1185,8 +1310,135 @@ aboutImgAlt:"गुणवत्ता-नियंत्रण प्रयो�
 }
 };
 
+
+/* ============ EXTRA I18N: calculator / comparison / map / catalog ============ */
+var X={
+fa:{navCalc:"محاسبه‌گر",
+calcKicker:"محاسبه‌گر حجم و بسته‌بندی",calcTitle:"حجم و تعداد بسته‌بندی را همین‌جا حساب کنید",
+calcLead:"گرید و تناژ را انتخاب کنید تا حجم تقریبی و تعداد بشکه، IBC، فلکسی‌تانک و ایزوتانک را ببینید.",
+calcGrade:"گرید محصول",calcTons:"مقدار (تن)",calcQuick:"تناژهای آماده",calcTonsPh:"تناژ دلخواه، مثلاً ۱۵۰",
+calcVolume:"حجم تقریبی",calcDensity:"چگالی مبنای محاسبه (میانگین بازه آنالیز)",calcPerUnit:"وزن خالص هر واحد",calcCount:"تعداد لازم",
+calcNote:"اعداد تقریبی‌اند و بر اساس میانگین چگالی بازه آنالیز هر گرید محاسبه شده‌اند؛ مقدار نهایی هر محموله طبق گواهی COA همان محموله است.",
+calc180Note:"برای SN180 چگالی و حجم اعلام نمی‌شود؛ تعدادها بر اساس وزن پرکرد استاندارد تقریبی هر واحد حساب شده‌اند و مقدار دقیق همراه گواهی COA محموله ارائه می‌شود.",
+calcInvalid:"یک تناژ معتبر وارد کنید تا نتیجه را ببینید.",approx:"تقریباً",unitL:"لیتر",unitM3:"متر مکعب",unitKg:"کیلوگرم",unitTon:"تن",
+compareTitle:"مقایسه گریدها کنار هم",compareLead:"مشخصات دقیق چهار گرید در یک نگاه؛ برای SN180 آنالیز دقیق همراه گواهی COA محموله ارائه می‌شود.",
+coaCell:"طبق گواهی COA محموله",
+mapTitle:"نقشه مسیرهای صادراتی",mapLead:"از کارخانه اشتهارد در ایران تا مقصدهای صادراتی؛ روی هر مقصد بزنید تا مسیرش روشن شود.",
+origin:"اشتهارد، ایران",
+dests:{turkey:["ترکیه","صادرات به ترکیه با اسناد کامل صادراتی و امکان بازرسی SGS و Bureau Veritas."],
+me:["خاورمیانه","تأمین و صادرات به کشورهای خاورمیانه؛ عرضه فله در بیشتر گمرک‌های ایران."],
+pakistan:["پاکستان","صادرات به پاکستان در بسته‌بندی متناسب با مقصد، با اسناد کامل صادراتی."],
+africa:["آفریقا","صادرات به بازارهای آفریقا در بسته‌بندی متناسب با مقصد."],
+europe:["اروپا و فراتر","امکان صادرات به دیگر نقاط جهان بر اساس مقصد و حجم سفارش."],
+asia:["آسیا و فراتر","امکان صادرات به دیگر نقاط جهان بر اساس مقصد و حجم سفارش."]},
+catalogTitle:"کاتالوگ محصولات (PDF)",catalogText:"کاتالوگ کامل پترو پارس با مشخصات هر چهار گرید، خدمات، بسته‌بندی و راه‌های تماس؛ به زبان انتخابی شما ساخته و دانلود می‌شود.",
+catalogBtn:"دانلود کاتالوگ PDF",catalogDone:"کاتالوگ PDF دانلود شد ✅",
+catGrades:"گریدها و آنالیز آزمایشگاهی",catServices:"خدمات صادراتی",catPack:"بسته‌بندی",catExport:"مقصدهای صادراتی",catContact:"تماس با ما",
+floatWa:"پیام در واتساپ",floatTg:"ربات تلگرام",
+faqsExtra:[["حجم و تعداد بسته‌بندی محموله چطور حساب می‌شود؟","در محاسبه‌گر همین سایت گرید و تناژ را انتخاب کنید؛ حجم تقریبی و تعداد بشکه، IBC، فلکسی‌تانک و ایزوتانک نمایش داده می‌شود. مقدار نهایی هر محموله طبق گواهی COA آن است و برای SN180 وزن پرکرد استاندارد مبناست."],
+["به کدام کشورها صادر می‌کنید؟","به خاورمیانه، ترکیه، پاکستان، آفریقا و دیگر نقاط جهان بر اساس مقصد و حجم سفارش؛ با اسناد کامل صادراتی و امکان بازرسی SGS و Bureau Veritas."]]},
+en:{navCalc:"Calculator",
+calcKicker:"Volume & packaging calculator",calcTitle:"Calculate volume and packaging counts here",
+calcLead:"Pick a grade and tonnage to see the approximate volume and how many drums, IBCs, flexitanks and ISO tanks you need.",
+calcGrade:"Product grade",calcTons:"Quantity (tons)",calcQuick:"Quick tonnages",calcTonsPh:"Your tonnage, e.g. 150",
+calcVolume:"Approximate volume",calcDensity:"Density used (midpoint of the analysis range)",calcPerUnit:"Net weight per unit",calcCount:"Units needed",
+calcNote:"Figures are approximate, calculated from the midpoint density of each grade's analysis range; the final quantity of every shipment follows its COA.",
+calc180Note:"No density or volume is published for SN180; counts use approximate standard fill weights per unit, and the exact analysis comes with the shipment COA.",
+calcInvalid:"Enter a valid tonnage to see the result.",approx:"approx.",unitL:"liters",unitM3:"m³",unitKg:"kg",unitTon:"t",
+compareTitle:"Grades side by side",compareLead:"The exact specifications of all four grades at a glance; the exact SN180 analysis comes with the shipment COA.",
+coaCell:"Per shipment COA",
+mapTitle:"Export route map",mapLead:"From our Eshtehard factory in Iran to export destinations — tap a destination to light up its route.",
+origin:"Eshtehard, Iran",
+dests:{turkey:["Turkey","Export to Turkey with full export documents and optional SGS & Bureau Veritas inspection."],
+me:["Middle East","Supply and export to Middle East countries; bulk supply at most Iranian customs."],
+pakistan:["Pakistan","Export to Pakistan in packaging suited to the destination, with full export documents."],
+africa:["Africa","Export to African markets in packaging suited to the destination."],
+europe:["Europe & beyond","Export to other parts of the world depending on destination and order volume."],
+asia:["Asia & beyond","Export to other parts of the world depending on destination and order volume."]},
+catalogTitle:"Product catalog (PDF)",catalogText:"The full Petro Pars catalog with all four grade specifications, services, packaging and contact details — generated and downloaded in your selected language.",
+catalogBtn:"Download PDF catalog",catalogDone:"PDF catalog downloaded ✅",
+catGrades:"Grades & laboratory analysis",catServices:"Export services",catPack:"Packaging",catExport:"Export destinations",catContact:"Contact us",
+floatWa:"Message on WhatsApp",floatTg:"Telegram bot",
+faqsExtra:[["How are shipment volume and packaging counts calculated?","Use the calculator on this site: pick a grade and tonnage to see the approximate volume and the number of drums, IBCs, flexitanks and ISO tanks. The final quantity follows the shipment COA; for SN180, standard fill weights are used."],
+["Which countries do you export to?","The Middle East, Turkey, Pakistan, Africa and other parts of the world depending on destination and order volume — with full export documents and optional SGS & Bureau Veritas inspection."]]},
+ar:{navCalc:"الحاسبة",
+calcKicker:"حاسبة الحجم والتعبئة",calcTitle:"احسب الحجم وعدد وحدات التعبئة هنا",
+calcLead:"اختر الدرجة والكمية بالطن لعرض الحجم التقريبي وعدد البراميل وحاويات IBC والفليكسي تانك وISO Tank اللازمة.",
+calcGrade:"درجة المنتج",calcTons:"الكمية (طن)",calcQuick:"كميات جاهزة",calcTonsPh:"الكمية المطلوبة، مثال: ١٥٠",
+calcVolume:"الحجم التقريبي",calcDensity:"الكثافة المستخدمة (متوسط نطاق التحليل)",calcPerUnit:"الوزن الصافي لكل وحدة",calcCount:"العدد اللازم",
+calcNote:"الأرقام تقريبية ومحسوبة من متوسط كثافة نطاق تحليل كل درجة؛ والكمية النهائية لكل شحنة وفق شهادة COA الخاصة بها.",
+calc180Note:"لا تُنشر كثافة أو حجم لدرجة SN180؛ تُحسب الأعداد من أوزان تعبئة قياسية تقريبية لكل وحدة، والتحليل الدقيق يأتي مع شهادة COA للشحنة.",
+calcInvalid:"أدخل كمية صحيحة بالطن لعرض النتيجة.",approx:"تقريبًا",unitL:"لتر",unitM3:"م³",unitKg:"كغ",unitTon:"طن",
+compareTitle:"مقارنة الدرجات جنبًا إلى جنب",compareLead:"المواصفات الدقيقة للدرجات الأربع في لمحة؛ والتحليل الدقيق لدرجة SN180 يأتي مع شهادة COA للشحنة.",
+coaCell:"وفق شهادة COA للشحنة",
+mapTitle:"خريطة مسارات التصدير",mapLead:"من مصنع اشتهارد في إيران إلى وجهات التصدير — اضغط أي وجهة لإضاءة مسارها.",
+origin:"اشتهارد، إيران",
+dests:{turkey:["تركيا","تصدير إلى تركيا بمستندات تصدير كاملة وفحص SGS وBureau Veritas اختياري."],
+me:["الشرق الأوسط","توريد وتصدير إلى دول الشرق الأوسط؛ توريد بالجملة في معظم الجمارك الإيرانية."],
+pakistan:["باكستان","تصدير إلى باكستان بتعبئة تناسب الوجهة وبمستندات تصدير كاملة."],
+africa:["أفريقيا","تصدير إلى الأسواق الأفريقية بتعبئة تناسب الوجهة."],
+europe:["أوروبا وأبعد","تصدير إلى بقية العالم حسب الوجهة وحجم الطلب."],
+asia:["آسيا وأبعد","تصدير إلى بقية العالم حسب الوجهة وحجم الطلب."]},
+catalogTitle:"كتالوج المنتجات (PDF)",catalogText:"كتالوج بترو بارس الكامل بمواصفات الدرجات الأربع والخدمات والتعبئة وبيانات التواصل — يُنشأ ويُنزَّل باللغة المختارة.",
+catalogBtn:"تنزيل كتالوج PDF",catalogDone:"تم تنزيل كتالوج PDF ✅",
+catGrades:"الدرجات والتحليل المخبري",catServices:"خدمات التصدير",catPack:"التعبئة",catExport:"وجهات التصدير",catContact:"تواصل معنا",
+floatWa:"مراسلة عبر واتساب",floatTg:"روبوت تلغرام",
+faqsExtra:[["كيف يُحسب حجم الشحنة وعدد وحدات التعبئة؟","استخدم حاسبة هذا الموقع: اختر الدرجة والكمية بالطن لعرض الحجم التقريبي وعدد البراميل وIBC والفليكسي تانك وISO Tank. الكمية النهائية وفق شهادة COA للشحنة؛ ولدرجة SN180 تُستخدم أوزان التعبئة القياسية."],
+["إلى أي دول تصدّرون؟","إلى الشرق الأوسط وتركيا وباكستان وأفريقيا وبقية العالم حسب الوجهة وحجم الطلب — بمستندات تصدير كاملة وفحص SGS وBureau Veritas اختياري."]]},
+tr:{navCalc:"Hesaplayıcı",
+calcKicker:"Hacim ve ambalaj hesaplayıcı",calcTitle:"Hacmi ve ambalaj adetlerini burada hesaplayın",
+calcLead:"Yaklaşık hacmi ve gereken varil, IBC, flexitank ve ISO tank adetlerini görmek için kalite ve tonaj seçin.",
+calcGrade:"Ürün kalitesi",calcTons:"Miktar (ton)",calcQuick:"Hazır tonajlar",calcTonsPh:"Tonajınız, örn. 150",
+calcVolume:"Yaklaşık hacim",calcDensity:"Kullanılan yoğunluk (analiz aralığının ortası)",calcPerUnit:"Birim başına net ağırlık",calcCount:"Gereken adet",
+calcNote:"Rakamlar yaklaşıktır; her kalitenin analiz aralığındaki orta yoğunluktan hesaplanır. Her sevkiyatın nihai miktarı COA'sına göredir.",
+calc180Note:"SN180 için yoğunluk veya hacim yayımlanmaz; adetler birim başına yaklaşık standart dolum ağırlıklarından hesaplanır, kesin analiz sevkiyat COA'sı ile gelir.",
+calcInvalid:"Sonucu görmek için geçerli bir tonaj girin.",approx:"yaklaşık",unitL:"litre",unitM3:"m³",unitKg:"kg",unitTon:"t",
+compareTitle:"Kaliteler yan yana",compareLead:"Dört kalitenin kesin özellikleri tek bakışta; SN180'in kesin analizi sevkiyat COA'sı ile gelir.",
+coaCell:"Sevkiyat COA'sına göre",
+mapTitle:"İhracat rota haritası",mapLead:"İran Eştehard fabrikamızdan ihracat varış noktalarına — rotasını aydınlatmak için bir varış noktasına dokunun.",
+origin:"Eştehard, İran",
+dests:{turkey:["Türkiye","Tam ihracat belgeleri ve isteğe bağlı SGS ve Bureau Veritas denetimiyle Türkiye'ye ihracat."],
+me:["Orta Doğu","Orta Doğu ülkelerine tedarik ve ihracat; çoğu İran gümrüğünde dökme tedarik."],
+pakistan:["Pakistan","Varış noktasına uygun ambalaj ve tam ihracat belgeleriyle Pakistan'a ihracat."],
+africa:["Afrika","Varış noktasına uygun ambalajla Afrika pazarlarına ihracat."],
+europe:["Avrupa ve ötesi","Varış noktası ve sipariş hacmine göre dünyanın diğer bölgelerine ihracat."],
+asia:["Asya ve ötesi","Varış noktası ve sipariş hacmine göre dünyanın diğer bölgelerine ihracat."]},
+catalogTitle:"Ürün kataloğu (PDF)",catalogText:"Dört kalitenin özellikleri, hizmetler, ambalaj ve iletişim bilgileriyle tam Petro Pars kataloğu — seçtiğiniz dilde oluşturulup indirilir.",
+catalogBtn:"PDF kataloğu indir",catalogDone:"PDF katalog indirildi ✅",
+catGrades:"Kaliteler ve laboratuvar analizi",catServices:"İhracat hizmetleri",catPack:"Ambalaj",catExport:"İhracat varış noktaları",catContact:"Bize ulaşın",
+floatWa:"WhatsApp'tan yazın",floatTg:"Telegram botu",
+faqsExtra:[["Sevkiyat hacmi ve ambalaj adetleri nasıl hesaplanır?","Bu sitedeki hesaplayıcıyı kullanın: kalite ve tonaj seçerek yaklaşık hacmi ve varil, IBC, flexitank ve ISO tank adetlerini görün. Nihai miktar sevkiyat COA'sına göredir; SN180 için standart dolum ağırlıkları kullanılır."],
+["Hangi ülkelere ihracat yapıyorsunuz?","Orta Doğu, Türkiye, Pakistan, Afrika ve varış noktası ile sipariş hacmine göre dünyanın diğer bölgelerine — tam ihracat belgeleri ve isteğe bağlı SGS ve Bureau Veritas denetimiyle."]]},
+hi:{navCalc:"कैलकुलेटर",
+calcKicker:"आयतन व पैकेजिंग कैलकुलेटर",calcTitle:"आयतन और पैकेजिंग संख्या यहीं गणना करें",
+calcLead:"अनुमानित आयतन और आवश्यक ड्रम, IBC, फ़्लेक्सिटैंक व ISO टैंक की संख्या देखने के लिए ग्रेड और टन चुनें।",
+calcGrade:"उत्पाद ग्रेड",calcTons:"मात्रा (टन)",calcQuick:"तैयार टन",calcTonsPh:"आपका टन, उदा. 150",
+calcVolume:"अनुमानित आयतन",calcDensity:"उपयोग किया घनत्व (विश्लेषण सीमा का मध्य)",calcPerUnit:"प्रति इकाई शुद्ध भार",calcCount:"आवश्यक संख्या",
+calcNote:"आँकड़े अनुमानित हैं; प्रत्येक ग्रेड की विश्लेषण सीमा के मध्य घनत्व से गणना किए गए हैं। प्रत्येक शिपमेंट की अंतिम मात्रा उसके COA के अनुसार होती है।",
+calc180Note:"SN180 के लिए घनत्व या आयतन प्रकाशित नहीं है; संख्या प्रति इकाई अनुमानित मानक भरण भार से गणना होती है और सटीक विश्लेषण शिपमेंट COA के साथ आता है।",
+calcInvalid:"परिणाम देखने के लिए सही टन भरें।",approx:"लगभग",unitL:"लीटर",unitM3:"m³",unitKg:"kg",unitTon:"टन",
+compareTitle:"ग्रेड साथ-साथ",compareLead:"चारों ग्रेड के सटीक विनिर्देश एक नज़र में; SN180 का सटीक विश्लेषण शिपमेंट COA के साथ आता है।",
+coaCell:"शिपमेंट COA के अनुसार",
+mapTitle:"निर्यात मार्ग मानचित्र",mapLead:"ईरान के एश्तेहार्द फ़ैक्टरी से निर्यात गंतव्यों तक — मार्ग उजागर करने के लिए किसी गंतव्य को छुएँ।",
+origin:"एश्तेहार्द, ईरान",
+dests:{turkey:["तुर्की","पूर्ण निर्यात दस्तावेज़ों और वैकल्पिक SGS व Bureau Veritas निरीक्षण के साथ तुर्की को निर्यात।"],
+me:["मध्य पूर्व","मध्य पूर्व देशों को आपूर्ति व निर्यात; अधिकांश ईरानी सीमा-शुल्क केंद्रों पर बल्क आपूर्ति।"],
+pakistan:["पाकिस्तान","गंतव्य के अनुसार पैकेजिंग और पूर्ण निर्यात दस्तावेज़ों के साथ पाकिस्तान को निर्यात।"],
+africa:["अफ्रीका","गंतव्य के अनुसार पैकेजिंग में अफ्रीकी बाज़ारों को निर्यात।"],
+europe:["यूरोप और आगे","गंतव्य व ऑर्डर मात्रा के अनुसार दुनिया के अन्य भागों को निर्यात।"],
+asia:["एशिया और आगे","गंतव्य व ऑर्डर मात्रा के अनुसार दुनिया के अन्य भागों को निर्यात।"]},
+catalogTitle:"उत्पाद कैटलॉग (PDF)",catalogText:"चारों ग्रेड विनिर्देशों, सेवाओं, पैकेजिंग व संपर्क विवरण सहित पूर्ण पेट्रो पार्स कैटलॉग — आपकी चुनी भाषा में बनकर डाउनलोड होता है।",
+catalogBtn:"PDF कैटलॉग डाउनलोड करें",catalogDone:"PDF कैटलॉग डाउनलोड हो गया ✅",
+catGrades:"ग्रेड व प्रयोगशाला विश्लेषण",catServices:"निर्यात सेवाएँ",catPack:"पैकेजिंग",catExport:"निर्यात गंतव्य",catContact:"हमसे संपर्क करें",
+floatWa:"WhatsApp पर संदेश भेजें",floatTg:"टेलीग्राम बॉट",
+faqsExtra:[["शिपमेंट आयतन व पैकेजिंग संख्या कैसे गणना होती है?","इस साइट के कैलकुलेटर का उपयोग करें: ग्रेड व टन चुनकर अनुमानित आयतन और ड्रम, IBC, फ़्लेक्सिटैंक व ISO टैंक की संख्या देखें। अंतिम मात्रा शिपमेंट COA के अनुसार होती है; SN180 के लिए मानक भरण भार उपयोग होता है।"],
+["आप किन देशों को निर्यात करते हैं?","मध्य पूर्व, तुर्की, पाकिस्तान, अफ्रीका और गंतव्य व ऑर्डर मात्रा के अनुसार दुनिया के अन्य भागों को — पूर्ण निर्यात दस्तावेज़ों और वैकल्पिक SGS व Bureau Veritas निरीक्षण के साथ।"]]}
+};
+function x(){return X[lang];}
+
 /* ============ STATE (in-memory only) ============ */
 var lang="fa", curGrade="SN150", guideApp=null, guideDuty=null;
+var calcGrade="SN500", calcTons=100, mapDest="me";
 var account=null, user=null, myRequests=[], panelTab="register", dashTab="inquiry", pendingGrade=null, lastMessage="";
 
 function t(){return T[lang];}
@@ -1208,7 +1460,7 @@ function setTheme(th,save){
 }
 var revealIO=null;
 function initReveal(){
-  var els=document.querySelectorAll(".sec-head,.trust-item,.scard,.pack,.region,.step,.about-img,.export-img,.docs-note");
+  var els=document.querySelectorAll(".sec-head,.trust-item,.scard,.pack,.region,.step,.about-img,.export-img,.docs-note,.calc-card,.map-box,.catalog-card,.cmp");
   if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
   if(!revealIO){revealIO=new IntersectionObserver(function(es){
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");revealIO.unobserve(en.target);}});
@@ -1262,13 +1514,17 @@ document.querySelectorAll(".langs button").forEach(function(b){
   $("#panelPoints").innerHTML=d.panelPoints.map(function(p){
     return '<li><span class="tick">'+ICONS.tick+'</span><span>'+esc(p)+'</span></li>';
   }).join("");
-  $("#faqList").innerHTML=d.faqs.map(function(f,i){
+  $("#faqList").innerHTML=d.faqs.concat(x().faqsExtra).map(function(f,i){
     return '<div class="faq-item'+(i===0?" open":"")+'"><button type="button" class="faq-q" data-faq="'+i+'"><span>'+esc(f[0])+'</span><span class="chev">'+ICONS.chev+'</span></button><div class="faq-a">'+esc(f[1])+'</div></div>';
   }).join("");
   document.querySelectorAll("[data-faq]").forEach(function(b){
-    b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});
+    b.setAttribute("aria-expanded",b.parentElement.classList.contains("open")?"true":"false");b.addEventListener("click",function(){var o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
   });
-  renderProducts(); renderGuide(); renderPanel(); paintThemeBtn(); initReveal();
+  renderProducts(); renderGuide(); renderPanel(); renderCompare(); renderCalc(); renderMap(); renderCatalog(); paintThemeBtn(); initReveal();
+  $("#navCalc").textContent=x().navCalc;
+  $("#calcKicker").textContent=x().calcKicker;$("#calcTitle").textContent=x().calcTitle;$("#calcLead").textContent=x().calcLead;
+  $("#floatWaLabel").textContent=x().floatWa;$("#floatTgLabel").textContent=x().floatTg;
+  $("#floatWa").setAttribute("aria-label",x().floatWa);$("#floatTg").setAttribute("aria-label",x().floatTg);
 }
 
 function renderProducts(){
@@ -1509,6 +1765,305 @@ function submitSample(){
     d.fAddress+": "+address
   ],d.tabSample+" · "+recipient);
 }
+
+
+/* ============ COMPARISON ============ */
+function renderCompare(){
+  var d=t(),e=x(),keys=["vis","vi","flash","pour","color","density"];
+  var html='<h3>'+esc(e.compareTitle)+'</h3><p>'+esc(e.compareLead)+'</p><div class="cmp">'+
+    '<div class="cmp-row cmp-head"><div>'+esc(d.property)+'</div>'+
+    GRADES.map(function(g){return '<div data-gcolor="'+g+'"><span class="gname ltr">'+g+'</span></div>';}).join("")+'</div>';
+  keys.forEach(function(k,i){
+    html+='<div class="cmp-row"><div class="cmp-prop">'+esc(d.specLabels[k])+'</div>'+
+      GRADES.map(function(g){
+        var sp=SPECS[g];
+        if(!sp) return '<div class="cmp-coa" data-grade="'+g+'">'+esc(e.coaCell)+'</div>';
+        return '<div class="cmp-val" data-grade="'+g+'"><span class="ltr">'+esc(sp[i][1])+'</span></div>';
+      }).join("")+'</div>';
+  });
+  html+='</div>';
+  $("#compareBox").innerHTML=html;
+}
+
+/* ============ CALCULATOR ============ */
+var DENSITY={SN150:0.830,SN350:0.840,SN500:0.885};
+var PACKS_CALC=[
+  {icon:"drum",name:"Drums",liters:200,std180:180},
+  {icon:"ibc",name:"IBC",liters:1000,std180:900},
+  {icon:"bag",name:"Flexitank",liters:24000,std180:21500},
+  {icon:"tank",name:"ISO Tank",liters:26000,std180:23500}
+];
+function locale(){return {fa:"fa-IR",en:"en-US",ar:"ar-EG",tr:"tr-TR",hi:"hi-IN"}[lang]||"en-US";}
+function fmt(n,dec){
+  try{return n.toLocaleString(locale(),{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
+  catch(err){return n.toFixed(dec||0);}
+}
+function parseNum(v){
+  var str=String(v==null?"":v)
+    .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);})
+    .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);})
+    .replace(/[٫]/g,".").replace(/[٬,٭\s]/g,"");
+  var n=parseFloat(str);
+  return isFinite(n)?n:NaN;
+}
+function renderCalc(){
+  var e=x();
+  $("#calcCard").innerHTML=
+    '<div class="calc-grid">'+
+    '<div><p class="calc-label"><span class="step-num">1</span>'+esc(e.calcGrade)+'</p>'+
+    '<div class="grade-tabs" style="margin:0" id="calcGrades">'+
+    GRADES.map(function(g){return '<button type="button" data-cgrade="'+g+'" data-gcolor="'+g+'" class="'+(g===calcGrade?"on":"")+'"><span class="gdot" aria-hidden="true"></span><span class="ltr">'+g+'</span></button>';}).join("")+
+    '</div></div>'+
+    '<div><p class="calc-label"><span class="step-num">2</span>'+esc(e.calcTons)+'</p>'+
+    '<div class="tons-row"><div class="pills" role="group" aria-label="'+esc(e.calcQuick)+'">'+
+    [50,100,200,300].map(function(v){return '<button type="button" data-ctons="'+v+'" class="'+(calcTons===v?"on":"")+'">'+fmt(v)+' '+esc(e.unitTon)+'</button>';}).join("")+
+    '</div><div class="tons-input"><input id="calcTonsInput" inputmode="decimal" aria-label="'+esc(e.calcTons)+'" placeholder="'+esc(e.calcTonsPh)+'" value="'+esc(fmt(calcTons))+'"></div></div></div>'+
+    '</div><div id="calcResult"></div>';
+  document.querySelectorAll("[data-cgrade]").forEach(function(b){
+    b.addEventListener("click",function(){calcGrade=b.getAttribute("data-cgrade");renderCalc();});
+  });
+  document.querySelectorAll("[data-ctons]").forEach(function(b){
+    b.addEventListener("click",function(){calcTons=parseFloat(b.getAttribute("data-ctons"));renderCalc();});
+  });
+  var inp=$("#calcTonsInput");
+  inp.addEventListener("input",function(){
+    calcTons=parseNum(inp.value);
+    document.querySelectorAll("[data-ctons]").forEach(function(b){
+      b.classList.toggle("on",parseFloat(b.getAttribute("data-ctons"))===calcTons);
+    });
+    updateCalcResult();
+  });
+  updateCalcResult();
+}
+function perUnitText(kg){
+  var e=x();
+  if(kg>=1000) return fmt(kg/1000,1)+" "+e.unitTon;
+  return fmt(Math.round(kg))+" "+e.unitKg;
+}
+function updateCalcResult(){
+  var e=x(),box=$("#calcResult");if(!box)return;
+  if(!isFinite(calcTons)||calcTons<=0){
+    box.innerHTML='<p class="guide-hint">'+esc(e.calcInvalid)+'</p>';return;
+  }
+  var kg=calcTons*1000,volHtml,packsHtml,note;
+  if(calcGrade==="SN180"){
+    volHtml='<div><small>'+esc(e.calcTons)+' · <span class="ltr">SN180</span></small>'+
+      '<div class="big"><span class="ltr">'+fmt(calcTons)+'</span> '+esc(e.unitTon)+'</div></div>'+
+      '<div class="vol-meta">'+esc(e.calc180Note)+'</div>';
+    packsHtml=PACKS_CALC.map(function(p){
+      var count=Math.ceil(kg/p.std180);
+      return '<div class="calc-pack"><span class="ic">'+ICONS[p.icon]+'</span><b class="pack-name ltr">'+p.name+'</b>'+
+        '<div class="count"><span class="ltr">'+fmt(count)+'</span></div>'+
+        '<span>'+esc(e.calcCount)+'</span><span>'+esc(e.calcPerUnit)+': '+esc(e.approx)+' <span class="ltr">'+perUnitText(p.std180)+'</span></span></div>';
+    }).join("");
+    note=e.calc180Note;
+  }else{
+    var dens=DENSITY[calcGrade],liters=kg/dens;
+    volHtml='<div><small>'+esc(e.calcVolume)+' · <span class="ltr">'+calcGrade+'</span> · '+fmt(calcTons)+' '+esc(e.unitTon)+'</small>'+
+      '<div class="big">'+esc(e.approx)+' <span class="ltr">'+fmt(Math.round(liters))+'</span> '+esc(e.unitL)+'</div></div>'+
+      '<div class="vol-meta"><span class="ltr">'+fmt(liters/1000,1)+' '+esc(e.unitM3)+'</span><br>'+
+      '<small>'+esc(e.calcDensity)+': <span class="ltr">'+dens.toFixed(3)+' g/cm³</span></small></div>';
+    packsHtml=PACKS_CALC.map(function(p){
+      var count=Math.ceil(liters/p.liters),perKg=p.liters*dens;
+      return '<div class="calc-pack"><span class="ic">'+ICONS[p.icon]+'</span><b class="pack-name ltr">'+p.name+'</b>'+
+        '<div class="count"><span class="ltr">'+fmt(count)+'</span></div>'+
+        '<span>'+esc(e.calcCount)+' · <span class="ltr">'+fmt(p.liters)+' L</span></span>'+
+        '<span>'+esc(e.calcPerUnit)+': <span class="ltr">'+perUnitText(perKg)+'</span></span></div>';
+    }).join("");
+    note=e.calcNote;
+  }
+  box.innerHTML='<div class="calc-vol">'+volHtml+'</div><div class="calc-packs">'+packsHtml+'</div>'+
+    '<p class="calc-note">'+esc(note)+'</p>';
+}
+
+/* ============ EXPORT MAP ============ */
+var MAP_DESTS=[
+  {id:"turkey",x:548,y:150,cx:585,cy:105},
+  {id:"me",x:632,y:248,cx:665,cy:205},
+  {id:"pakistan",x:688,y:222,cx:672,cy:165},
+  {id:"africa",x:540,y:352,cx:540,cy:255},
+  {id:"europe",x:492,y:118,cx:545,cy:70},
+  {id:"asia",x:838,y:205,cx:760,cy:110}
+];
+var MAP_ORIGIN={x:618,y:192};
+function renderMap(){
+  var e=x();
+  var land=
+    '<path class="map-land" d="M60 120 L210 70 L330 95 L350 170 L300 250 L240 300 L215 400 L255 470 L215 478 L165 390 L120 300 L70 235 Z"/>'+
+    '<path class="map-land" d="M430 105 L560 70 L700 60 L860 85 L950 140 L920 225 L830 250 L760 300 L700 275 L655 320 L610 260 L545 275 L500 215 L445 190 Z"/>'+
+    '<path class="map-land" d="M455 235 L575 225 L640 285 L610 400 L555 465 L505 420 L465 330 Z"/>'+
+    '<path class="map-land" d="M790 330 L905 320 L950 385 L880 440 L800 410 Z"/>';
+  var routes=MAP_DESTS.map(function(d){
+    var path="M"+MAP_ORIGIN.x+" "+MAP_ORIGIN.y+" Q"+d.cx+" "+d.cy+" "+d.x+" "+d.y;
+    return '<path class="map-route'+(mapDest===d.id?" on":"")+'" d="'+path+'"/>'+
+      (mapDest===d.id?'<circle r="6" fill="#ffd98a"><animateMotion dur="2.6s" repeatCount="indefinite" path="'+path+'"/></circle>':"");
+  }).join("");
+  var pins=MAP_DESTS.map(function(d){
+    var label=e.dests[d.id][0];
+    var anchor=d.x>800?"end":(d.x<520?"end":"start"),lx=d.x+(anchor==="start"?16:-16);
+    return '<g class="map-pin" data-mdest="'+d.id+'" role="button" aria-label="'+esc(label)+'">'+
+      '<circle class="halo" cx="'+d.x+'" cy="'+d.y+'" r="11"/><circle class="core" cx="'+d.x+'" cy="'+d.y+'" r="7"/>'+
+      '<text x="'+lx+'" y="'+(d.y+5)+'" text-anchor="'+anchor+'">'+esc(label)+'</text></g>';
+  }).join("");
+  var origin='<g class="map-pin map-origin"><circle class="halo" cx="'+MAP_ORIGIN.x+'" cy="'+MAP_ORIGIN.y+'" r="13"/>'+
+    '<circle class="core" cx="'+MAP_ORIGIN.x+'" cy="'+MAP_ORIGIN.y+'" r="9"/>'+
+    '<text x="'+(MAP_ORIGIN.x-16)+'" y="'+(MAP_ORIGIN.y-14)+'" text-anchor="end">'+esc(e.origin)+'</text></g>';
+  $("#mapBox").innerHTML='<h3>'+esc(e.mapTitle)+'</h3><p>'+esc(e.mapLead)+'</p>'+
+    '<div dir="ltr"><svg class="map-svg" viewBox="0 0 1000 520" role="img" aria-label="'+esc(e.mapTitle)+'">'+land+routes+pins+origin+'</svg></div>'+
+    '<div class="map-dests">'+MAP_DESTS.map(function(d){
+      return '<button type="button" data-mdestbtn="'+d.id+'" class="'+(mapDest===d.id?"on":"")+'">'+esc(e.dests[d.id][0])+'</button>';
+    }).join("")+'</div>'+
+    '<div class="map-info"><b>'+esc(e.dests[mapDest][0])+'</b> — '+esc(e.dests[mapDest][1])+'</div>';
+  document.querySelectorAll("[data-mdest],[data-mdestbtn]").forEach(function(el){
+    el.addEventListener("click",function(){
+      mapDest=el.getAttribute("data-mdest")||el.getAttribute("data-mdestbtn");
+      renderMap();
+    });
+  });
+}
+
+/* ============ CATALOG (client-side PDF) ============ */
+function renderCatalog(){
+  var e=x();
+  $("#catalogCard").innerHTML='<div><h3>'+esc(e.catalogTitle)+'</h3><p>'+esc(e.catalogText)+'</p></div>'+
+    '<button type="button" class="btn btn-amber" id="catalogBtn">'+esc(e.catalogBtn)+'</button>';
+  $("#catalogBtn").addEventListener("click",function(){downloadCatalog();});
+}
+function wrapLines(ctx,text,maxW){
+  var words=String(text).split(/\s+/),lines=[],line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function drawCatalogPage(page){
+  var d=t(),e=x(),rtl=d.dir==="rtl";
+  var W=1240,H=1754,c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d");
+  var font=function(size,weight){return (weight||700)+" "+size+"px Vazirmatn,'Noto Sans Devanagari',sans-serif";};
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+  ctx.direction=rtl?"rtl":"ltr";
+  var M=84,startX=rtl?W-M:M,align=rtl?"right":"left";
+  function text(str,y,size,color,weight,maxW){
+    ctx.font=font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;
+    var lines=wrapLines(ctx,str,maxW||(W-2*M));
+    lines.forEach(function(l,i){ctx.fillText(l,startX,y+i*(size*1.55));});
+    return y+lines.length*(size*1.55);
+  }
+  function header(){
+    ctx.fillStyle="#063f3d";ctx.fillRect(0,0,W,300);
+    ctx.fillStyle="#e8a33d";ctx.fillRect(0,300,W,10);
+    ctx.beginPath();ctx.arc(rtl?130:W-130,150,62,0,Math.PI*2);ctx.fillStyle="#e8a33d";ctx.fill();
+    ctx.beginPath();ctx.arc(rtl?130:W-130,162,34,0,Math.PI*2);ctx.fillStyle="#063f3d";ctx.fill();
+    var y=text(d.brand,118,54,"#ffffff",900,W-340);
+    text(d.brandSub,y+6,32,"#ffd9a0",700,W-340);
+    ctx.font=font(30,800);ctx.fillStyle="#c9dedb";ctx.textAlign=align;
+    ctx.fillText("SN150 · SN180 · SN350 · SN500 — Group I",startX,262);
+  }
+  header();
+  if(page===1||page===2){
+    var y=text(d.heroSub,400,33,"#33413f",500);
+    y=text(e.catGrades,y+34,44,"#063f3d",900);
+    GRADES.slice(page===1?0:2,page===1?2:4).forEach(function(g){
+      y+=18;
+      ctx.fillStyle="#edf3f1";ctx.fillRect(M,y-44,W-2*M,64);
+      ctx.font=font(40,900);ctx.fillStyle="#063f3d";ctx.textAlign=align;
+      ctx.fillText(g+" — "+d.gradeSub,startX,y);
+      y=text(d.gradeDesc[g],y+52,30,"#4d625f",500);
+      var sp=SPECS[g];
+      if(sp){
+        sp.forEach(function(r){
+          ctx.font=font(29,600);ctx.fillStyle="#33413f";ctx.textAlign=align;
+          ctx.fillText(d.specLabels[r[0]],startX,y);
+          ctx.font=font(29,900);ctx.fillStyle="#0a5c57";ctx.textAlign=rtl?"left":"right";
+          ctx.direction="ltr";ctx.fillText(r[1]+"  ("+r[2]+")",rtl?M:W-M,y);ctx.direction=rtl?"rtl":"ltr";
+          y+=46;
+        });
+      }else{
+        y=text(d.sn180note,y,29,"#b57614",700);
+      }
+      y+=16;
+    });
+  }else{
+    var y2=text(e.catServices,400,44,"#063f3d",900);
+    d.services.forEach(function(sv){
+      y2=text("• "+sv[1],y2+14,34,"#12211f",800);
+      y2=text(sv[2],y2+2,30,"#4d625f",500);
+    });
+    y2=text(e.catPack,y2+40,44,"#063f3d",900);
+    y2=text(d.packs.map(function(p){return p[1];}).join(" · "),y2+16,34,"#12211f",800);
+    y2=text(d.bulkNote,y2+8,30,"#4d625f",500);
+    y2=text(e.catExport,y2+40,44,"#063f3d",900);
+    d.regions.forEach(function(r){
+      y2=text("• "+r[1]+" — "+r[2],y2+14,31,"#33413f",600);
+    });
+    y2=text(e.catContact,y2+44,44,"#063f3d",900);
+    ctx.fillStyle="#fdf6ea";ctx.fillRect(M,y2-10,W-2*M,330);
+    var cy=y2+58;
+    cy=text(d.managerRole+": "+d.managerName,cy,34,"#12211f",800);
+    ctx.direction="ltr";ctx.textAlign=align;ctx.font=font(34,800);ctx.fillStyle="#12211f";
+    ctx.fillText(d.phoneLabel+": +98 902 909 0743",startX,cy);cy+=56;
+    ctx.fillText(d.emailLabel+": salmansafari1996@gmail.com",startX,cy);cy+=56;
+    ctx.fillText("WhatsApp: wa.me/989029090743",startX,cy);cy+=56;
+    ctx.fillText("Telegram: t.me/EhsanRaptorbot",startX,cy);cy+=56;
+    ctx.fillText("YouTube: youtube.com/@petroparsdiyakosanat",startX,cy);
+    ctx.direction=rtl?"rtl":"ltr";
+    text(d.factoryLabel+": "+d.factoryVal,cy+58,32,"#33413f",700);
+  }
+  ctx.fillStyle="#063f3d";ctx.fillRect(0,H-86,W,86);
+  ctx.font=font(26,700);ctx.fillStyle="#ffffff";ctx.textAlign="center";
+  ctx.fillText(d.footerRights,W/2,H-32);
+  return c;
+}
+function jpegBytes(canvas){
+  var url=canvas.toDataURL("image/jpeg",0.92);
+  var bin=atob(url.split(",")[1]),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function buildPdf(images,W,H){
+  var enc=new TextEncoder(),parts=[],offsets=[],len=0;
+  function push(b){if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length;}
+  function obj(n,body){offsets[n]=len;push(n+" 0 obj\n");push(body);push("\nendobj\n");}
+  push("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n");
+  var pageNums=images.map(function(_,i){return 3+i*3;});
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids ["+pageNums.map(function(n){return n+" 0 R";}).join(" ")+"] /Count "+images.length+" >>");
+  images.forEach(function(img,i){
+    var page=3+i*3,content=page+1,image=page+2;
+    obj(page,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents "+content+" 0 R /Resources << /XObject << /Im"+i+" "+image+" 0 R >> >> >>");
+    var stream="q 595 0 0 842 0 0 cm /Im"+i+" Do Q";
+    obj(content,"<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream");
+    offsets[image]=len;
+    push(image+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>\nstream\n");
+    push(img);push("\nendstream\nendobj\n");
+  });
+  var total=3+images.length*3,xref=len;
+  push("xref\n0 "+total+"\n0000000000 65535 f \n");
+  for(var n=1;n<total;n++){
+    push(String(offsets[n]).padStart(10,"0")+" 00000 n \n");
+  }
+  push("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  var out=new Uint8Array(len),pos=0;
+  parts.forEach(function(b){out.set(b,pos);pos+=b.length;});
+  return new Blob([out],{type:"application/pdf"});
+}
+function downloadCatalog(){
+  var make=function(){
+    var pages=[drawCatalogPage(1),drawCatalogPage(2),drawCatalogPage(3)];
+    var blob=buildPdf(pages.map(jpegBytes),1240,1754);
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="petro-pars-catalog-"+lang+".pdf";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    toast(x().catalogDone);
+  };
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(make);}else{make();}
+}
+
 
 $("#themeToggle").addEventListener("click",function(){
   setTheme(curTheme()==="dark"?"light":"dark",true);
