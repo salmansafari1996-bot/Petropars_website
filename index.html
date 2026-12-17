@@ -725,26 +725,22 @@ body{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.video-play .disc::after{animation:none}.video-play{transition:none}}
 
-/* ===== official logo: transparent on light backgrounds, refined light
-   card only where the background is dark (dark-theme header, footer) ===== */
-.brand-mark{height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+/* ===== official logo: sits directly on the header/footer background in
+   both themes — no card, frame, border or background shape around it.
+   On dark backgrounds a soft light halo (drop-shadow only, following the
+   logo's own silhouette) keeps its black parts readable. ===== */
+.brand-mark,[data-theme="dark"] .brand-mark,footer .brand-mark{
+  height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .brand-mark img{height:36px;filter:drop-shadow(0 2px 6px rgba(6,63,61,.16))}
-[data-theme="dark"] .brand-mark,footer .brand-mark{
-  padding:3px 7px;border-radius:11px;
-  background:linear-gradient(145deg,#ffffff,#fdf3e0);
-  border:1px solid rgba(232,163,61,.45);
-  box-shadow:0 8px 20px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.9);
-}
-[data-theme="dark"] .brand-mark img,footer .brand-mark img{filter:none}
+[data-theme="dark"] .brand-mark img,footer .brand-mark img{
+  filter:drop-shadow(0 0 1.5px rgba(255,246,226,1)) drop-shadow(0 0 6px rgba(255,238,205,.8)) drop-shadow(0 0 16px rgba(255,222,175,.5))}
 @media (max-width:1600px){
   .brand-mark{height:auto;padding:0}
   .brand-mark img{height:32px}
-  [data-theme="dark"] .brand-mark,footer .brand-mark{padding:3px 6px}
 }
 @media (max-width:560px){
   .brand-mark{height:auto;padding:0}
   .brand-mark img{height:30px}
-  [data-theme="dark"] .brand-mark,footer .brand-mark{padding:2px 5px;border-radius:9px}
 }
 </style>
 </head>
@@ -2191,30 +2187,17 @@ function drawCatalogPage(page){
   function header(){
     ctx.fillStyle="#063f3d";ctx.fillRect(0,0,W,300);
     ctx.fillStyle="#e8a33d";ctx.fillRect(0,300,W,10);
-    var logoCx=rtl?130:W-130,logoCy=150,cardW=184,cardH=134,cardX=logoCx-cardW/2,cardY=logoCy-cardH/2,cardR=16;
-    function logoCardPath(){
-      ctx.beginPath();
-      ctx.moveTo(cardX+cardR,cardY);ctx.lineTo(cardX+cardW-cardR,cardY);
-      ctx.arcTo(cardX+cardW,cardY,cardX+cardW,cardY+cardR,cardR);
-      ctx.lineTo(cardX+cardW,cardY+cardH-cardR);
-      ctx.arcTo(cardX+cardW,cardY+cardH,cardX+cardW-cardR,cardY+cardH,cardR);
-      ctx.lineTo(cardX+cardR,cardY+cardH);
-      ctx.arcTo(cardX,cardY+cardH,cardX,cardY+cardH-cardR,cardR);
-      ctx.lineTo(cardX,cardY+cardR);
-      ctx.arcTo(cardX,cardY,cardX+cardR,cardY,cardR);ctx.closePath();
-    }
-    ctx.save();
-    ctx.shadowColor="rgba(0,0,0,.22)";ctx.shadowBlur=14;ctx.shadowOffsetY=5;
-    var cardGrad=ctx.createLinearGradient(cardX,cardY,cardX+cardW,cardY+cardH);
-    cardGrad.addColorStop(0,"#ffffff");cardGrad.addColorStop(1,"#fdf3e0");
-    logoCardPath();ctx.fillStyle=cardGrad;ctx.fill();
-    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    logoCardPath();ctx.strokeStyle="rgba(232,163,61,.55)";ctx.lineWidth=2;ctx.stroke();
-    ctx.restore();
+    var logoCx=rtl?130:W-130,logoCy=150;
     if(catalogLogoImg&&catalogLogoImg.naturalWidth){
       var nw=catalogLogoImg.naturalWidth,nh=catalogLogoImg.naturalHeight;
-      var sc=Math.min((cardW-12)/nw,(cardH-12)/nh),iw=nw*sc,ih=nh*sc;
-      ctx.save();logoCardPath();ctx.clip();
+      var sc=Math.min(180/nw,140/nh),iw=nw*sc,ih=nh*sc;
+      /* No card or frame around the logo: it sits directly on the header
+         band, with only a soft light halo behind its own silhouette so
+         the black parts stay readable on the dark background. */
+      ctx.save();
+      ctx.shadowColor="rgba(255,240,214,.85)";ctx.shadowBlur=12;
+      ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+      ctx.drawImage(catalogLogoImg,logoCx-iw/2,logoCy-ih/2,iw,ih);
       ctx.drawImage(catalogLogoImg,logoCx-iw/2,logoCy-ih/2,iw,ih);
       ctx.restore();
     }
