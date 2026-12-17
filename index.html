@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#f6f8f7">
+<script>
+(function(){var th="light";try{var saved=localStorage.getItem("petropars-theme");
+if(saved==="dark"||saved==="light"){th=saved;}
+else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){th="dark";}}catch(e){}
+document.documentElement.setAttribute("data-theme",th);})();
+</script>
 <meta name="description" content="Petro Pars Diaco Sanat — manufacturer of recycled, re-refined Group I base oil SN150, SN180, SN350, SN500. Eshtehard, Iran. Export to the Middle East, Africa and worldwide.">
 <link rel="icon" href="data:,">
 <title>پترو پارس دیاکو صنعت | Petro Pars Diaco Sanat</title>
@@ -13,18 +20,22 @@
 <style>
 :root{
   --teal-950:#042e2c; --teal-900:#063f3d; --teal-700:#0a5c57; --teal-500:#0e7c74;
-  --amber:#e8a33d; --amber-600:#c9821e;
-  --bg:#ffffff; --bg-soft:#eef4f3; --bg-warm:#fdf6ea;
-  --ink:#12211f; --muted:#4d625f; --line:#d8e4e1; --card:#ffffff;
-  --shadow:0 18px 45px -18px rgba(6,63,61,.28);
+  --amber:#e8a33d; --amber-600:#b57614;
+  --bg:#f6f8f7; --bg-soft:#edf3f1; --bg-warm:#fdf6ea;
+  --ink:#12211f; --muted:#4d625f; --line:#dde7e3; --card:#ffffff;
+  --shadow:0 20px 48px -20px rgba(6,63,61,.25);
+  --shadow-sm:0 8px 26px -12px rgba(6,63,61,.22);
   --radius:20px;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#071614; --bg-soft:#0b211f; --bg-warm:#1d1a10;
-    --ink:#e9f2f0; --muted:#a7bcb8; --line:#1e3a37; --card:#0d2422;
-    --teal-900:#0a4a47; --shadow:0 18px 45px -18px rgba(0,0,0,.7);
-  }
+[data-theme="dark"]{
+  --teal-950:#050505; --teal-900:#f0d9a8; --teal-700:#9a721f; --teal-500:#c49a3f;
+  --amber:#e8b34d; --amber-600:#e0aa45;
+  --bg:#070707; --bg-soft:#100e0a; --bg-warm:#1d170c;
+  --ink:#f3ead8; --muted:#bcae94; --line:#2e2718; --card:#14110c;
+  --shadow:0 22px 52px -20px rgba(0,0,0,.85);
+  --shadow-sm:0 10px 30px -14px rgba(0,0,0,.8);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -44,7 +55,7 @@ section{padding:84px 0}
 .sec-soft{background:var(--bg-soft)}
 .sec-head{max-width:760px;margin-bottom:42px}
 .sec-head h2{font-size:clamp(28px,4.4vw,42px);line-height:1.3;margin:0 0 12px;font-weight:900;color:var(--teal-900)}
-@media (prefers-color-scheme:dark){.sec-head h2{color:#7fd1c8}}
+[data-theme="dark"] .sec-head h2{color:#e8c07a}
 .sec-head p{margin:0;color:var(--muted);font-size:17px}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--amber-600);font-weight:800;font-size:14px;margin-bottom:10px}
 .kicker::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--amber)}
@@ -61,7 +72,7 @@ header{
 .brand-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--teal-700),var(--teal-950));display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
 .brand-mark svg{width:26px;height:26px}
 .brand b{display:block;font-size:18px;line-height:1.35;font-weight:900;color:var(--teal-900)}
-@media (prefers-color-scheme:dark){.brand b{color:#e9f2f0}}
+[data-theme="dark"] .brand b{color:#f5ead2}
 .brand span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
 nav.main a{padding:9px 8px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--muted);min-height:40px;white-space:nowrap;display:inline-flex;align-items:center}
@@ -78,7 +89,7 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .btn-ghost{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.14)}
 .btn-outline{background:transparent;border-color:var(--teal-700);color:var(--teal-700)}
-@media (prefers-color-scheme:dark){.btn-outline{color:#7fd1c8;border-color:#2a6b66}}
+[data-theme="dark"] .btn-outline{color:#e8c07a;border-color:#8a6d2f}
 .btn-sm{padding:9px 18px;min-height:44px;font-size:15px;border-radius:12px}
 .head-panel{padding:10px 20px;min-height:44px}
 
@@ -140,13 +151,13 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .spec-table thead th{background:var(--bg-soft);font-size:13.5px;color:var(--muted);font-weight:800}
 .spec-table tbody tr:last-child td{border-bottom:0}
 .spec-table td.val{font-weight:900;color:var(--teal-900);white-space:nowrap}
-@media (prefers-color-scheme:dark){.spec-table td.val{color:#8fd8cf}}
+[data-theme="dark"] .spec-table td.val{color:#eec987}
 .spec-table td.meth{color:var(--muted);white-space:nowrap;font-size:14px}
 .spec-note{padding:26px 28px;color:var(--muted);font-size:16px}
 .grade-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
 .mini{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;cursor:pointer;text-align:start;min-height:44px}
 .mini b{font-size:20px;color:var(--teal-900);display:block}
-@media (prefers-color-scheme:dark){.mini b{color:#8fd8cf}}
+[data-theme="dark"] .mini b{color:#eec987}
 .mini span{font-size:13.5px;color:var(--muted);line-height:1.6;display:block}
 .mini.on{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber) inset}
 
@@ -171,11 +182,11 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
 .scard .ic{width:52px;height:52px;border-radius:15px;background:var(--bg-soft);display:grid;place-items:center;margin-bottom:16px}
 .scard .ic svg{width:26px;height:26px;stroke:var(--teal-700)}
-@media (prefers-color-scheme:dark){.scard .ic svg{stroke:#7fd1c8}}
+[data-theme="dark"] .scard .ic svg{stroke:#e8c07a}
 .scard h3{margin:0 0 8px;font-size:18px}
 .scard p{margin:0;color:var(--muted);font-size:15px}
 .docs-note{margin-top:22px;background:var(--bg-warm);border:1px solid #f0dcb4;border-radius:16px;padding:18px 22px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-@media (prefers-color-scheme:dark){.docs-note{border-color:#4a3d1c}}
+[data-theme="dark"] .docs-note{border-color:#57451f}
 .docs-note .ltr{color:var(--amber-600);font-weight:900}
 .pack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px}
 .pack{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:24px 18px;text-align:center}
@@ -232,7 +243,7 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .panel-note{font-size:13.5px;color:var(--muted);margin:16px 0 0;text-align:center}
 .form-error{display:none;background:#fdecec;color:#9b1c1c;border:1px solid #f3c2c2;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14.5px;margin-bottom:16px}
-@media (prefers-color-scheme:dark){.form-error{background:#3a1414;color:#f3b3b3;border-color:#5c2323}}
+[data-theme="dark"] .form-error{background:#3a1414;color:#f3b3b3;border-color:#5c2323}
 .form-error.show{display:block}
 .dash-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,var(--amber),var(--amber-600));color:#2b1a02;font-weight:900;font-size:22px;display:grid;place-items:center;flex:none}
@@ -240,7 +251,7 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .dash-head span{color:var(--muted);font-size:14px}
 .dash-head .btn{margin-inline-start:auto}
 .price-note{background:var(--bg-warm);border:1px solid #f0dcb4;border-radius:13px;padding:14px 18px;font-weight:700;font-size:14.5px;margin-bottom:20px}
-@media (prefers-color-scheme:dark){.price-note{border-color:#4a3d1c}}
+[data-theme="dark"] .price-note{border-color:#57451f}
 .send-box{display:none;border:2px dashed var(--teal-500);border-radius:18px;padding:22px;margin-top:22px}
 .send-box.show{display:block}
 .send-box h4{margin:0 0 12px;font-size:17px}
@@ -266,7 +277,7 @@ nav.main a:hover{color:var(--teal-700);background:var(--bg-soft)}
 .contact-row:last-of-type{border-bottom:0}
 .contact-row .ic{width:50px;height:50px;border-radius:15px;background:var(--bg-soft);display:grid;place-items:center;flex:none}
 .contact-row .ic svg{width:24px;height:24px;stroke:var(--teal-700)}
-@media (prefers-color-scheme:dark){.contact-row .ic svg{stroke:#7fd1c8}}
+[data-theme="dark"] .contact-row .ic svg{stroke:#e8c07a}
 .contact-row small{display:block;color:var(--muted);font-size:13px;font-weight:700}
 .contact-row b{font-size:17.5px;word-break:break-all}
 .contact-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -321,6 +332,57 @@ footer p{margin:8px 0 0;font-size:14.5px;max-width:520px}
   .grade-tabs button{flex:1;padding:11px 8px}
   .send-btns .btn{flex:1}
 }
+
+/* ===== premium light / black-gold dark polish ===== */
+body,header,.scard,.pack,.mini,.faq-item,.contact-card,.step,.trust-grid,.panel-card,.grade-tabs button,.pills button,.langs,.field input,.field select,.field textarea{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .25s ease}
+::selection{background:var(--amber);color:#2b1a02}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+header{box-shadow:0 1px 0 rgba(6,63,61,.04)}
+[data-theme="dark"] header{background:rgba(7,7,7,.88);border-bottom-color:#2e2718}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;min-height:44px;box-shadow:var(--shadow-sm)}
+.theme-toggle:hover{border-color:var(--amber);color:var(--amber-600)}
+.theme-toggle svg{width:19px;height:19px;stroke:var(--amber-600);flex:none}
+[data-theme="dark"] .theme-toggle{background:#14110c;border-color:#57451f;color:#f0d9a8}
+.hero{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--teal-500),var(--amber),var(--teal-500)) 1}
+.hero-bg::after{background:linear-gradient(to top,rgba(4,46,44,.96) 2%,rgba(4,46,44,.74) 46%,rgba(4,46,44,.34) 82%)}
+[data-theme="dark"] .hero{background:#050505}
+[data-theme="dark"] .hero-bg img{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(to top,rgba(0,0,0,.97) 2%,rgba(10,8,4,.78) 48%,rgba(0,0,0,.42) 84%)}
+.hero-in{animation:heroIn .8s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.chip{transition:border-color .25s ease,background .25s ease}
+.chip:hover{border-color:rgba(232,163,61,.75);background:rgba(232,163,61,.13)}
+.trust-grid,.product-card,.guide-card,.contact-card{box-shadow:var(--shadow)}
+.scard,.pack,.step,.mini,.region{box-shadow:var(--shadow-sm)}
+.scard,.pack,.step,.mini{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media (hover:hover){.scard:hover,.pack:hover,.step:hover,.mini:hover{transform:translateY(-4px);border-color:var(--amber)}}
+.spec-table tbody tr:nth-child(even){background:var(--bg-soft)}
+.product-side{position:relative;overflow:hidden}
+.product-side::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;inset-inline-end:-150px;bottom:-180px;background:radial-gradient(circle,rgba(232,163,61,.4),rgba(232,163,61,0) 68%);pointer-events:none}
+.product-side>*{position:relative;z-index:1}
+#productCard[data-grade="SN150"] .product-side{background:linear-gradient(160deg,#0e7c74,#063f3d)}
+#productCard[data-grade="SN180"] .product-side{background:linear-gradient(160deg,#0b6e63,#052f2c)}
+#productCard[data-grade="SN350"] .product-side{background:linear-gradient(160deg,#0a5c57,#042e2c)}
+#productCard[data-grade="SN500"] .product-side{background:linear-gradient(160deg,#063f3d,#021f1e)}
+[data-theme="dark"] .product-side,[data-theme="dark"] .guide-result,[data-theme="dark"] .region,[data-theme="dark"] .panel-shell{background:linear-gradient(160deg,#1a150d,#050505)}
+[data-theme="dark"] .region,[data-theme="dark"] .panel-shell{border:1px solid #57451f}
+[data-theme="dark"] .product-side p,[data-theme="dark"] .guide-result p,[data-theme="dark"] .region p{color:#d8c9a8}
+[data-theme="dark"] .product-side .grade-sub{color:#c9b183}
+[data-theme="dark"] footer{background:#030303;color:#c9b183;border-top:1px solid #2e2718}
+[data-theme="dark"] .brand-mark{background:linear-gradient(145deg,#2a2110,#050505);border:1px solid #57451f}
+[data-theme="dark"] .langs button.on,[data-theme="dark"] .grade-tabs button.on,[data-theme="dark"] .pills button.on,[data-theme="dark"] .tabs button.on{background:linear-gradient(145deg,#c49a3f,#9a721f);color:#171106;border-color:#c49a3f}
+[data-theme="dark"] .btn-teal{background:linear-gradient(145deg,#c49a3f,#9a721f);color:#171106}
+[data-theme="dark"] .checks .tick{background:#9a721f}
+[data-theme="dark"] .step .n{-webkit-text-stroke-color:var(--amber);color:transparent}
+.btn-yt{background:#c81e1e;color:#fff}
+.btn-yt:hover{background:#a81616}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.hero-in{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:1600px){.head-in{width:min(1500px,calc(100% - 28px));gap:8px;flex-wrap:nowrap}nav.main{gap:0;flex-wrap:nowrap}nav.main a{padding:8px 4px;font-size:13px}.langs{padding:3px}.langs button{min-width:36px;padding:6px 6px;font-size:12.5px}.theme-toggle{padding:8px 11px;font-size:13px;white-space:nowrap}.head-panel{padding:9px 13px;white-space:nowrap}.brand{gap:9px}.brand-mark{width:42px;height:42px}.brand b{font-size:16px;white-space:nowrap}.brand .brand-text span{display:none}}
+@media (max-width:1120px){.head-in{flex-wrap:wrap}}
+@media (max-width:560px){.theme-toggle{order:2;padding:8px 13px}.head-panel{order:2}}
 </style>
 </head>
 <body>
@@ -349,6 +411,7 @@ footer p{margin:8px 0 0;font-size:14.5px;max-width:520px}
       <button type="button" data-lang="tr">Türkçe</button>
       <button type="button" data-lang="hi">हिन्दी</button>
     </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"><span id="themeIcon" aria-hidden="true"></span><span id="themeLabel"></span></button>
     <a class="btn btn-amber head-panel" href="#panel" data-i18n="panelBtn"></a>
   </div>
 </header>
@@ -533,7 +596,7 @@ footer p{margin:8px 0 0;font-size:14.5px;max-width:520px}
         <div class="contact-btns">
           <a class="btn btn-wa" href="https://wa.me/989029090743" target="_blank" rel="noopener" data-i18n="whatsappBtn"></a>
           <a class="btn btn-tg" href="https://t.me/EhsanRaptorbot" target="_blank" rel="noopener" data-i18n="telegramBtn"></a>
-          <a class="btn btn-outline" href="https://youtube.com/@petroparsdiyakosanat" target="_blank" rel="noopener" data-i18n="youtubeBtn"></a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@petroparsdiyakosanat" target="_blank" rel="noopener" data-i18n="youtubeBtn"></a>
           <a class="btn btn-outline" href="#panel" data-i18n="heroCta2"></a>
         </div>
       </div>
@@ -682,7 +745,7 @@ contactKicker:"تماس با ما",contactTitle:"با ما در تماس باش�
 contactLead:"برای استعلام قیمت، درخواست نمونه و هماهنگی صادرات، مستقیم با مدیریت کارخانه در ارتباط باشید؛ یا از پنل کاربری درخواست ثبت کنید.",
 managerRole:"مدیر کارخانه",managerName:"محمد زارع",
 phoneLabel:"تلفن و واتساپ",emailLabel:"ایمیل",factoryLabel:"کارخانه",factoryVal:"اشتهارد، ایران",
-whatsappBtn:"پیام در واتساپ",telegramBtn:"ربات تلگرام",youtubeBtn:"▶️ کانال یوتیوب",
+whatsappBtn:"پیام در واتساپ",telegramBtn:"ربات تلگرام",youtubeBtn:"کانال یوتیوب",themeToDark:"تم تیره",themeToLight:"تم روشن",
 footerText:"تولیدکننده روغن پایه بازیافتی (تصفیه دوم) گروه I در اشتهارد ایران؛ عرضه فله در بیشتر گمرک‌های ایران و صادرات به خاورمیانه، آفریقا و سراسر جهان.",
 footerRights:"© پترو پارس دیاکو صنعت — همه حقوق محفوظ است.",
 aboutImgAlt:"نمونه‌های روغن پایه طلایی در آزمایشگاه کنترل کیفیت",exportImgAlt:"بشکه‌ها و مخازن IBC در پایانه صادراتی کنار کشتی باری"
@@ -763,7 +826,7 @@ contactKicker:"Contact",contactTitle:"Get in touch",
 contactLead:"For price inquiries, sample requests and export coordination, contact the factory manager directly — or submit a request in the customer panel.",
 managerRole:"Factory Manager",managerName:"Mohammad Zare",
 phoneLabel:"Phone & WhatsApp",emailLabel:"Email",factoryLabel:"Factory",factoryVal:"Eshtehard, Iran",
-whatsappBtn:"Message on WhatsApp",telegramBtn:"Telegram bot",youtubeBtn:"▶️ YouTube channel",
+whatsappBtn:"Message on WhatsApp",telegramBtn:"Telegram bot",youtubeBtn:"YouTube channel",themeToDark:"Dark theme",themeToLight:"Light theme",
 footerText:"Manufacturer of recycled, re-refined Group I base oil in Eshtehard, Iran; bulk supply at most Iranian customs and export to the Middle East, Africa and worldwide.",
 footerRights:"© Petro Pars Diaco Sanat — All rights reserved.",
 aboutImgAlt:"Golden base oil samples in a quality-control laboratory",exportImgAlt:"Drums and IBC containers at an export terminal beside a cargo ship"
@@ -844,7 +907,7 @@ contactKicker:"اتصل بنا",contactTitle:"تواصل معنا",
 contactLead:"لاستفسارات الأسعار وطلبات العينات وتنسيق التصدير، تواصل مباشرة مع مدير المصنع — أو قدّم طلبًا في لوحة العميل.",
 managerRole:"مدير المصنع",managerName:"محمد زارع",
 phoneLabel:"الهاتف وواتساب",emailLabel:"البريد الإلكتروني",factoryLabel:"المصنع",factoryVal:"اشتهارد، إيران",
-whatsappBtn:"مراسلة عبر واتساب",telegramBtn:"روبوت تلغرام",youtubeBtn:"▶️ قناة يوتيوب",
+whatsappBtn:"مراسلة عبر واتساب",telegramBtn:"روبوت تلغرام",youtubeBtn:"قناة يوتيوب",themeToDark:"الوضع الداكن",themeToLight:"الوضع الفاتح",
 footerText:"مصنّع زيت الأساس المعاد تدويره والمكرر ثانية من المجموعة I في اشتهارد بإيران؛ توريد بالجملة في معظم الجمارك الإيرانية وتصدير إلى الشرق الأوسط وأفريقيا وجميع أنحاء العالم.",
 footerRights:"© بترو بارس دياكو صنعت — جميع الحقوق محفوظة.",
 aboutImgAlt:"عينات زيت أساس ذهبية في مختبر مراقبة الجودة",exportImgAlt:"براميل وحاويات IBC في محطة تصدير بجانب سفينة شحن"
@@ -925,7 +988,7 @@ contactKicker:"İletişim",contactTitle:"Bize ulaşın",
 contactLead:"Fiyat talepleri, numune istekleri ve ihracat koordinasyonu için fabrika müdürüyle doğrudan iletişime geçin — veya müşteri panelinden talep gönderin.",
 managerRole:"Fabrika Müdürü",managerName:"Mohammad Zare",
 phoneLabel:"Telefon ve WhatsApp",emailLabel:"E-posta",factoryLabel:"Fabrika",factoryVal:"Eştehard, İran",
-whatsappBtn:"WhatsApp'tan yazın",telegramBtn:"Telegram botu",youtubeBtn:"▶️ YouTube kanalı",
+whatsappBtn:"WhatsApp'tan yazın",telegramBtn:"Telegram botu",youtubeBtn:"YouTube kanalı",themeToDark:"Koyu tema",themeToLight:"Açık tema",
 footerText:"İran'ın Eştehard kentinde geri dönüştürülmüş, ikinci rafinasyon Grup I baz yağ üreticisi; çoğu İran gümrüğünde dökme tedarik ve Orta Doğu, Afrika ve tüm dünyaya ihracat.",
 footerRights:"© Petro Pars Diaco Sanat — Tüm hakları saklıdır.",
 aboutImgAlt:"Kalite kontrol laboratuvarında altın baz yağ numuneleri",exportImgAlt:"Yük gemisinin yanında ihracat terminalinde variller ve IBC konteynerler"
@@ -1006,7 +1069,7 @@ contactKicker:"संपर्क",contactTitle:"हमसे संपर्क
 contactLead:"मूल्य पूछताछ, नमूना अनुरोध व निर्यात समन्वय के लिए फ़ैक्टरी प्रबंधक से सीधे संपर्क करें — या ग्राहक पैनल में अनुरोध भेजें।",
 managerRole:"फ़ैक्टरी प्रबंधक",managerName:"Mohammad Zare",
 phoneLabel:"फ़ोन व WhatsApp",emailLabel:"ईमेल",factoryLabel:"फ़ैक्टरी",factoryVal:"एश्तेहार्द, ईरान",
-whatsappBtn:"WhatsApp पर संदेश भेजें",telegramBtn:"टेलीग्राम बॉट",youtubeBtn:"▶️ YouTube चैनल",
+whatsappBtn:"WhatsApp पर संदेश भेजें",telegramBtn:"टेलीग्राम बॉट",youtubeBtn:"YouTube चैनल",themeToDark:"डार्क थीम",themeToLight:"लाइट थीम",
 footerText:"ईरान के एश्तेहार्द में रीसाइकल, द्वितीय परिशोधन ग्रुप I बेस ऑयल निर्माता; अधिकांश ईरानी सीमा-शुल्क केंद्रों पर बल्क आपूर्ति और मध्य पूर्व, अफ्रीका व पूरी दुनिया में निर्यात।",
 footerRights:"© पेट्रो पार्स डियाको सनत — सर्वाधिकार सुरक्षित।",
 aboutImgAlt:"गुणवत्ता-नियंत्रण प्रयोगशाला में सुनहरे बेस ऑयल नमूने",exportImgAlt:"कार्गो जहाज़ के पास निर्यात टर्मिनल पर ड्रम व IBC कंटेनर"
@@ -1018,6 +1081,36 @@ var lang="fa", curGrade="SN150", guideApp=null, guideDuty=null;
 var account=null, user=null, myRequests=[], panelTab="register", dashTab="inquiry", pendingGrade=null, lastMessage="";
 
 function t(){return T[lang];}
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>';
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>';
+function curTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function paintThemeBtn(){
+  var dark=curTheme()==="dark",d=t();
+  $("#themeIcon").innerHTML=dark?SUN:MOON;
+  $("#themeLabel").textContent=dark?d.themeToLight:d.themeToDark;
+  var b=$("#themeToggle");b.setAttribute("aria-pressed",dark?"true":"false");
+  b.setAttribute("aria-label",dark?d.themeToLight:d.themeToDark);
+  var m=document.getElementById("themeColor");if(m)m.setAttribute("content",dark?"#070707":"#f6f8f7");
+}
+function setTheme(th,save){
+  document.documentElement.setAttribute("data-theme",th);
+  if(save){try{localStorage.setItem("petropars-theme",th);}catch(e){}}
+  paintThemeBtn();
+}
+var revealIO=null;
+function initReveal(){
+  var els=document.querySelectorAll(".sec-head,.trust-item,.scard,.pack,.region,.step,.about-img,.export-img,.docs-note");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
+  if(!revealIO){revealIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");revealIO.unobserve(en.target);}});
+  },{threshold:.08,rootMargin:"0px 0px -4% 0px"});}
+  els.forEach(function(e,i){
+    if(e.classList.contains("rv"))return;
+    e.classList.add("rv");
+    e.style.transitionDelay=((i%4)*60)+"ms";
+    revealIO.observe(e);
+  });
+}
 function $(s){return document.querySelector(s);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function toast(msg){var el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2600);}
@@ -1033,7 +1126,7 @@ function renderStatic(){
   $("#heroTitle").innerHTML=d.heroTitle;
   $("#aboutImg").alt=d.aboutImgAlt;
   $("#exportImg").alt=d.exportImgAlt;
-  document.querySelectorAll(".langs button").forEach(function(b){
+document.querySelectorAll(".langs button").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-lang")===lang);
   });
   $("#heroChips").innerHTML=d.chips.map(function(c){
@@ -1066,7 +1159,7 @@ function renderStatic(){
   document.querySelectorAll("[data-faq]").forEach(function(b){
     b.addEventListener("click",function(){b.parentElement.classList.toggle("open");});
   });
-  renderProducts(); renderGuide(); renderPanel();
+  renderProducts(); renderGuide(); renderPanel(); paintThemeBtn(); initReveal();
 }
 
 function renderProducts(){
@@ -1077,6 +1170,7 @@ function renderProducts(){
   document.querySelectorAll("[data-grade]").forEach(function(b){
     b.addEventListener("click",function(){curGrade=b.getAttribute("data-grade");renderProducts();});
   });
+  $("#productCard").setAttribute("data-grade",curGrade);
   var spec=SPECS[curGrade];
   var right;
   if(spec){
@@ -1304,6 +1398,9 @@ function submitSample(){
   ],d.tabSample+" · "+recipient);
 }
 
+$("#themeToggle").addEventListener("click",function(){
+  setTheme(curTheme()==="dark"?"light":"dark",true);
+});
 document.querySelectorAll(".langs button").forEach(function(b){
   b.addEventListener("click",function(){lang=b.getAttribute("data-lang");renderStatic();});
 });
