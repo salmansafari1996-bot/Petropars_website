@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColor" content="#f6f8f7">
 <script>
@@ -124,7 +124,7 @@ if(chosen!=="fa"){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
+<style id="siteStyle">
 :root{
   --teal-950:#042e2c; --teal-900:#063f3d; --teal-700:#0a5c57; --teal-500:#0e7c74;
   --amber:#e8a33d; --amber-600:#b57614;
@@ -772,7 +772,260 @@ section[id],main[id]{scroll-margin-top:84px}
   .menu-btn{padding:8px 13px}
   .langs button{min-height:34px}
 }
+
+/* ===== display-mode choice: auto / mobile / desktop =====
+   Auto keeps the responsive behaviour above untouched. Mobile forces the
+   phone layout (the head script also replays every max-width rule under
+   html[data-view="mobile"], so forced mobile matches a real phone);
+   the rules below are the phone-width column plus corrections that must
+   win over that replay. Desktop forces the full layout: on phones via a
+   1280px viewport, on narrow desktop windows via zoom (see applyView),
+   with the max-width:1020px block below as the structural fallback. */
+.view-toggle{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;line-height:1.4;min-height:44px;box-shadow:var(--shadow-sm);white-space:nowrap;transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .25s ease}
+.view-toggle:hover{border-color:var(--amber);color:var(--amber-600)}
+.view-toggle svg{width:19px;height:19px;stroke:var(--amber-600);flex:none;display:block}
+.view-toggle.on{border-color:var(--amber);background:var(--bg-warm);color:var(--amber-600)}
+[data-theme="dark"] .view-toggle{background:#14110c;border-color:#57451f;color:#f0d9a8}
+[data-theme="dark"] .view-toggle.on{background:#2a2110;border-color:var(--amber);color:#ffd98a}
+#viewIcon{display:inline-flex;flex:none}
+@media (max-width:1600px){.view-toggle{padding:8px 9px;font-size:12.5px}}
+@media (max-width:560px){.view-toggle{order:2;padding:8px 11px}}
+/* With the extra header button, tighten the one-row desktop header in the
+   1021–1360px range so nothing is pushed off-screen at 1280px. */
+@media (min-width:1021px) and (max-width:1360px){
+  .head-in{gap:4px}
+  .brand{gap:6px}.brand b{font-size:15px}
+  nav.main a{padding:8px 2px;font-size:12px}
+  .langs{padding:2px}
+  .langs button{min-width:28px;padding:6px 3px;font-size:11.5px}
+  .theme-toggle,.view-toggle{padding:8px 7px;font-size:12px}
+  .head-panel{padding:9px 9px;font-size:14px}
+}
+/* Anchored sections clear the sticky header at its real height in every
+   mode/language (the extra header button can wrap it taller). */
+section[id],main[id]{scroll-margin-top:calc(var(--head-h,84px) + 10px)}
+
+/* --- forced mobile: phone-width column, single-column layout --- */
+html[data-view="mobile"]{background:#e2eae7}
+[data-theme="dark"][data-view="mobile"]{background:#000}
+html[data-view="mobile"] body{width:min(100%,480px);margin-inline:auto;box-shadow:0 0 0 1px var(--line),0 0 72px rgba(6,63,61,.2)}
+html[data-view="mobile"] .wrap{width:calc(100% - 32px)}
+html[data-view="mobile"] .head-in{width:calc(100% - 28px);flex-wrap:wrap;gap:8px;padding:9px 0}
+html[data-view="mobile"] .brand{gap:8px}
+html[data-view="mobile"] .brand b{font-size:15px;white-space:nowrap}
+html[data-view="mobile"] .brand .brand-text span{display:none}
+html[data-view="mobile"] .brand-mark{height:auto;padding:0;border:0;background:transparent;box-shadow:none}
+html[data-view="mobile"] .brand-mark img{height:30px}
+html[data-view="mobile"] nav.main{display:none}
+html[data-view="mobile"] .menu-btn{display:inline-flex;order:2;padding:8px 13px}
+html[data-view="mobile"] nav.main.open{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px 20px 16px;z-index:49}
+html[data-view="mobile"] nav.main.open a{padding:12px 14px;font-size:16px;min-height:48px;border-radius:12px}
+html[data-view="mobile"] .langs{order:3;width:100%;justify-content:space-between;padding:3px}
+html[data-view="mobile"] .langs button{flex:1;padding:7px 4px;min-width:32px;min-height:34px;font-size:12px}
+html[data-view="mobile"] .theme-toggle,html[data-view="mobile"] .view-toggle{order:2;padding:8px 11px}
+html[data-view="mobile"] #themeLabel{display:none}
+html[data-view="mobile"] .head-panel{order:2;padding:9px 14px;font-size:14.5px}
+html[data-view="mobile"] section{padding:60px 0}
+html[data-view="mobile"] .sec-head h2{font-size:28px}
+html[data-view="mobile"] .hero{min-height:0}
+html[data-view="mobile"] .hero-in{width:calc(100% - 40px);padding:64px 0 52px}
+html[data-view="mobile"] .hero h1{font-size:34px;max-width:calc(100% - 78px)}
+html[data-view="mobile"] .hero-sub{font-size:16.5px;max-width:100%}
+html[data-view="mobile"] .hero-drop{width:72px;top:74px;inset-inline-end:30px;opacity:.92}
+html[data-view="mobile"] .hero-ctas,html[data-view="mobile"] .hero-chips{padding-inline-end:60px}
+html[data-view="mobile"] .hero-ctas .btn{flex:1}
+html[data-view="mobile"] .hero-chips{grid-template-columns:repeat(2,1fr)}
+html[data-view="mobile"] .trust-grid{grid-template-columns:1fr 1fr;transform:translateY(-24px)}
+html[data-view="mobile"] .trust-item{padding:19px 16px;border-bottom:1px solid var(--line)}
+html[data-view="mobile"] .trust-item:nth-child(2n){border-inline-end:0}
+html[data-view="mobile"] .trust-item .ic{width:46px;height:46px;margin-bottom:10px}
+html[data-view="mobile"] .about-grid,html[data-view="mobile"] .panel-grid,html[data-view="mobile"] .contact-grid{grid-template-columns:1fr;gap:34px}
+html[data-view="mobile"] .product-card{grid-template-columns:1fr}
+html[data-view="mobile"] .product-side{padding:32px 28px}
+html[data-view="mobile"] .product-side h3{font-size:44px}
+html[data-view="mobile"] .spec-chip{flex:1 1 30%;text-align:center}
+html[data-view="mobile"] .product-ctas .btn{flex:1 1 100%}
+html[data-view="mobile"] .spec-table th,html[data-view="mobile"] .spec-table td{padding:13px 14px;font-size:14.5px}
+html[data-view="mobile"] .spec-table td.meth,html[data-view="mobile"] .spec-table th.meth{display:none}
+html[data-view="mobile"] .grade-tabs{display:grid;grid-template-columns:1fr 1fr}
+html[data-view="mobile"] .grade-tabs button{flex:1;padding:11px 8px;justify-content:center}
+html[data-view="mobile"] .grade-mini{grid-template-columns:repeat(2,1fr)}
+html[data-view="mobile"] .cards4,html[data-view="mobile"] .cards3,html[data-view="mobile"] .steps{grid-template-columns:1fr}
+html[data-view="mobile"] .pack-grid{grid-template-columns:repeat(2,1fr)}
+html[data-view="mobile"] .pack-grid .pack:last-child{grid-column:span 2}
+html[data-view="mobile"] .panel-shell{padding:34px 22px;border-radius:24px}
+html[data-view="mobile"] .guide-card{padding:26px 20px}
+html[data-view="mobile"] .form-2{grid-template-columns:1fr}
+html[data-view="mobile"] .send-btns .btn{flex:1}
+html[data-view="mobile"] .export-img img{aspect-ratio:4/3}
+html[data-view="mobile"] .compare-box h3{font-size:22px}
+html[data-view="mobile"] .cmp-head{display:none}
+html[data-view="mobile"] .cmp-row{grid-template-columns:1fr 1fr;padding:8px 4px}
+html[data-view="mobile"] .cmp-row>div{border-inline-end:0;padding:9px 14px}
+html[data-view="mobile"] .cmp-prop{grid-column:1/-1;padding-bottom:2px}
+html[data-view="mobile"] .cmp-val::before,html[data-view="mobile"] .cmp-coa::before{content:attr(data-grade);display:block;font-size:12.5px;color:var(--muted);font-weight:800}
+html[data-view="mobile"] .calc-card{padding:26px 20px}
+html[data-view="mobile"] .calc-grid{grid-template-columns:1fr}
+html[data-view="mobile"] .calc-vol{padding:22px}
+html[data-view="mobile"] .calc-vol .big{font-size:30px}
+html[data-view="mobile"] .calc-vol .vol-meta{margin-inline-start:0;text-align:start}
+html[data-view="mobile"] .calc-packs{grid-template-columns:repeat(2,1fr)}
+html[data-view="mobile"] .tons-row{flex-direction:column}
+html[data-view="mobile"] .tons-row .pills{display:grid;grid-template-columns:repeat(4,1fr)}
+html[data-view="mobile"] .tons-row .pills button{padding:11px 4px}
+html[data-view="mobile"] .tons-input{flex:none}
+html[data-view="mobile"] .tons-input input{height:52px}
+html[data-view="mobile"] .map-box{padding:22px 14px}
+html[data-view="mobile"] .map-box h3{font-size:21px}
+html[data-view="mobile"] .map-pin text{font-size:21px}
+html[data-view="mobile"] .catalog-card .btn{margin-inline-start:0;flex:1}
+html[data-view="mobile"] .video-sec{padding:26px 0 46px}
+html[data-view="mobile"] .video-panel{grid-template-columns:1fr;gap:28px;padding:28px 18px;border-radius:24px}
+html[data-view="mobile"] .video-copy h2{font-size:27px}
+html[data-view="mobile"] .video-copy p{margin-bottom:18px}
+html[data-view="mobile"] .video-copy .btn{width:100%}
+html[data-view="mobile"] .video-frame{border-radius:16px}
+html[data-view="mobile"] .video-play .disc{width:68px;height:68px}
+html[data-view="mobile"] .video-play .disc svg{width:27px;height:27px}
+html[data-view="mobile"] .contact-card{padding:26px 22px}
+html[data-view="mobile"] .contact-row{gap:12px}
+html[data-view="mobile"] .contact-row .ic{width:44px;height:44px}
+html[data-view="mobile"] .contact-row b{font-size:15.5px;white-space:nowrap}
+html[data-view="mobile"] .contact-btns .btn{flex:1 1 44%}
+html[data-view="mobile"] .float-btns{inset-inline-end:max(14px,calc((100vw - 480px)/2 + 14px));bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html[data-view="mobile"] .float-btn{width:48px;height:48px}
+html[data-view="mobile"] .float-btn svg{width:25px;height:25px;margin:0 11.5px}
+html[data-view="mobile"] .toast{max-width:min(440px,calc(100vw - 40px))}
+
+/* --- forced desktop on a narrow window: full desktop structure --- */
+@media (max-width:1020px){
+  html[data-view="desktop"] .wrap{width:min(1180px,100% - 40px)}
+  html[data-view="desktop"] .head-in{width:min(1500px,calc(100% - 28px));gap:6px;flex-wrap:wrap;padding:12px 0}
+  html[data-view="desktop"] .brand{gap:8px}
+  html[data-view="desktop"] .brand b{font-size:15.5px;white-space:nowrap}
+  html[data-view="desktop"] .brand .brand-text span{display:none}
+  html[data-view="desktop"] .brand-mark{height:auto;padding:0;border:0;background:transparent;box-shadow:none}
+  html[data-view="desktop"] .brand-mark img{height:32px}
+  html[data-view="desktop"] nav.main{display:flex;gap:0;flex-wrap:wrap;position:static;flex-direction:row;background:transparent;border-bottom:0;box-shadow:none;padding:0}
+  html[data-view="desktop"] nav.main a{padding:8px 3px;font-size:12.5px;min-height:40px;border-radius:10px}
+  html[data-view="desktop"] .menu-btn{display:none}
+  html[data-view="desktop"] .langs{order:0;width:auto;justify-content:flex-start;padding:3px}
+  html[data-view="desktop"] .langs button{flex:none;padding:6px 5px;min-width:32px;min-height:36px;font-size:12px}
+  html[data-view="desktop"] .theme-toggle,html[data-view="desktop"] .view-toggle{order:0;padding:8px 9px;font-size:12.5px}
+  html[data-view="desktop"] #themeLabel{display:inline}
+  html[data-view="desktop"] .head-panel{order:0;padding:9px 11px;font-size:15px}
+  html[data-view="desktop"] section{padding:84px 0}
+  html[data-view="desktop"] .hero{min-height:min(760px,92svh)}
+  html[data-view="desktop"] .hero-in{width:min(1180px,100% - 40px);padding:110px 0 64px}
+  html[data-view="desktop"] .hero h1,html[data-view="desktop"] .hero-sub{max-width:min(720px,calc(100% - 190px))}
+  html[data-view="desktop"] .hero-drop{width:150px;top:16%;inset-inline-end:6%;opacity:1}
+  html[data-view="desktop"] .hero-ctas,html[data-view="desktop"] .hero-chips{padding-inline-end:0}
+  html[data-view="desktop"] .hero-ctas .btn{flex:none}
+  html[data-view="desktop"] .hero-chips{grid-template-columns:repeat(4,1fr)}
+  html[data-view="desktop"] .trust-grid{grid-template-columns:repeat(4,1fr);transform:translateY(-34px)}
+  html[data-view="desktop"] .trust-item{padding:24px 22px;border-bottom:0}
+  html[data-view="desktop"] .trust-item:nth-child(2n){border-inline-end:1px solid var(--line)}
+  html[data-view="desktop"] .trust-item:last-child{border-inline-end:0}
+  html[data-view="desktop"] .trust-item .ic{width:54px;height:54px;margin-bottom:12px}
+  html[data-view="desktop"] .about-grid{grid-template-columns:1.05fr .95fr;gap:52px}
+  html[data-view="desktop"] .panel-grid{grid-template-columns:.9fr 1.1fr;gap:44px}
+  html[data-view="desktop"] .contact-grid{grid-template-columns:1fr 1fr;gap:44px}
+  html[data-view="desktop"] .product-card{grid-template-columns:.85fr 1.15fr}
+  html[data-view="desktop"] .product-side{padding:40px 36px}
+  html[data-view="desktop"] .product-side h3{font-size:56px}
+  html[data-view="desktop"] .spec-chip{flex:none;text-align:start}
+  html[data-view="desktop"] .product-ctas .btn{flex:none}
+  html[data-view="desktop"] .product-ctas .btn-amber{flex:1 1 210px}
+  html[data-view="desktop"] .spec-table th,html[data-view="desktop"] .spec-table td{padding:15px 22px;font-size:15.5px}
+  html[data-view="desktop"] .spec-table td.meth,html[data-view="desktop"] .spec-table th.meth{display:table-cell}
+  html[data-view="desktop"] .grade-tabs{display:flex}
+  html[data-view="desktop"] .grade-tabs button{flex:none;padding:11px 26px;justify-content:flex-start}
+  html[data-view="desktop"] .grade-mini{grid-template-columns:repeat(4,1fr)}
+  html[data-view="desktop"] .cards4{grid-template-columns:repeat(4,1fr)}
+  html[data-view="desktop"] .cards3,html[data-view="desktop"] .steps{grid-template-columns:repeat(3,1fr)}
+  html[data-view="desktop"] .pack-grid{grid-template-columns:repeat(5,1fr)}
+  html[data-view="desktop"] .pack-grid .pack:last-child{grid-column:auto}
+  html[data-view="desktop"] .panel-shell{padding:52px;border-radius:30px}
+  html[data-view="desktop"] .guide-card{padding:38px}
+  html[data-view="desktop"] .form-2{grid-template-columns:1fr 1fr}
+  html[data-view="desktop"] .send-btns .btn{flex:none}
+  html[data-view="desktop"] .export-img img{aspect-ratio:21/9}
+  html[data-view="desktop"] .cmp-head{display:grid}
+  html[data-view="desktop"] .cmp-row{grid-template-columns:1.35fr 1fr 1fr 1fr 1fr;padding:0}
+  html[data-view="desktop"] .cmp-row>div{border-inline-end:1px solid var(--line);padding:15px 18px}
+  html[data-view="desktop"] .cmp-row>div:last-child{border-inline-end:0}
+  html[data-view="desktop"] .cmp-prop{grid-column:auto;padding:15px 18px}
+  html[data-view="desktop"] .cmp-val::before,html[data-view="desktop"] .cmp-coa::before{content:none}
+  html[data-view="desktop"] .calc-card{padding:38px}
+  html[data-view="desktop"] .calc-grid{grid-template-columns:1fr 1fr}
+  html[data-view="desktop"] .calc-vol{padding:26px 30px}
+  html[data-view="desktop"] .calc-vol .vol-meta{margin-inline-start:auto;text-align:end}
+  html[data-view="desktop"] .calc-packs{grid-template-columns:repeat(4,1fr)}
+  html[data-view="desktop"] .tons-row{flex-direction:row}
+  html[data-view="desktop"] .tons-row .pills{display:flex}
+  html[data-view="desktop"] .tons-row .pills button{padding:11px 22px}
+  html[data-view="desktop"] .tons-input{flex:1 1 150px}
+  html[data-view="desktop"] .tons-input input{height:100%}
+  html[data-view="desktop"] .map-box{padding:30px}
+  html[data-view="desktop"] .map-pin text{font-size:16px}
+  html[data-view="desktop"] .catalog-card .btn{margin-inline-start:auto;flex:none}
+  html[data-view="desktop"] .video-sec{padding:34px 0 58px}
+  html[data-view="desktop"] .video-panel{grid-template-columns:.82fr 1.55fr;gap:42px;padding:46px;border-radius:30px}
+  html[data-view="desktop"] .video-copy p{margin-bottom:22px}
+  html[data-view="desktop"] .video-copy .btn{width:auto}
+  html[data-view="desktop"] .video-frame{border-radius:20px}
+  html[data-view="desktop"] .video-play .disc{width:86px;height:86px}
+  html[data-view="desktop"] .video-play .disc svg{width:34px;height:34px}
+  html[data-view="desktop"] .contact-card{padding:34px}
+  html[data-view="desktop"] .contact-row{gap:16px}
+  html[data-view="desktop"] .contact-row .ic{width:50px;height:50px}
+  html[data-view="desktop"] .contact-row b{font-size:17.5px;white-space:normal}
+  html[data-view="desktop"] .contact-btns .btn{flex:none}
+  html[data-view="desktop"] .float-btns{inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html[data-view="desktop"] .float-btn{width:56px;height:56px}
+  html[data-view="desktop"] .float-btn svg{width:28px;height:28px;margin:0 14px}
+}
+@media print{
+  html{zoom:1!important}
+  html[data-view="mobile"] body{width:auto;margin-inline:0;box-shadow:none}
+}
 </style>
+<script>
+/* Display mode, resolved before first paint: saved choice, else auto.
+   Desktop on a phone = a 1280px layout viewport scaled to fit.
+   Mobile on a big screen = every max-width rule replayed under
+   html[data-view="mobile"] (inserted before the site stylesheet so the
+   hand-written mobile corrections there win on equal specificity). */
+(function(){
+var root=document.documentElement,mode="auto";
+try{mode=localStorage.getItem("petropars-view")||"auto";}catch(e){}
+if(mode!=="mobile"&&mode!=="desktop")mode="auto";
+root.setAttribute("data-view",mode);
+if(mode==="desktop"){
+  var meta=document.getElementById("viewportMeta");
+  if(meta)meta.setAttribute("content","width=1280, viewport-fit=cover");
+}
+try{
+  var sheet=document.getElementById("siteStyle").sheet,out=[];
+  var addRule=function(rule){
+    if(!rule.selectorText||!rule.style)return;
+    var sels=rule.selectorText.split(",").map(function(s){return s.trim();})
+      .filter(function(s){return s&&s.indexOf("[data-view")<0;});
+    if(!sels.length)return;
+    out.push(sels.map(function(s){return 'html[data-view="mobile"] '+s;}).join(",")+"{"+rule.style.cssText+"}");
+  };
+  Array.prototype.forEach.call(sheet.cssRules,function(rule){
+    if(rule.type===4&&/max-width/.test(rule.conditionText)&&!/min-width/.test(rule.conditionText)){
+      Array.prototype.forEach.call(rule.cssRules,addRule);
+    }
+  });
+  var st=document.createElement("style");
+  st.id="forcedMobileStyle";
+  st.textContent=out.join("\n");
+  document.head.insertBefore(st,document.getElementById("siteStyle"));
+}catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -800,6 +1053,7 @@ section[id],main[id]{scroll-margin-top:84px}
       <button type="button" data-lang="hi">हिन्दी</button>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"><span id="themeIcon" aria-hidden="true"></span><span id="themeLabel"></span></button>
+    <button type="button" class="view-toggle" id="viewToggle"><span id="viewIcon" aria-hidden="true"></span><span id="viewLabel"></span></button>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="menuLabel"></span></button>
     <a class="btn btn-amber head-panel" href="#panel" data-i18n="panelBtn"></a>
   </div>
@@ -1771,7 +2025,7 @@ document.querySelectorAll(".langs button").forEach(function(b){
   document.querySelectorAll("[data-faq]").forEach(function(b){
     b.setAttribute("aria-expanded",b.parentElement.classList.contains("open")?"true":"false");b.addEventListener("click",function(){var o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
   });
-  renderProducts(); renderGuide(); renderPanel(); renderCompare(); renderCalc(); renderMap(); renderCatalog(); paintThemeBtn(); initReveal();
+  renderProducts(); renderGuide(); renderPanel(); renderCompare(); renderCalc(); renderMap(); renderCatalog(); paintThemeBtn(); paintViewBtn(); initReveal();
   $("#navCalc").textContent=x().navCalc;
   $("#videoKicker").textContent=x().videoKicker;$("#videoTitle").textContent=x().videoTitle;$("#videoLead").textContent=x().videoLead;
   $("#videoPlayLabel").textContent=x().videoPlay;$("#videoPlay").setAttribute("aria-label",x().videoPlay);
@@ -2486,6 +2740,90 @@ function downloadCatalog(){
 $("#themeToggle").addEventListener("click",function(){
   setTheme(curTheme()==="dark"?"light":"dark",true);
 });
+
+/* ===== display mode: auto -> mobile -> desktop -> auto =====
+   The choice is saved and restored before first paint by the head script.
+   Desktop: a 1280px viewport on phones; on a narrow desktop window the
+   viewport tag is ignored, so zoom scales a 1280px layout to fit instead
+   (checked after two frames, once a phone has applied the viewport tag
+   and reports innerWidth 1280, so it never gets zoomed twice). */
+var VIEW_MODES=["auto","mobile","desktop"];
+var VIEW_I18N={
+  fa:{auto:"خودکار",mobile:"موبایل",desktop:"دسکتاپ",mode:"حالت نمایش",next:"حالت بعدی"},
+  en:{auto:"Auto",mobile:"Mobile",desktop:"Desktop",mode:"Display mode",next:"next"},
+  ar:{auto:"تلقائي",mobile:"الجوال",desktop:"الحاسوب",mode:"وضع العرض",next:"التالي"},
+  tr:{auto:"Otomatik",mobile:"Mobil",desktop:"Masaüstü",mode:"Görünüm modu",next:"sonraki"},
+  hi:{auto:"ऑटो",mobile:"मोबाइल",desktop:"डेस्कटॉप",mode:"डिस्प्ले मोड",next:"अगला"}
+};
+var VIEW_ICONS={
+  auto:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="13" height="10" rx="1.8"/><path d="M6 18.5h6M9 14.5v4"/><rect x="16" y="9" width="5.5" height="11.5" rx="1.6"/><path d="M18.1 17.9h1.3"/></svg>',
+  mobile:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.6h2.4"/></svg>',
+  desktop:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>'
+};
+var viewMode=document.documentElement.getAttribute("data-view");
+if(VIEW_MODES.indexOf(viewMode)<0)viewMode="auto";
+var pendingViewRatio=null;
+function paintViewBtn(){
+  var d=VIEW_I18N[lang]||VIEW_I18N.en;
+  var next=VIEW_MODES[(VIEW_MODES.indexOf(viewMode)+1)%VIEW_MODES.length];
+  $("#viewIcon").innerHTML=VIEW_ICONS[viewMode];
+  $("#viewLabel").textContent=d[viewMode];
+  var b=$("#viewToggle");
+  b.classList.toggle("on",viewMode!=="auto");
+  var label=d.mode+": "+d[viewMode]+" — "+d.next+": "+d[next];
+  b.setAttribute("aria-label",label);
+  b.setAttribute("title",label);
+}
+function updateHeadH(){
+  var h=document.querySelector("header");
+  if(h)document.documentElement.style.setProperty("--head-h",h.offsetHeight+"px");
+}
+function restoreViewRatio(){
+  if(pendingViewRatio==null)return;
+  var r=pendingViewRatio;pendingViewRatio=null;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    if(max>0)window.scrollTo(0,Math.round(r*max));
+  });});
+}
+function scheduleDesktopZoom(){
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(viewMode!=="desktop")return;
+    var root=document.documentElement;
+    var cur=parseFloat(root.style.zoom)||1;
+    var base=window.innerWidth*cur;
+    root.style.zoom=base<1279?String(base/1280):"";
+    updateHeadH();
+    restoreViewRatio();
+  });});
+}
+function applyView(save){
+  var root=document.documentElement;
+  root.setAttribute("data-view",viewMode);
+  var meta=document.getElementById("viewportMeta");
+  if(meta)meta.setAttribute("content",viewMode==="desktop"
+    ?"width=1280, viewport-fit=cover"
+    :"width=device-width, initial-scale=1, viewport-fit=cover");
+  if(viewMode==="desktop"){scheduleDesktopZoom();}
+  else{root.style.zoom="";restoreViewRatio();}
+  closeMenu();
+  paintViewBtn();
+  if(save){try{localStorage.setItem("petropars-view",viewMode);}catch(e){}}
+  requestAnimationFrame(updateHeadH);
+}
+$("#viewToggle").addEventListener("click",function(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  pendingViewRatio=max>0?window.scrollY/max:0;
+  viewMode=VIEW_MODES[(VIEW_MODES.indexOf(viewMode)+1)%VIEW_MODES.length];
+  applyView(true);
+});
+window.addEventListener("resize",function(){
+  updateHeadH();
+  if(viewMode==="desktop")scheduleDesktopZoom();
+});
+if("ResizeObserver" in window){
+  new ResizeObserver(updateHeadH).observe(document.querySelector("header"));
+}
 document.querySelectorAll(".langs button").forEach(function(b){
   b.addEventListener("click",function(){
     var typed={};
@@ -2531,6 +2869,8 @@ document.addEventListener("keydown",function(ev){
   v.addEventListener("error",function(){b.classList.add("hide");},true);
 })();
 renderStatic();
+applyView(false);
+updateHeadH();
 </script>
 </body>
 </html>
