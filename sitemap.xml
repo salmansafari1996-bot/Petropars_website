@@ -1,4 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://petroparsdiyakosanat.loc.cc/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/?lang=fa</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/?lang=ar</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/?lang=tr</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroparsdiyakosanat.loc.cc/?lang=hi</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://petroparsdiyakosanat.loc.cc/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://petroparsdiyakosanat.loc.cc/?lang=fa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://petroparsdiyakosanat.loc.cc/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://petroparsdiyakosanat.loc.cc/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://petroparsdiyakosanat.loc.cc/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://petroparsdiyakosanat.loc.cc/?lang=hi"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
