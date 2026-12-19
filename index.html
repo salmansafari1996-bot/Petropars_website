@@ -2418,7 +2418,7 @@ function renderPanel(){
   var sel=pendingGrade||curGrade;
   card.innerHTML=
     '<div class="dash-head"><span class="avatar">'+esc((user.name||"?").trim().charAt(0))+'</span>'+
-    '<div><b>'+esc(d.welcome)+'، '+esc(user.name)+'</b><span>'+esc(user.company||user.contact)+'</span></div>'+
+    '<div><b>'+esc(d.welcome)+((lang==='fa'||lang==='ar')?'، ':', ')+esc(user.name)+'</b><span>'+esc(user.company||user.contact)+'</span></div>'+
     '<button type="button" class="btn btn-outline btn-sm" id="logoutBtn">'+esc(d.logout)+'</button></div>'+
     '<div class="price-note">'+esc(d.priceNote)+'</div>'+
     '<div class="tabs"><button type="button" data-dtab="inquiry" class="'+(isInq?"on":"")+'">'+esc(d.tabInquiry)+'</button>'+
