@@ -1068,6 +1068,7 @@ try{
             <source src="petropars-site-video.mp4" type="video/mp4">
             <a href="petropars-site-video.mp4">Petro Pars Diyako Sanat — factory &amp; products film</a>
           </video>
+          <script>document.getElementById("factoryVideo").removeAttribute("controls");</script>
           <button type="button" class="video-play" id="videoPlay">
             <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></span>
             <span class="play-label" id="videoPlayLabel"></span>
@@ -2850,12 +2851,13 @@ document.addEventListener("keydown",function(ev){
   }else{loadPoster();}
   b.addEventListener("click",function(){
     loadPoster();
+    v.controls=true;
     var pr=v.play();
-    if(pr&&pr.catch)pr.catch(function(){b.classList.remove("hide");});
+    if(pr&&pr.catch)pr.catch(function(){v.controls=false;b.classList.remove("hide");});
     b.classList.add("hide");
   });
-  v.addEventListener("play",function(){b.classList.add("hide");});
-  v.addEventListener("ended",function(){b.classList.remove("hide");});
+  v.addEventListener("play",function(){v.controls=true;b.classList.add("hide");});
+  v.addEventListener("ended",function(){v.controls=false;b.classList.remove("hide");});
   v.addEventListener("error",function(){b.classList.add("hide");},true);
 })();
 renderStatic();
