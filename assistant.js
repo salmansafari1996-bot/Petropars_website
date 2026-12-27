@@ -368,9 +368,13 @@ function renderChips(){chips.innerHTML="";L[lang].chips.forEach(function(c){
  b.onclick=function(){ask(c);};chips.appendChild(b);});}
 /* in RTL answers wrap numeric ranges/units/Latin terms in LTR-isolated spans
    so e.g. 8.4–8.9 cSt never displays reversed as 8.9–8.4 */
-var LTR_RE=/([۰-۹٠-٩]+\s*°C|ISO\s*\d{4}|SN\d{3}|@[\w.]+|[-−+]?\d+(?:\.\d+)?(?:\s*[–-]\s*[-−+]?\d+(?:\.\d+)?)?(?:\s*(?:cSt|°C|g\/cm³|%))?|\+\d[\d ]*\d|°C|[A-Za-z][A-Za-z0-9@._\/-]*(?:\s+(?:[A-Za-z][A-Za-z0-9@._\/-]*|\d[\d.]*))*)/g;
+/* Phone FIRST as one token: if +98 / 902 / 909 / 0743 were separate LTR
+   isolates, RTL layout would display the groups reversed (Ehsan, 2026-12-27). */
+var PHONE_RE=/(^|[^\d۰-۹٠-٩])(?:(?:\+|00)?[9۹٩][\s-]?[8۸٨][\s-]?|[0۰٠][\s-]?)?[9۹٩][\s-]?[0۰٠][\s-]?[2۲٢][\s-]?[9۹٩][\s-]?[0۰٠][\s-]?[9۹٩][\s-]?[0۰٠][\s-]?[7۷٧][\s-]?[4۴٤][\s-]?[3۳٣](?![\d۰-۹٠-٩])/g;
+var LTR_RE=/(\+98 902 909 0743|\+\d{1,3}(?:[ -]\d{2,4}){2,4}|[۰-۹٠-٩]+\s*°C|ISO\s*\d{4}|SN\d{3}|@[\w.]+|[-−+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|[-−+]?\d+(?:\.\d+)?(?:\s*[–-]\s*[-−+]?\d+(?:\.\d+)?)?(?:\s*(?:cSt|°C|g\/cm³|%))?|°C|[A-Za-z][A-Za-z0-9@._\/-]*(?:\s+(?:[A-Za-z][A-Za-z0-9@._\/-]*|\d[\d.]*))*)/g;
 function setRich(el,text){
- text=String(text).replace(/(\d+(?:\.\d+)?)\s*°C\s*[-−]/g,"−$1 °C")
+ text=String(text).replace(PHONE_RE,"$1+98 902 909 0743")
+   .replace(/(\d+(?:\.\d+)?)\s*°C\s*[-−]/g,"−$1 °C")
    .replace(/°C\s*[-−]\s*(\d+(?:\.\d+)?)/g,"−$1 °C");
  if(L[lang].dir!=="rtl"){el.textContent=text;return;}
  el.textContent="";var last=0,m;LTR_RE.lastIndex=0;
