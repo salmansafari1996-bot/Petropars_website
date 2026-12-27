@@ -246,14 +246,14 @@ var KW=[
 ["hours",["ساعات کاری","کی پاسخ","working hours","open hours","ساعات العمل","çalışma saatleri","कार्य समय"]],
 ["why",["چرا شما","مزیت","why you","advantage","لماذا انتم","neden siz","avantaj","क्यों आप"]],
 ["compare",["مقایسه","تفاوت","فرق","compare","difference","vs","مقارنه","فرق","karşılaştır","fark","तुलना","अंतर"]],
-["price",["قیمت","نرخ","چند","قیمط","بهاش","قیمتش","ارزون","تخفیف","استعلام","price","cost","quote","quotation","how much","سعر","کم سعر","استعلام سعر","fiyat","ücret","ne kadar","मूल्य","कीमत","दाम","कितना"]],
+["price",["قیمت","نرخ","چند","قیمط","بهاش","قیمتش","ارزون","تخفیف","استعلام","price","cost","quote","quotation","how much","سعر","کم سعر","استعلام سعر","fiyat","ücret","ne kadar","मूल्य","कीमत","दाम","कितना","कितने का","कितने में"]],
 ["sample",["نمونه","سمپل","نمونهش","sample","عینه","numune","नमूना"]],
 ["spec",["آنالیز","انالیز","مشخصات","مشخصاط","آنالیزش","ویسکوزیته","فلش","چگالی","رنگ","نقطه","analysis","spec","viscosity","flash","density","pour","color","coa","تحلیل","مواصفات","لزوجه","کثافه","analiz","viskozite","yoğunluk","विश्लेषण","श्यानता","घनत्व"]],
 ["app",["کاربرد","مناسب","استفاده","application","use for","suitable","تطبیق","استخدام","مناسب","kullanım","uygun","उपयोग","उपयुक्त"]],
 ["grades",["گرید","انواع","محصول","grade","product","درجات","منتج","kalite","ürün","ग्रेड","उत्पाद"]],
 ["pack",["بسته بندی","بسته‌بندی","بستهبندی","پکینگ","فله","فلکسی","بشکه","packag","bulk","flexi","ibc","drum","iso tank","تعبئه","سائب","برامیل","ambalaj","dökme","varil","पैकेजिंग","बल्क","ड्रम"]],
-["moq",["حداقل","ظرفیت","تولید ماهانه","moq","minimum","capacity","production","حد أدنى","طاقه","إنتاج","minimum","kapasite","üretim","न्यूनतम","क्षमता","उत्पादन"]],
-["docs",["سند","اسناد","مدرک","گواهی مبدأ","بارنامه","document","certificate of origin","packing list","bill of lading","وثائق","شهاده منشأ","بولیصه","belge","menşe","konşimento","दस्तावेज़","प्रमाणपत्र"]],
+["moq",["حداقل","ظرفیت","تولید ماهانه","moq","minimum","capacity","production","حد أدنى","الحد الأدنى","طاقه","إنتاج","minimum","kapasite","üretim","न्यूनतम","क्षमता","उत्पादन"]],
+["docs",["سند","اسناد","مدرک","مدارک","مستندات","گواهی مبدأ","بارنامه","document","certificate of origin","packing list","bill of lading","وثائق","شهاده منشأ","بولیصه","belge","menşe","konşimento","दस्तावेज़","प्रमाणपत्र"]],
 ["cert",["iso","ایزو","گواهی","certificate","certification","شهاده","شهادة","sertifika","belgesi","आईएसओ"]],
 ["insp",["بازرسی","sgs","bureau veritas","inspection","فحص","معاینه","denetim","निरीक्षण"]],
 ["customs",["گمرک","ترخیص","اظهار","customs","clearance","جمرک","تخلیص","gümrük","सीमा शुल्क","कस्टम"]],
@@ -275,9 +275,9 @@ function norm(s){return (" "+s.toLowerCase()+" ")
  .replace(/analisys/g,"analysis").replace(/packeging/g,"packaging");}
 function detectLang(s,cur){
  if(/[\u0900-\u097F]/.test(s))return "hi";
- if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite|telefon|iletişim|numarası)\b/i.test(s))return "tr";
+ if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite|telefon|iletişim|numarası|numune|istiyorum)\b/i.test(s)||/ne kadar/i.test(s))return "tr";
  if(/[\u0600-\u06FF]/.test(s)){
-   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل|هل|لديكم|شهادة|كمية|سائب|براميل|طن|تركيا|العراق|رقم|هاتف|تواصل|واتساب)/.test(s))return "ar";
+   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل|هل|لديكم|شهادة|كمية|سائب|براميل|طن|تركيا|العراق|رقم|هاتف|تواصل|واتساب|مواصفات|الحد الأدنى|للطلب|ما هو|ما هي|أريد|اريد|كم سعر|كم رقم|المستندات|الوثائق)/.test(s))return "ar";
    return "fa";}
  if(/[a-z]/i.test(s.replace(/sn\s*-?\s*\d+/gi,"").replace(/\b(coa|sgs|ibc|iso|b\/l)\b/gi,"").replace(/\d+/g,"")))return "en";
  return cur;}
@@ -446,7 +446,7 @@ function textFor(it,g,s){var t=L[lang];
 
 /* ---- flow safety: a question asked mid-flow is answered, never recorded
    as a field value; field values are validated against allowed sets ---- */
-var ANSWER_INTENTS=["complaint","cert","payment","lead","delivery","catalog","channels","visit","process","quality","company","order","calc","hours","why","compare","spec","app","grades","moq","docs","insp","customs","recycled","loc","contact","thanks","bye","greet"];
+var ANSWER_INTENTS=["complaint","cert","payment","lead","delivery","catalog","channels","visit","process","quality","company","order","calc","hours","why","compare","spec","app","grades","pack","dest","moq","docs","insp","customs","recycled","loc","contact","thanks","bye","greet"];
 function isQuestionMsg(raw,s){
  return /[؟?]/.test(raw)||/(^|\s)(آیا|چرا|چطور|چگونه|چیست|چیه|کدام|کجا|کی|چقدر|دارید|میشه|می‌شود|هل|لماذا|كيف|متى|أين|do you|can you|is there|are there|what|why|how|when|where|which|neden|nasıl|hangi|var mı|क्या|क्यों|कैसे|कब|कहाँ)(?=\s|[؟?.,،؛:]|$)/.test(s);}
 function promptFor(step){var t=L[lang];
@@ -468,7 +468,7 @@ function validQty(s){var pd=parseDetails(s,lang);
  return null;}
 function validDest(raw,s){var v=raw.trim().replace(/[؟?.,،؛:]+$/,"").replace(/\s+/g," ");
  if(!v||v.length>40||v.split(" ").length>4)return null;
- if(/[؟?]/.test(raw)||/\d/.test(v))return null;
+ if(/[؟?]/.test(raw)||/[\d۰-۹٠-٩]/.test(v))return null;
  if(isQuestionMsg(raw,s))return null;
  var its=intentsOf(s);
  for(var i=0;i<its.length;i++)if(ANSWER_INTENTS.indexOf(its[i])>-1)return null;
@@ -528,6 +528,16 @@ function answer(raw){
    its=its.filter(function(x){return x!=="price";});
  if(g)ctx.grade=g;
  var useG=g||ctx.grade;
+ /* generic quantity words (چند/چنده, how much, كم, ne kadar, कितना) are
+    NOT a price question when a real topic is present: flash point,
+    minimum order, documents, sample... Only an explicit price noun
+    keeps the price intent. (2026-12-27 five-language audit) */
+ if(its.indexOf("price")>-1&&
+    !/(قیمت|نرخ|بهاش|تخفیف|استعلام|price|cost|quote|quotation|سعر|fiyat|ücret|मूल्य|कीमत|दाम)/.test(s)&&
+    (termOf(s)||its.indexOf("sample")>-1||
+     its.some(function(x){return ANSWER_INTENTS.indexOf(x)>-1&&
+       x!=="greet"&&x!=="thanks"&&x!=="bye";})))
+   its=its.filter(function(x){return x!=="price";});
  /* compare two grades */
  if(gs.length>=2&&(its.indexOf("compare")>-1||its.indexOf("spec")>-1||its.length===0))
    return reply(t.compare(gs[0],gs[1]));
@@ -601,17 +611,18 @@ function nextStep(first){var t=L[lang],f=flow,a=f.a,ack=first?ackLine():"";
  var done=f.kind==="price"?t.priceDone(a):t.sampleDone(a);
  flow=null;return reply(done,true);}
 function flowStep(raw,s,g){var t=L[lang],f=flow;
- var pd=parseDetails(s,lang);
+ var pd=parseDetails(s,lang),hadQty=!!f.a.qty;
  if(pd.qty)mergeParsed({qty:pd.qty});
  if(pd.dest&&validDest(pd.dest,norm(pd.dest)))mergeParsed({dest:pd.dest});
  if(pd.pack)mergeParsed({pack:pd.pack});
  if(g&&!f.a.grade&&f.step==="grade")f.a.grade=g;
  else if(g&&!f.a.grade)f.a.grade=g;
  var miss=missingStep();
+ if(miss==="dest"&&pd.qty&&!hadQty&&!pd.dest)return nextStep(false);
  if(miss===f.step||(miss&&!f.a[miss])){
    var v=null;
    if(miss==="qty")v=validQty(s);
-   else if(miss==="dest")v=validDest(raw,s);
+   else if(miss==="dest")v=(pd.qty&&!hadQty&&!pd.dest)?null:validDest(raw,s);
    else if(miss==="pack")v=pd.pack||null;
    else if(miss==="grade")v=g;
    if(v)f.a[miss]=v;
@@ -624,14 +635,14 @@ var AI_BANNED=[/(\$|€|£|usd|eur|dollar|تومان|ریال|درهم)\s*[\d۰-
  /[\d۰-۹][\d۰-۹,.]*\s*(\$|€|£|usd|eur|dollars?|تومان|ریال|درهم|per ton|per tonne|\/t\b|هر تن)/i,
  /iso\s*\d{4}/i,/(certified|گواهی\s*iso|دارای\s*گواهی)/i,
  /(\d+\s*%\s*(advance|prepayment|پیش\s*پرداخت))|(پیش\s*پرداخت\s*\d+)/i,
- /\b(l\/c|letter of credit|اعتبار اسنادی)\b/i];
+ /\b(l\/c|letter of credit|اعتبار اسنادی)\b/i,/\bgroup\s*(i|1)\b/i,/(گروه\s*یک|المجموعة\s*الأولى|grup\s*1|समूह\s*1)/];
 function aiSafe(text){
  if(!text||typeof text!=="string")return false;
  var t=text.trim();if(t.length<2||t.length>1800)return false;if(/[\u3000-\u9fff]/.test(t))return false;
  for(var i=0;i<AI_BANNED.length;i++)if(AI_BANNED[i].test(t))return false;
  var norm=t.replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);})
   .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);})
-  .replace(/(\d),(\d)/g,"$1$2").replace(/\+?98[\s-]?902[\s-]?909[\s-]?0743/g," ").replace(/902[\s-]?909[\s-]?0743/g," ");
+  .replace(/(\d)\s*[–—-]\s*(?=\d)/g,"$1 ").replace(/(\d),(\d)/g,"$1$2").replace(/\+?98[\s-]?902[\s-]?909[\s-]?0743/g," ").replace(/902[\s-]?909[\s-]?0743/g," ");
  var nums=norm.match(/-?\d+(?:\.\d+)?/g)||[];
  for(var j=0;j<nums.length;j++){var v=parseFloat(nums[j]),ok=false;
   for(var k=0;k<AI_ALLOWED.length;k++)if(Math.abs(AI_ALLOWED[k]-v)<0.0005){ok=true;break;}
