@@ -260,7 +260,7 @@ var KW=[
 ["dest",["صادرات","مقصد","کشور","export","destination","ship to","deliver","تصدیر","وجهه","ihracat","varış","निर्यात","गंतव्य"]],
 ["recycled",["بازیافتی","ویرجین","بکر","تصفیه دوم","recycl","virgin","re-refin","معاد","بکر","geri dönüş","virgin","पुनर्चक्रित","वर्जिन"]],
 ["loc",["کجاست","آدرس کارخانه","موقعیت","where","location","address","factory","أین","عنوان","مصنع","nerede","adres","fabrika","कहाँ","पता","कारखाना"]],
-["contact",["تماس","شماره","واتساپ","تلگرام","ایمیل","contact","phone","whatsapp","telegram","email","اتصال","هاتف","واتساب","iletişim","telefon","संपर्क","फ़ोन"]],
+["contact",["تماس","شماره تماس","شماره تلفن","شماره واتساپ","شماره","راه ارتباطی","چطور تماس","contact number","phone number","whatsapp number","how can i contact","contact","phone","whatsapp","telegram","email","رقم الهاتف","رقم التواصل","رقم الواتساب","كيف اتواصل","كيف أتواصل","أتواصل","تواصل معكم","كيف اتصل","اتصل بكم","اتصال","هاتف","واتساب","iletişim numarası","telefon numarası","whatsapp numarası","nasıl ulaşabilirim","iletişim","telefon","संपर्क नंबर","फ़ोन नंबर","फोन नंबर","व्हाट्सएप नंबर","संपर्क कैसे","संपर्क","फ़ोन","फोन"]],
 ["thanks",["ممنون","تشکر","مرسی","thank","شکرا","teşekkür","धन्यवाद","शुक्रिया"]],
 ["bye",["خداحافظ","bye","goodbye","مع السلامه","hoşça","अलविदा"]],
 ["greet",["سلام","درود","hello","hi ","hey","مرحبا","أهلا","merhaba","selam","नमस्ते","हैलो"]]];
@@ -275,9 +275,9 @@ function norm(s){return (" "+s.toLowerCase()+" ")
  .replace(/analisys/g,"analysis").replace(/packeging/g,"packaging");}
 function detectLang(s,cur){
  if(/[\u0900-\u097F]/.test(s))return "hi";
- if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite)\b/i.test(s))return "tr";
+ if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite|telefon|iletişim|numarası)\b/i.test(s))return "tr";
  if(/[\u0600-\u06FF]/.test(s)){
-   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل|هل|لديكم|شهادة|كمية|سائب|براميل|طن|تركيا|العراق)/.test(s))return "ar";
+   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل|هل|لديكم|شهادة|كمية|سائب|براميل|طن|تركيا|العراق|رقم|هاتف|تواصل|واتساب)/.test(s))return "ar";
    return "fa";}
  if(/[a-z]/i.test(s.replace(/sn\s*-?\s*\d+/gi,"").replace(/\b(coa|sgs|ibc|iso|b\/l)\b/gi,"").replace(/\d+/g,"")))return "en";
  return cur;}
@@ -542,6 +542,27 @@ function answer(raw){
  if(rec&&!g&&(its.indexOf("app")>-1||its.indexOf("grades")>-1||
     /کدام|چی بخرم|پیشنهاد|which|recommend|suitable for|أي|hangi|कौन/.test(s))){
    ctx.grade=rec;return reply(t.recommend(rec,raw.trim().slice(0,60)));}
+ /* contact priority: «شماره تماس چنده؟» / "what is your phone number?"
+    asks for contact details, NOT a price — generic quantity words
+    (چند/چنده, how much, كم, kaç, कितना) must never start the price flow
+    when a contact noun is present. Only an explicit price noun
+    (قیمت/نرخ/price/cost/سعر/fiyat/कीमत…) keeps the price intent, and
+    then contact is answered first, then the inquiry continues. */
+ if(its.indexOf("contact")>-1){
+   var explicitPrice=/(قیمت|نرخ|بهاش|تخفیف|استعلام|price|cost|quote|quotation|سعر|fiyat|ücret|मूल्य|कीमत|दाम)/.test(s);
+   if(!explicitPrice){
+     its=its.filter(function(x){return x!=="price";});
+   }else if(its.indexOf("sample")<0){
+     flow={kind:"price",step:null,a:{}};
+     if(useG)flow.a.grade=useG;
+     mergeParsed(parseDetails(s,lang));
+     var missC=missingStep();
+     if(!missC){var doneC=t.priceDone(flow.a);flow=null;
+       return reply(t.contact+"\n\n"+doneC,true);}
+     flow.step=missC;
+     return reply(t.contact+"\n\n"+promptFor(missC),true);
+   }
+ }
  /* price / sample flows (use remembered grade for follow-ups like «قیمتش؟») */
  var it=its[0]||null;
  if(it==="price"||it==="sample"){
@@ -645,7 +666,7 @@ function ask(text){text=(text||"").trim();if(!text)return;
  /* Price/sample flows stay deterministic (exact collection + handoff);
     everything else goes to the real AI first, rules as fallback. */
  var its=intentsOf(norm(text));
- if(!AI_ENDPOINT||flow||its.indexOf("price")>-1||its.indexOf("sample")>-1)
+ if(!AI_ENDPOINT||flow||its.indexOf("price")>-1||its.indexOf("sample")>-1||its.indexOf("contact")>-1)
   return answer(text);
  aiAnswer(text);}
 panel.querySelector("#ppForm").addEventListener("submit",function(e){
