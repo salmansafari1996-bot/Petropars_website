@@ -37,6 +37,23 @@ fa:{dir:"rtl",title:"دستیار پترو پارس",sub:"پاسخ‌گوی خو
  sampleDone:function(a){return "درخواست نمونه آماده شد: "+a.grade+" برای "+a.dest+". با دکمه زیر در واتساپ یا تلگرام بفرستید تا هماهنگ شود."},
  thanks:"خواهش می‌کنم! سؤال دیگری دارید؟",bye:"خداحافظ! برای هر سؤالی در واتساپ و تلگرام در خدمتیم.",
  unknown:"این موضوع را باید همکارانم دقیق جواب دهند تا اشتباهی پیش نیاید. می‌توانید از گزینه‌های زیر انتخاب کنید یا مستقیم در واتساپ/تلگرام بپرسید.",
+ company:"پترو پارس دیاکو صنعت تولیدکننده مستقیم روغن پایه بازیافتیِ تصفیه دوم (گروه I) در اشتهارد است؛ گریدهای SN150، SN180، SN350 و SN500 با آنالیز آزمایشگاهی و COA هر محموله، عرضه فله در بیشتر گمرکات ایران و خاورمیانه و صادرات جهانی.",
+ process:"روغن کارکرده جمع‌آوری و با تصفیه دوم (re-refining) پالایش می‌شود تا روغن پایه گروه I با آنالیز مشخص به دست آید؛ هر بچ آزمایش و COA آن صادر می‌شود. جزئیات فنی خط تولید را همکارانم در واتساپ دقیق می‌گویند.",
+ quality:"کیفیت با آنالیز آزمایشگاهی هر بچ کنترل می‌شود و COA همان محموله صادر می‌شود. بازرسی SGS یا Bureau Veritas هم به درخواست مشتری انجام می‌شود.",
+ payment:"شرایط پرداخت را شرکت هنگام استعلام و با توجه به مقصد و مقدار اعلام می‌کند تا دقیق باشد. مشخصات سفارش را بگویید یا مستقیم در واتساپ بپرسید.",
+ delivery:"تحویل و زمان‌بندی به مقصد، مقدار و بسته‌بندی بستگی دارد و هنگام استعلام دقیق اعلام می‌شود. عرضه فله در بیشتر گمرکات ایران و خاورمیانه ممکن است.",
+ lead:"زمان آماده‌سازی به مقدار و بسته‌بندی بستگی دارد؛ ظرفیت ماهانه ۲٬۰۰۰ تن و حداقل سفارش ۱۰۰ تن است. برای زمان دقیق سفارشتان در واتساپ بپرسید.",
+ catalog:"کاتالوگ و آنالیزها در صفحه دانلودهای سایت هست: petroparsdiyakosanat.loc.cc/downloads.html — یا نام گرید را بنویسید تا آنالیزش را همین‌جا بفرستم.",
+ channels:"کانال‌های ما: واتساپ ‎+98 902 909 0743‎، تلگرام @EhsanRaptorbot و یوتیوب @petroparsdiyakosanat.",
+ hours:"برای پاسخ سریع در واتساپ یا تلگرام پیام بدهید؛ همکارانم در ساعات کاری پاسخ می‌دهند.",
+ visit:"کارخانه در اشتهارد است. بازدید و جلسه با هماهنگی قبلی از طریق واتساپ انجام می‌شود.",
+ order:"مراحل سفارش: ۱) گرید، مقدار، مقصد و بسته‌بندی را مشخص کنید؛ ۲) استعلام را در واتساپ/تلگرام بفرستید؛ ۳) شرکت قیمت و شرایط را اعلام می‌کند؛ ۴) اسناد صادرات و COA آماده و محموله ارسال می‌شود.",
+ calc:"برای محاسبه حجم و بسته‌بندی، ماشین‌حساب سایت در صفحه اصلی هست. مقدار و گرید را هم بگویید تا راهنمایی کنم.",
+ complaint:"متأسفم که مشکلی پیش آمده. برای رسیدگی سریع و دقیق، مستقیم در واتساپ پیام بدهید تا همکارانم همان‌جا پیگیری کنند.",
+ why:"مزیت ما: تولیدکننده مستقیم بدون واسطه، آنالیز آزمایشگاهی و COA هر بچ، اسناد کامل صادرات، بازرسی SGS/BV به درخواست مشتری و عرضه در بیشتر گمرکات ایران و خاورمیانه.",
+ explain:{v:"ویسکوزیته یعنی غلظت روغن در ۱۰۰ درجه؛ هرچه بالاتر، روغن غلیظ‌تر و برای کار سنگین‌تر مناسب‌تر است.",vi:"شاخص ویسکوزیته (VI) نشان می‌دهد غلظت روغن با تغییر دما چقدر ثابت می‌ماند؛ بالاتر یعنی پایدارتر.",f:"نقطه اشتعال دمایی است که بخار روغن شعله‌ور می‌شود؛ بالاتر یعنی ایمنی حرارتی بیشتر.",p:"نقطه ریزش پایین‌ترین دمایی است که روغن هنوز جاری می‌شود.",c:"رنگ روغن پایه با مقیاس ASTM سنجیده می‌شود؛ عدد کمتر یعنی روشن‌تر.",d:"چگالی جرم هر لیتر روغن است و برای تبدیل تن به لیتر استفاده می‌شود."},
+ compare:function(a,b){return "مقایسه "+a+" و "+b+":\n• "+a+": ویسکوزیته "+SPEC[a].v+" cSt، VI "+SPEC[a].vi+"، اشتعال "+SPEC[a].f+" °C — "+APP.fa[a]+"\n• "+b+": ویسکوزیته "+SPEC[b].v+" cSt، VI "+SPEC[b].vi+"، اشتعال "+SPEC[b].f+" °C — "+APP.fa[b]},
+ recommend:function(g,why){return "برای "+why+"، گرید "+g+" مناسب است ("+APP.fa[g]+"). آنالیز کاملش را بفرستم یا استعلام قیمت آماده کنم؟"},
  wa:"ارسال در واتساپ",tg:"ارسال در تلگرام",human:"گفتگو با انسان"},
 en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"Type your question…",send:"Send",
  greet:"Hello! Welcome to Petro Pars Diaco Sanat. We are the direct manufacturer of recycled, re-refined base oil SN150, SN180, SN350 and SN500 in Eshtehard, Iran. Ask me about grades, analysis, packaging, export or samples.",
@@ -60,6 +77,23 @@ en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"
  sampleDone:function(a){return "Sample request ready: "+a.grade+" to "+a.dest+". Send it via WhatsApp or Telegram below and we will arrange it."},
  thanks:"You are welcome! Anything else?",bye:"Goodbye! We are on WhatsApp and Telegram for any question.",
  unknown:"Our team should answer that precisely so nothing is wrong. Please pick an option below or ask directly on WhatsApp/Telegram.",
+ company:"Petro Pars Diaco Sanat is the direct manufacturer of recycled, re-refined Group I base oil in Eshtehard, Iran — grades SN150, SN180, SN350 and SN500 with laboratory analysis and a COA per shipment, bulk supply at most Iranian/Middle East customs and worldwide export.",
+ process:"Used oil is collected and re-refined (second refinement) into Group I base oil with verified analysis; every batch is lab-tested and issued a COA. Our team can share process details on WhatsApp.",
+ quality:"Quality is controlled by laboratory analysis of every batch, with a COA issued per shipment. SGS or Bureau Veritas inspection is available on request.",
+ payment:"Payment terms are confirmed by the company with your quotation, based on destination and quantity, so they are exact. Share your order details or ask on WhatsApp.",
+ delivery:"Delivery and scheduling depend on destination, quantity and packaging and are confirmed with your quotation. Bulk supply is available at most Iranian and Middle East customs points.",
+ lead:"Preparation time depends on quantity and packaging; capacity is 2,000 tons/month with a 100-ton minimum. Ask on WhatsApp for your exact order timing.",
+ catalog:"Catalog and analyses are on our downloads page: petroparsdiyakosanat.loc.cc/downloads.html — or type a grade name and I will send its analysis here.",
+ channels:"Our channels: WhatsApp +98 902 909 0743, Telegram @EhsanRaptorbot and YouTube @petroparsdiyakosanat.",
+ hours:"Message us on WhatsApp or Telegram for a fast reply; our team answers during working hours.",
+ visit:"Our factory is in Eshtehard, Iran. Visits and meetings are arranged in advance via WhatsApp.",
+ order:"Ordering steps: 1) Choose grade, quantity, destination and packaging; 2) Send the inquiry on WhatsApp/Telegram; 3) The company replies with price and terms; 4) Export documents and COA are prepared and the shipment is dispatched.",
+ calc:"Use the volume & packaging calculator on our homepage. Tell me grade and quantity and I will guide you.",
+ complaint:"Sorry about the problem. For fast, precise handling please message us directly on WhatsApp and our team will follow up there.",
+ why:"Why us: direct manufacturer with no middleman, lab analysis and COA per batch, full export documents, SGS/BV inspection on request, and supply at most Iranian/Middle East customs points.",
+ explain:{v:"Viscosity is the oil's thickness at 100°C; higher means thicker oil, suited to heavier duty.",vi:"Viscosity Index (VI) shows how stable thickness stays as temperature changes; higher is more stable.",f:"Flash point is the temperature where oil vapour ignites; higher means better heat safety.",p:"Pour point is the lowest temperature at which the oil still flows.",c:"Base oil colour is measured on the ASTM scale; lower means lighter/clearer.",d:"Density is the mass per litre and is used to convert tons to litres."},
+ compare:function(a,b){return a+" vs "+b+":\n• "+a+": viscosity "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", flash "+SPEC[a].f+" °C — "+APP.en[a]+"\n• "+b+": viscosity "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", flash "+SPEC[b].f+" °C — "+APP.en[b]},
+ recommend:function(g,why){return "For "+why+", grade "+g+" fits best ("+APP.en[g]+"). Shall I send its full analysis or prepare a price inquiry?"},
  wa:"Send on WhatsApp",tg:"Send on Telegram",human:"Talk to a human"},
 ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعملاء",ph:"اكتب سؤالك…",send:"إرسال",
  greet:"مرحباً! أهلاً بكم في بترو بارس دياكو صنعت. نحن المصنّع المباشر لزيت الأساس المعاد تكريره SN150 وSN180 وSN350 وSN500 في اشتهارد، إيران. اسألني عن الدرجات أو التحليل أو التعبئة أو التصدير أو العينات.",
@@ -83,6 +117,23 @@ ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعمل
  sampleDone:function(a){return "طلب العينة جاهز: "+a.grade+" إلى "+a.dest+". أرسله عبر واتساب أو تلغرام أدناه وسنرتبه."},
  thanks:"على الرحب والسعة! هل من سؤال آخر؟",bye:"إلى اللقاء! نحن على واتساب وتلغرام لأي سؤال.",
  unknown:"يجب أن يجيب فريقنا عن ذلك بدقة حتى لا يحدث خطأ. اختر خياراً أدناه أو اسأل مباشرة على واتساب/تلغرام.",
+ company:"بترو بارس دياكو صنعت هي المصنّع المباشر لزيت الأساس المعاد تكريره (المجموعة I) في اشتهارد، إيران — درجات SN150 وSN180 وSN350 وSN500 مع تحليل مخبري وشهادة COA لكل شحنة وتوريد سائب في معظم منافذ إيران والشرق الأوسط وتصدير عالمي.",
+ process:"يُجمع الزيت المستعمل ويُعاد تكريره (التكرير الثاني) ليصبح زيت أساس من المجموعة I بتحليل موثّق؛ كل دفعة تُفحص مخبرياً وتصدر لها شهادة COA.",
+ quality:"تُضبط الجودة بتحليل مخبري لكل دفعة مع شهادة COA لكل شحنة. فحص SGS أو Bureau Veritas متاح عند الطلب.",
+ payment:"تؤكد الشركة شروط الدفع مع عرض السعر حسب الوجهة والكمية لتكون دقيقة. شارك تفاصيل طلبك أو اسأل على واتساب.",
+ delivery:"يعتمد التسليم والجدولة على الوجهة والكمية والتعبئة ويؤكدان مع عرض السعر. التوريد السائب متاح في معظم منافذ إيران والشرق الأوسط.",
+ lead:"يعتمد وقت التحضير على الكمية والتعبئة؛ الطاقة 2000 طن شهرياً والحد الأدنى 100 طن. اسأل على واتساب عن توقيت طلبك بدقة.",
+ catalog:"الكتالوج والتحليلات في صفحة التنزيلات: petroparsdiyakosanat.loc.cc/downloads.html — أو اكتب اسم الدرجة وسأرسل تحليلها هنا.",
+ channels:"قنواتنا: واتساب ‎+98 902 909 0743‎، تلغرام @EhsanRaptorbot ويوتيوب @petroparsdiyakosanat.",
+ hours:"راسلنا على واتساب أو تلغرام لرد سريع؛ يجيب فريقنا في ساعات العمل.",
+ visit:"مصنعنا في اشتهارد، إيران. الزيارات والاجتماعات تُرتَّب مسبقاً عبر واتساب.",
+ order:"خطوات الطلب: ١) اختر الدرجة والكمية والوجهة والتعبئة؛ ٢) أرسل الاستعلام على واتساب/تلغرام؛ ٣) ترد الشركة بالسعر والشروط؛ ٤) تُجهَّز وثائق التصدير وشهادة COA وتُشحن البضاعة.",
+ calc:"استخدم حاسبة الحجم والتعبئة في الصفحة الرئيسية. أخبرني بالدرجة والكمية وسأرشدك.",
+ complaint:"نأسف للمشكلة. لمعالجة سريعة ودقيقة راسلنا مباشرة على واتساب وسيتابع فريقنا هناك.",
+ why:"لماذا نحن: مصنّع مباشر بلا وسيط، تحليل مخبري وشهادة COA لكل دفعة، وثائق تصدير كاملة، فحص SGS/BV عند الطلب وتوريد في معظم منافذ إيران والشرق الأوسط.",
+ explain:{v:"اللزوجة هي سماكة الزيت عند 100°C؛ الأعلى يعني زيتاً أسمك لعمل أثقل.",vi:"مؤشر اللزوجة (VI) يبين ثبات السماكة مع تغير الحرارة؛ الأعلى أكثر ثباتاً.",f:"نقطة الوميض هي حرارة اشتعال بخار الزيت؛ الأعلى أمان حراري أفضل.",p:"نقطة الانسكاب هي أدنى حرارة يظل الزيت عندها سائلاً.",c:"يقاس لون زيت الأساس بمقياس ASTM؛ الأقل يعني أفتح.",d:"الكثافة هي كتلة اللتر وتستخدم لتحويل الطن إلى لتر."},
+ compare:function(a,b){return "مقارنة "+a+" و"+b+":\n• "+a+": لزوجة "+SPEC[a].v+" cSt، VI "+SPEC[a].vi+"، وميض "+SPEC[a].f+" °C — "+APP.ar[a]+"\n• "+b+": لزوجة "+SPEC[b].v+" cSt، VI "+SPEC[b].vi+"، وميض "+SPEC[b].f+" °C — "+APP.ar[b]},
+ recommend:function(g,why){return "لـ"+why+"، الدرجة "+g+" هي الأنسب ("+APP.ar[g]+"). أرسل تحليلها الكامل أم أجهز استعلام سعر؟"},
  wa:"إرسال عبر واتساب",tg:"إرسال عبر تلغرام",human:"التحدث مع إنسان"},
 tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:"Sorunuzu yazın…",send:"Gönder",
  greet:"Merhaba! Petro Pars Diaco Sanat'a hoş geldiniz. İran Eshtehard'da geri dönüştürülmüş, yeniden rafine baz yağ SN150, SN180, SN350 ve SN500'ün doğrudan üreticisiyiz. Kaliteler, analiz, ambalaj, ihracat veya numune hakkında sorun.",
@@ -106,6 +157,23 @@ tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:
  sampleDone:function(a){return "Numune isteği hazır: "+a.grade+", "+a.dest+". Aşağıdan WhatsApp veya Telegram ile gönderin, düzenleyelim."},
  thanks:"Rica ederim! Başka sorunuz var mı?",bye:"Hoşça kalın! Her soru için WhatsApp ve Telegram'dayız.",
  unknown:"Buna ekibimiz kesin cevap vermeli ki hata olmasın. Aşağıdan bir seçenek seçin veya WhatsApp/Telegram'dan doğrudan sorun.",
+ company:"Petro Pars Diaco Sanat, İran Eshtehard'da geri dönüştürülmüş, yeniden rafine Grup I baz yağın doğrudan üreticisidir — SN150, SN180, SN350 ve SN500, laboratuvar analizi ve sevkiyat başına COA, İran/Orta Doğu gümrüklerinin çoğunda dökme tedarik ve dünya çapında ihracat.",
+ process:"Kullanılmış yağ toplanır ve yeniden rafine edilerek (ikinci rafinasyon) doğrulanmış analizli Grup I baz yağa dönüşür; her parti laboratuvarda test edilir ve COA verilir.",
+ quality:"Kalite, her partinin laboratuvar analiziyle kontrol edilir ve sevkiyat başına COA verilir. Talep üzerine SGS veya Bureau Veritas denetimi mümkündür.",
+ payment:"Ödeme şartları, varış ve miktara göre teklifinizle birlikte şirket tarafından kesin olarak onaylanır. Sipariş detaylarınızı paylaşın veya WhatsApp'tan sorun.",
+ delivery:"Teslimat ve program; varış, miktar ve ambalaja bağlıdır ve teklifle onaylanır. İran ve Orta Doğu gümrüklerinin çoğunda dökme tedarik vardır.",
+ lead:"Hazırlık süresi miktar ve ambalaja bağlıdır; kapasite ayda 2.000 ton, minimum 100 tondur. Kesin süre için WhatsApp'tan sorun.",
+ catalog:"Katalog ve analizler indirme sayfamızda: petroparsdiyakosanat.loc.cc/downloads.html — veya kalite adını yazın, analizini burada göndereyim.",
+ channels:"Kanallarımız: WhatsApp +98 902 909 0743, Telegram @EhsanRaptorbot ve YouTube @petroparsdiyakosanat.",
+ hours:"Hızlı cevap için WhatsApp veya Telegram'dan yazın; ekibimiz çalışma saatlerinde cevap verir.",
+ visit:"Fabrikamız İran Eshtehard'dadır. Ziyaret ve toplantılar WhatsApp üzerinden önceden düzenlenir.",
+ order:"Sipariş adımları: 1) Kalite, miktar, varış ve ambalajı seçin; 2) Sorguyu WhatsApp/Telegram ile gönderin; 3) Şirket fiyat ve şartlarla cevap verir; 4) İhracat belgeleri ve COA hazırlanır, sevkiyat gönderilir.",
+ calc:"Ana sayfadaki hacim ve ambalaj hesaplayıcısını kullanın. Kalite ve miktarı söyleyin, yönlendireyim.",
+ complaint:"Sorun için üzgünüz. Hızlı ve kesin çözüm için doğrudan WhatsApp'tan yazın, ekibimiz oradan takip etsin.",
+ why:"Neden biz: aracısız doğrudan üretici, parti başına laboratuvar analizi ve COA, tam ihracat belgeleri, talep üzerine SGS/BV denetimi ve İran/Orta Doğu gümrüklerinin çoğunda tedarik.",
+ explain:{v:"Viskozite, yağın 100°C'deki kalınlığıdır; yüksek olan daha kalın ve ağır iş içindir.",vi:"Viskozite indeksi (VI), kalınlığın sıcaklıkla ne kadar sabit kaldığını gösterir; yüksek daha kararlıdır.",f:"Parlama noktası, yağ buharının tutuştuğu sıcaklıktır; yüksek daha iyi ısı güvenliği demektir.",p:"Akma noktası, yağın hâlâ aktığı en düşük sıcaklıktır.",c:"Baz yağ rengi ASTM ölçeğiyle ölçülür; düşük daha açık demektir.",d:"Yoğunluk, litre başına kütledir ve ton-litre dönüşümünde kullanılır."},
+ compare:function(a,b){return a+" ve "+b+" karşılaştırması:\n• "+a+": viskozite "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", parlama "+SPEC[a].f+" °C — "+APP.tr[a]+"\n• "+b+": viskozite "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", parlama "+SPEC[b].f+" °C — "+APP.tr[b]},
+ recommend:function(g,why){return why+" için en uygun kalite "+g+" ("+APP.tr[g]+"). Tam analizini göndereyim mi, fiyat sorgusu mu hazırlayayım?"},
  wa:"WhatsApp ile gönder",tg:"Telegram ile gönder",human:"İnsanla konuş"},
 hi:{dir:"ltr",title:"पेट्रो पार्स सहायक",sub:"स्वचालित ग्राहक सहायता",ph:"अपना प्रश्न लिखें…",send:"भेजें",
  greet:"नमस्ते! पेट्रो पार्स डियाको सनात में आपका स्वागत है। हम ईरान के एश्तेहार्ड में पुनर्चक्रित, पुनः-परिष्कृत बेस ऑयल SN150, SN180, SN350 और SN500 के प्रत्यक्ष निर्माता हैं। ग्रेड, विश्लेषण, पैकेजिंग, निर्यात या नमूने के बारे में पूछें।",
@@ -129,15 +197,47 @@ hi:{dir:"ltr",title:"पेट्रो पार्स सहायक",sub:"�
  sampleDone:function(a){return "नमूना अनुरोध तैयार है: "+a.grade+", "+a.dest+"। नीचे WhatsApp या Telegram से भेजें, हम व्यवस्था करेंगे।"},
  thanks:"आपका स्वागत है! कुछ और?",bye:"अलविदा! किसी भी प्रश्न के लिए हम WhatsApp और Telegram पर हैं।",
  unknown:"इसका सटीक उत्तर हमारी टीम को देना चाहिए ताकि कोई गलती न हो। नीचे विकल्प चुनें या WhatsApp/Telegram पर सीधे पूछें।",
+ company:"पेट्रो पार्स डियाको सनात ईरान के एश्तेहार्ड में पुनर्चक्रित, पुनः-परिष्कृत ग्रुप I बेस ऑयल का प्रत्यक्ष निर्माता है — SN150, SN180, SN350 और SN500, प्रयोगशाला विश्लेषण और हर शिपमेंट के COA के साथ, ईरान/मध्य पूर्व के अधिकांश सीमा-शुल्क बिंदुओं पर बल्क आपूर्ति और विश्वव्यापी निर्यात।",
+ process:"प्रयुक्त तेल एकत्र करके पुनः-परिष्कृत (दूसरा परिष्करण) किया जाता है जिससे सत्यापित विश्लेषण वाला ग्रुप I बेस ऑयल बनता है; हर बैच का प्रयोगशाला परीक्षण होता है और COA दिया जाता है।",
+ quality:"गुणवत्ता हर बैच के प्रयोगशाला विश्लेषण से नियंत्रित होती है और हर शिपमेंट पर COA दिया जाता है। अनुरोध पर SGS या Bureau Veritas निरीक्षण उपलब्ध है।",
+ payment:"भुगतान शर्तें गंतव्य और मात्रा के अनुसार आपके कोटेशन के साथ कंपनी द्वारा निश्चित की जाती हैं। ऑर्डर विवरण साझा करें या WhatsApp पर पूछें।",
+ delivery:"डिलीवरी और समय गंतव्य, मात्रा और पैकेजिंग पर निर्भर है और कोटेशन के साथ निश्चित होता है। ईरान और मध्य पूर्व के अधिकांश बिंदुओं पर बल्क आपूर्ति है।",
+ lead:"तैयारी का समय मात्रा और पैकेजिंग पर निर्भर है; क्षमता 2,000 टन/माह, न्यूनतम 100 टन। सटीक समय के लिए WhatsApp पर पूछें।",
+ catalog:"कैटलॉग और विश्लेषण डाउनलोड पेज पर हैं: petroparsdiyakosanat.loc.cc/downloads.html — या ग्रेड का नाम लिखें, मैं विश्लेषण यहीं भेजूँगा।",
+ channels:"हमारे चैनल: WhatsApp +98 902 909 0743, Telegram @EhsanRaptorbot और YouTube @petroparsdiyakosanat।",
+ hours:"तेज़ उत्तर के लिए WhatsApp या Telegram पर संदेश भेजें; हमारी टीम कार्य समय में उत्तर देती है।",
+ visit:"हमारा कारखाना ईरान के एश्तेहार्ड में है। यात्रा और बैठक WhatsApp से पहले तय होती है।",
+ order:"ऑर्डर के चरण: 1) ग्रेड, मात्रा, गंतव्य और पैकेजिंग चुनें; 2) पूछताछ WhatsApp/Telegram से भेजें; 3) कंपनी मूल्य और शर्तों के साथ उत्तर देती है; 4) निर्यात दस्तावेज़ और COA तैयार होकर शिपमेंट भेजा जाता है।",
+ calc:"होमपेज पर वॉल्यूम और पैकेजिंग कैलकुलेटर उपयोग करें। ग्रेड और मात्रा बताइए, मैं मार्गदर्शन करूँगा।",
+ complaint:"समस्या के लिए क्षमा करें। तेज़ और सटीक समाधान के लिए सीधे WhatsApp पर संदेश भेजें, हमारी टीम वहाँ अनुसरण करेगी।",
+ why:"हम क्यों: बिना बिचौलिये प्रत्यक्ष निर्माता, हर बैच का प्रयोगशाला विश्लेषण और COA, पूर्ण निर्यात दस्तावेज़, अनुरोध पर SGS/BV निरीक्षण और ईरान/मध्य पूर्व के अधिकांश बिंदुओं पर आपूर्ति।",
+ explain:{v:"श्यानता 100°C पर तेल की मोटाई है; अधिक मतलब गाढ़ा तेल, भारी काम के लिए।",vi:"श्यानता सूचकांक (VI) बताता है कि तापमान बदलने पर मोटाई कितनी स्थिर रहती है; अधिक अधिक स्थिर।",f:"फ्लैश पॉइंट वह तापमान है जहाँ तेल वाष्प जलता है; अधिक बेहतर ताप सुरक्षा।",p:"पोर पॉइंट सबसे कम तापमान है जिस पर तेल बहता है।",c:"बेस ऑयल का रंग ASTM पैमाने पर मापा जाता है; कम मतलब हल्का।",d:"घनत्व प्रति लीटर द्रव्यमान है और टन को लीटर में बदलने में उपयोग होता है।"},
+ compare:function(a,b){return a+" बनाम "+b+":\n• "+a+": श्यानता "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", फ्लैश "+SPEC[a].f+" °C — "+APP.hi[a]+"\n• "+b+": श्यानता "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", फ्लैश "+SPEC[b].f+" °C — "+APP.hi[b]},
+ recommend:function(g,why){return why+" के लिए ग्रेड "+g+" सबसे उपयुक्त है ("+APP.hi[g]+")। पूरा विश्लेषण भेजूँ या मूल्य पूछताछ तैयार करूँ?"},
  wa:"WhatsApp पर भेजें",tg:"Telegram पर भेजें",human:"इंसान से बात करें"}};
 /* intent keywords (normalized, lowercase) */
 var KW=[
-["price",["قیمت","نرخ","چند","استعلام","price","cost","quote","quotation","how much","سعر","کم سعر","استعلام سعر","fiyat","ücret","ne kadar","मूल्य","कीमत","दाम","कितना"]],
-["sample",["نمونه","sample","عینه","numune","नमूना"]],
-["spec",["آنالیز","مشخصات","ویسکوزیته","فلش","چگالی","رنگ","نقطه","analysis","spec","viscosity","flash","density","pour","color","coa","تحلیل","مواصفات","لزوجه","کثافه","analiz","viskozite","yoğunluk","विश्लेषण","श्यानता","घनत्व"]],
+["complaint",["شکایت","خراب","مشکل دارم","ناراضی","complaint","problem","damaged","wrong","شكوى","مشكله","şikayet","sorun","शिकायत","समस्या"]],
+["payment",["پرداخت","شرایط پرداخت","پیش پرداخت","اعتباری","payment","pay","lc","letter of credit","دفع","شروط الدفع","ödeme","भुगतान"]],
+["lead",["چند روز","زمان آماده","کی آماده","lead time","how long","delivery time","كم يوم","مدة","kaç gün","süre","कितने दिन"]],
+["delivery",["تحویل","ارسال","حمل","delivery","shipping","transport","تسليم","شحن","teslimat","nakliye","डिलीवरी","परिवहन"]],
+["catalog",["کاتالوگ","دانلود","catalog","download","pdf","كتالوج","تنزيل","katalog","indir","कैटलॉग","डाउनलोड"]],
+["channels",["یوتیوب","کانال","youtube","channel","قناه","يوتيوب","kanal","चैनल","यूट्यूब"]],
+["visit",["بازدید","جلسه","ملاقات","visit","meeting","زياره","اجتماع","ziyaret","toplantı","यात्रा","बैठक"]],
+["process",["تولید چطور","فرآیند","چطور ساخته","how is it made","process","refining process","عمليه","كيف يصنع","üretim süreci","nasıl üretilir","प्रक्रिया","कैसे बनता"]],
+["quality",["کیفیت","آزمایشگاه","کنترل کیفیت","quality","lab","laboratory","جوده","مختبر","kalite kontrol","laboratuvar","गुणवत्ता","प्रयोगशाला"]],
+["company",["شرکت","درباره شما","معرفی","about","company","who are you","شركه","عنكم","şirket","hakkında","कंपनी","बारे में"]],
+["order",["سفارش چطور","چطور سفارش","مراحل خرید","how to order","ordering","order steps","كيف اطلب","nasıl sipariş","sipariş adımları","ऑर्डर कैसे"]],
+["calc",["محاسبه","حجم","لیتر","calculator","calculate","volume","litre","liter","حاسبه","حجم","hesap","hacim","कैलकुलेटर","आयतन"]],
+["hours",["ساعات کاری","کی پاسخ","working hours","open hours","ساعات العمل","çalışma saatleri","कार्य समय"]],
+["why",["چرا شما","مزیت","why you","advantage","لماذا انتم","neden siz","avantaj","क्यों आप"]],
+["compare",["مقایسه","تفاوت","فرق","compare","difference","vs","مقارنه","فرق","karşılaştır","fark","तुलना","अंतर"]],
+["price",["قیمت","نرخ","چند","قیمط","بهاش","قیمتش","ارزون","تخفیف","استعلام","price","cost","quote","quotation","how much","سعر","کم سعر","استعلام سعر","fiyat","ücret","ne kadar","मूल्य","कीमत","दाम","कितना"]],
+["sample",["نمونه","سمپل","نمونهش","sample","عینه","numune","नमूना"]],
+["spec",["آنالیز","انالیز","مشخصات","مشخصاط","آنالیزش","ویسکوزیته","فلش","چگالی","رنگ","نقطه","analysis","spec","viscosity","flash","density","pour","color","coa","تحلیل","مواصفات","لزوجه","کثافه","analiz","viskozite","yoğunluk","विश्लेषण","श्यानता","घनत्व"]],
 ["app",["کاربرد","مناسب","استفاده","application","use for","suitable","تطبیق","استخدام","مناسب","kullanım","uygun","उपयोग","उपयुक्त"]],
 ["grades",["گرید","انواع","محصول","grade","product","درجات","منتج","kalite","ürün","ग्रेड","उत्पाद"]],
-["pack",["بسته بندی","بسته‌بندی","پکینگ","فله","فلکسی","بشکه","packag","bulk","flexi","ibc","drum","iso tank","تعبئه","سائب","برامیل","ambalaj","dökme","varil","पैकेजिंग","बल्क","ड्रम"]],
+["pack",["بسته بندی","بسته‌بندی","بستهبندی","پکینگ","فله","فلکسی","بشکه","packag","bulk","flexi","ibc","drum","iso tank","تعبئه","سائب","برامیل","ambalaj","dökme","varil","पैकेजिंग","बल्क","ड्रम"]],
 ["moq",["حداقل","ظرفیت","تولید ماهانه","moq","minimum","capacity","production","حد أدنى","طاقه","إنتاج","minimum","kapasite","üretim","न्यूनतम","क्षमता","उत्पादन"]],
 ["docs",["سند","اسناد","مدرک","گواهی مبدأ","بارنامه","document","certificate of origin","packing list","bill of lading","وثائق","شهاده منشأ","بولیصه","belge","menşe","konşimento","दस्तावेज़","प्रमाणपत्र"]],
 ["insp",["بازرسی","sgs","bureau veritas","inspection","فحص","معاینه","denetim","निरीक्षण"]],
@@ -153,7 +253,11 @@ function norm(s){return (" "+s.toLowerCase()+" ")
  .replace(/[ً-ٰٟ]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ه")
  .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c)})
  .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})
- .replace(/sn\s*-?\s*(150|180|350|500)/g,"sn$1");}
+ .replace(/sn\s*-?\s*(150|180|350|500)/g,"sn$1")
+ .replace(/[\u200c\u0640]/g," ").replace(/(.)\1{2,}/g,"$1$1")
+ .replace(/قیمط/g,"قیمت").replace(/انالیز/g,"آنالیز").replace(/مشخصاط/g,"مشخصات")
+ .replace(/ویسکوزیتهه/g,"ویسکوزیته").replace(/viscocity/g,"viscosity")
+ .replace(/analisys/g,"analysis").replace(/packeging/g,"packaging");}
 function detectLang(s,cur){
  if(/[\u0900-\u097F]/.test(s))return "hi";
  if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite)\b/i.test(s))return "tr";
@@ -173,7 +277,7 @@ var PACKS=[[{fa:"فله",en:"bulk",ar:"سائب",tr:"dökme",hi:"बल्क"},
 [{fa:"IBC",en:"IBC",ar:"IBC",tr:"IBC",hi:"IBC"},["ibc"]],
 [{fa:"بشکه",en:"drums",ar:"برامیل",tr:"varil",hi:"ड्रम"},["بشکه","drum","برامیل","varil","ड्रम"]],
 [{fa:"ایزوتانک",en:"ISO tank",ar:"إيزو تانك",tr:"ISO tank",hi:"ISO टैंक"},["ایزوتانک","iso tank","isotank","إیزو"]]];
-var NOTDEST=["چقدر","است","قیمت","نرخ","برای","به","از","تن","tons","ton","فله","bulk","فلکسی","ibc","بشکه","drum","ایزوتانک","نمونه","استعلام","میخواهم","می‌خواهم","لطفا","لطفاً","please","price","how","much"];
+var NOTDEST=["چقدر","است","قیمت","نرخ","برای","به","از","تن","tons","ton","فله","bulk","فلکسی","ibc","بشکه","drum","ایزوتانک","نمونه","سمپل","نمونهش","استعلام","میخواهم","می‌خواهم","لطفا","لطفاً","please","price","how","much"];
 function parseDetails(s,lg){
  var out={},x=s.replace(/sn(150|180|350|500)/g," ");
  var q=x.match(/(\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|kg|کیلوگرم|کیلو|t\b)/);
@@ -273,31 +377,94 @@ function reply(text,links){var ty=add("","bot");
  ty.innerHTML='<span class="ppTyping"><i></i><i></i><i></i></span>';
  msgs.scrollTop=msgs.scrollHeight;
  setTimeout(function(){ty.remove();if(links)addLinks(text);else add(text,"bot");},650);}
+
+var ctx={grade:null};
+var APPKEY=[
+["SN150",["هیدرولیک","hydraulic","هيدروليك","hidrolik","हाइड्रोलिक","نساجی","textile","نسيج","tekstil","टेक्सटाइल"]],
+["SN180",["موتور سبک","light engine","محرك خفيف","hafif motor","हल्के इंजन"]],
+["SN350",["دنده","gear","ترس","dişli","गियर","موتور متوسط","medium engine"]],
+["SN500",["سنگین","heavy","دریایی","marine","ثقيل","بحري","ağır","deniz","भारी","समुद्री"]]];
+function recommendOf(s){for(var i=0;i<APPKEY.length;i++)
+ for(var j=0;j<APPKEY[i][1].length;j++)
+  if(s.indexOf(APPKEY[i][1][j])>-1)return APPKEY[i][0];return null;}
+function termOf(s){
+ if(/شاخص ویسکوزیته|viscosity index|\bvi\b|مؤشر اللزوجة|viskozite indeksi|श्यानता सूचकांक/.test(s))return "vi";
+ if(/ویسکوزیته|viscosity|لزوجة|اللزوجة|viskozite|श्यानता/.test(s))return "v";
+ if(/اشتعال|flash|وميض|parlama|फ्लैश/.test(s))return "f";
+ if(/ریزش|pour|انسكاب|akma|पोर/.test(s))return "p";
+ if(/چگالی|density|كثافة|yoğunluk|घनत्व/.test(s))return "d";
+ if(/رنگ|color|colour|لون|renk|रंग/.test(s))return "c";
+ return null;}
+function gradesOf(s){var out=[],m,re=/sn(150|180|350|500)/g;
+ while((m=re.exec(s))!==null){var g="SN"+m[1];if(out.indexOf(g)<0)out.push(g);}return out;}
+function intentsOf(s){var out=[];
+ for(var i=0;i<KW.length;i++)for(var j=0;j<KW[i][1].length;j++)
+  if(s.indexOf(KW[i][1][j])>-1){if(out.indexOf(KW[i][0])<0)out.push(KW[i][0]);break;}
+ return out;}
+function textFor(it,g,s){var t=L[lang];
+ switch(it){
+  case "spec":return g?t.spec(g,SPEC[g]):t.grades;
+  case "app":return g?t.app(g):t.grades;
+  case "grades":return t.grades;case "pack":return t.pack;
+  case "moq":return t.moq;case "docs":return t.docs;
+  case "insp":return t.insp;case "customs":return t.customs;
+  case "dest":return t.dest;case "recycled":return t.recycled;
+  case "loc":return t.loc;case "contact":return t.contact;
+  case "company":return t.company;case "process":return t.process;
+  case "quality":return t.quality;case "payment":return t.payment;
+  case "delivery":return t.delivery;case "lead":return t.lead;
+  case "catalog":return t.catalog;case "channels":return t.channels;
+  case "visit":return t.visit;case "order":return t.order;
+  case "calc":return t.calc;case "complaint":return t.complaint;
+  case "why":return t.why;case "hours":return t.hours;
+  case "thanks":return t.thanks;case "bye":return t.bye;
+  case "greet":return t.greet;}
+ return null;}
 function answer(raw){
- var s=norm(raw),g=gradeOf(s),t=L[lang];
- if(flow){return flowStep(raw,s,g);}
- var it=intentOf(s);
+ var s=norm(raw),gs=gradesOf(s),g=gs[0]||null,t=L[lang];
+ var its=intentsOf(s);
+ if(flow){
+   var pd=parseDetails(s,lang);
+   var other=its.filter(function(x){return x!=="price"&&x!=="sample";});
+   if(other.length&&!g&&!pd.qty&&!pd.dest&&!pd.pack){flow=null;}
+   else{if(g)ctx.grade=g;return flowStep(raw,s,g);}}
+ /* negation: "price no, just analysis" -> drop negated price/sample */
+ if(/(نمیخواهم|نمی خواهم|نه قیمت|قیمت نه|no price|not price|لا سعر)/.test(s))
+   its=its.filter(function(x){return x!=="price";});
+ if(g)ctx.grade=g;
+ var useG=g||ctx.grade;
+ /* compare two grades */
+ if(gs.length>=2&&(its.indexOf("compare")>-1||its.indexOf("spec")>-1||its.length===0))
+   return reply(t.compare(gs[0],gs[1]));
+ /* explain a technical term (with grade value when known) */
+ var term=termOf(s);
+ if(term&&its.indexOf("price")<0&&its.indexOf("sample")<0){
+   var ex=t.explain[term];
+   if(useG)ex+="\n"+useG+": "+SPEC[useG][term]+(term==="v"?" cSt":term==="f"||term==="p"?" °C":term==="d"?" g/cm³":"");
+   return reply(ex);}
+ /* recommendation by application */
+ var rec=recommendOf(s);
+ if(rec&&!g&&(its.indexOf("app")>-1||its.indexOf("grades")>-1||
+    /کدام|چی بخرم|پیشنهاد|which|recommend|suitable for|أي|hangi|कौन/.test(s))){
+   ctx.grade=rec;return reply(t.recommend(rec,raw.trim().slice(0,60)));}
+ /* price / sample flows (use remembered grade for follow-ups like «قیمتش؟») */
+ var it=its[0]||null;
  if(it==="price"||it==="sample"){
-   flow={kind:it,step:null,a:{}};
-   if(g)flow.a.grade=g;
+   var kind=its.indexOf("sample")>-1&&its.indexOf("price")<0?"sample":"price";
+   flow={kind:kind,step:null,a:{}};
+   if(useG)flow.a.grade=useG;
    mergeParsed(parseDetails(s,lang));
    return nextStep(true);}
- if(it==="spec"&&g)return reply(t.spec(g,SPEC[g]));
- if(it==="app"&&g)return reply(t.app(g));
- if(g&&!it)return reply(t.spec(g,SPEC[g])+"\n"+t.app(g));
- if(it==="grades")return reply(t.grades);
- if(it==="pack")return reply(t.pack);
- if(it==="moq")return reply(t.moq);
- if(it==="docs")return reply(t.docs);
- if(it==="insp")return reply(t.insp);
- if(it==="customs")return reply(t.customs);
- if(it==="dest")return reply(t.dest);
- if(it==="recycled")return reply(t.recycled);
- if(it==="loc")return reply(t.loc);
- if(it==="contact")return reply(t.contact,true);
- if(it==="thanks")return reply(t.thanks);
- if(it==="bye")return reply(t.bye);
- if(it==="greet")return reply(t.greet);
+ /* multi-intent: answer up to 3 topics in one professional reply */
+ var texts=[],links=false;
+ for(var i=0;i<its.length&&texts.length<3;i++){
+   var tx=textFor(its[i],useG,s);
+   if(tx&&texts.indexOf(tx)<0){texts.push(tx);
+     if(its[i]==="contact"||its[i]==="complaint"||its[i]==="payment")links=true;}}
+ if(texts.length)return reply(texts.join("\n\n"),links);
+ if(g)return reply(t.spec(g,SPEC[g])+"\n"+t.app(g));
+ if(useG&&/^(و|and|peki|और)?\s*(sn\d+)?\s*[؟?]?\s*$/.test(s.trim())&&g)
+   return reply(t.spec(g,SPEC[g]));
  return reply(t.unknown,true);}
 function mergeParsed(p){var a=flow.a;
  if(p.qty&&!a.qty)a.qty=p.qty;
