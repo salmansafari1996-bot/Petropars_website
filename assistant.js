@@ -58,6 +58,8 @@ fa:{dir:"rtl",title:"دستیار پترو پارس",sub:"پاسخ‌گوی خو
  explain:{v:"ویسکوزیته یعنی غلظت روغن در ۱۰۰ درجه؛ هرچه بالاتر، روغن غلیظ‌تر و برای کار سنگین‌تر مناسب‌تر است.",vi:"شاخص ویسکوزیته (VI) نشان می‌دهد غلظت روغن با تغییر دما چقدر ثابت می‌ماند؛ بالاتر یعنی پایدارتر.",f:"نقطه اشتعال دمایی است که بخار روغن شعله‌ور می‌شود؛ بالاتر یعنی ایمنی حرارتی بیشتر.",p:"نقطه ریزش پایین‌ترین دمایی است که روغن هنوز جاری می‌شود.",c:"رنگ روغن پایه با مقیاس ASTM سنجیده می‌شود؛ عدد کمتر یعنی روشن‌تر.",d:"چگالی جرم هر لیتر روغن است و برای تبدیل تن به لیتر استفاده می‌شود."},
  compare:function(a,b){return "مقایسه "+a+" و "+b+":\n• "+a+": ویسکوزیته "+SPEC[a].v+" cSt، VI "+SPEC[a].vi+"، اشتعال "+SPEC[a].f+" °C — "+APP.fa[a]+"\n• "+b+": ویسکوزیته "+SPEC[b].v+" cSt، VI "+SPEC[b].vi+"، اشتعال "+SPEC[b].f+" °C — "+APP.fa[b]},
  recommend:function(g,why){return "برای "+why+"، گرید "+g+" مناسب است ("+APP.fa[g]+"). آنالیز کاملش را بفرستم یا استعلام قیمت آماده کنم؟"},
+ cert:"برای کیفیت، آنالیز آزمایشگاهی هر بچ و COA همان محموله صادر می‌شود و بازرسی SGS یا Bureau Veritas به درخواست مشتری انجام می‌شود. درباره گواهی‌های رسمی مثل ISO 9001، شرکت هنگام استعلام دقیق اعلام می‌کند؛ در واتساپ بپرسید تا سند درست را برایتان بفرستند.",
+ priceNote:"قیمت را شرکت بعد از بررسی مشخصات سفارش اعلام می‌کند.",resume:"برای ادامه استعلام: ",invalid:"این مقدار را درست متوجه نشدم. لطفاً دوباره بگویید: ",cancelled:"استعلام لغو شد. هر سؤال دیگری دارید در خدمتم.",
  wa:"ارسال در واتساپ",tg:"ارسال در تلگرام",human:"گفتگو با انسان"},
 en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"Type your question…",send:"Send",
  greet:"Hello! Welcome to Petro Pars Diaco Sanat. We are the direct manufacturer of recycled, re-refined base oil SN150, SN180, SN350 and SN500 in Eshtehard, Iran. Ask me about grades, analysis, packaging, export or samples.",
@@ -98,6 +100,8 @@ en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"
  explain:{v:"Viscosity is the oil's thickness at 100°C; higher means thicker oil, suited to heavier duty.",vi:"Viscosity Index (VI) shows how stable thickness stays as temperature changes; higher is more stable.",f:"Flash point is the temperature where oil vapour ignites; higher means better heat safety.",p:"Pour point is the lowest temperature at which the oil still flows.",c:"Base oil colour is measured on the ASTM scale; lower means lighter/clearer.",d:"Density is the mass per litre and is used to convert tons to litres."},
  compare:function(a,b){return a+" vs "+b+":\n• "+a+": viscosity "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", flash "+SPEC[a].f+" °C — "+APP.en[a]+"\n• "+b+": viscosity "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", flash "+SPEC[b].f+" °C — "+APP.en[b]},
  recommend:function(g,why){return "For "+why+", grade "+g+" fits best ("+APP.en[g]+"). Shall I send its full analysis or prepare a price inquiry?"},
+ cert:"For quality, every batch is lab-tested and a COA is issued for that shipment, and SGS or Bureau Veritas inspection is available on request. For official certificates such as ISO 9001, the company will confirm exactly with your inquiry — please ask on WhatsApp so the correct document is sent to you.",
+ priceNote:"The company will announce the price after reviewing your order details.",resume:"To continue your inquiry: ",invalid:"I did not understand that value correctly. Please tell me again: ",cancelled:"Inquiry cancelled. I am here for any other question.",
  wa:"Send on WhatsApp",tg:"Send on Telegram",human:"Talk to a human"},
 ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعملاء",ph:"اكتب سؤالك…",send:"إرسال",
  greet:"مرحباً! أهلاً بكم في بترو بارس دياكو صنعت. نحن المصنّع المباشر لزيت الأساس المعاد تكريره SN150 وSN180 وSN350 وSN500 في اشتهارد، إيران. اسألني عن الدرجات أو التحليل أو التعبئة أو التصدير أو العينات.",
@@ -138,6 +142,8 @@ ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعمل
  explain:{v:"اللزوجة هي سماكة الزيت عند 100°C؛ الأعلى يعني زيتاً أسمك لعمل أثقل.",vi:"مؤشر اللزوجة (VI) يبين ثبات السماكة مع تغير الحرارة؛ الأعلى أكثر ثباتاً.",f:"نقطة الوميض هي حرارة اشتعال بخار الزيت؛ الأعلى أمان حراري أفضل.",p:"نقطة الانسكاب هي أدنى حرارة يظل الزيت عندها سائلاً.",c:"يقاس لون زيت الأساس بمقياس ASTM؛ الأقل يعني أفتح.",d:"الكثافة هي كتلة اللتر وتستخدم لتحويل الطن إلى لتر."},
  compare:function(a,b){return "مقارنة "+a+" و"+b+":\n• "+a+": لزوجة "+SPEC[a].v+" cSt، VI "+SPEC[a].vi+"، وميض "+SPEC[a].f+" °C — "+APP.ar[a]+"\n• "+b+": لزوجة "+SPEC[b].v+" cSt، VI "+SPEC[b].vi+"، وميض "+SPEC[b].f+" °C — "+APP.ar[b]},
  recommend:function(g,why){return "لـ"+why+"، الدرجة "+g+" هي الأنسب ("+APP.ar[g]+"). أرسل تحليلها الكامل أم أجهز استعلام سعر؟"},
+ cert:"للجودة، تُفحص كل دفعة مخبرياً وتصدر شهادة تحليل COA لتلك الشحنة، وفحص SGS أو Bureau Veritas متاح عند الطلب. بخصوص الشهادات الرسمية مثل ISO 9001، تؤكد الشركة بدقة مع الاستعلام — اسأل على واتساب ليرسلوا لك المستند الصحيح.",
+ priceNote:"ستعلن الشركة السعر بعد مراجعة تفاصيل طلبك.",resume:"لمتابعة الاستعلام: ",invalid:"لم أفهم هذه القيمة بشكل صحيح. من فضلك أعدها: ",cancelled:"أُلغي الاستعلام. أنا هنا لأي سؤال آخر.",
  wa:"إرسال عبر واتساب",tg:"إرسال عبر تلغرام",human:"التحدث مع إنسان"},
 tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:"Sorunuzu yazın…",send:"Gönder",
  greet:"Merhaba! Petro Pars Diaco Sanat'a hoş geldiniz. İran Eshtehard'da geri dönüştürülmüş, yeniden rafine baz yağ SN150, SN180, SN350 ve SN500'ün doğrudan üreticisiyiz. Kaliteler, analiz, ambalaj, ihracat veya numune hakkında sorun.",
@@ -178,6 +184,8 @@ tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:
  explain:{v:"Viskozite, yağın 100°C'deki kalınlığıdır; yüksek olan daha kalın ve ağır iş içindir.",vi:"Viskozite indeksi (VI), kalınlığın sıcaklıkla ne kadar sabit kaldığını gösterir; yüksek daha kararlıdır.",f:"Parlama noktası, yağ buharının tutuştuğu sıcaklıktır; yüksek daha iyi ısı güvenliği demektir.",p:"Akma noktası, yağın hâlâ aktığı en düşük sıcaklıktır.",c:"Baz yağ rengi ASTM ölçeğiyle ölçülür; düşük daha açık demektir.",d:"Yoğunluk, litre başına kütledir ve ton-litre dönüşümünde kullanılır."},
  compare:function(a,b){return a+" ve "+b+" karşılaştırması:\n• "+a+": viskozite "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", parlama "+SPEC[a].f+" °C — "+APP.tr[a]+"\n• "+b+": viskozite "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", parlama "+SPEC[b].f+" °C — "+APP.tr[b]},
  recommend:function(g,why){return why+" için en uygun kalite "+g+" ("+APP.tr[g]+"). Tam analizini göndereyim mi, fiyat sorgusu mu hazırlayayım?"},
+ cert:"Kalite için her parti laboratuvarda test edilir ve o sevkiyat için COA verilir; talep üzerine SGS veya Bureau Veritas denetimi mümkündür. ISO 9001 gibi resmi belgeler konusunda şirket sorgunuzla birlikte kesin bilgi verir — doğru belgenin gönderilmesi için WhatsApp'tan sorun.",
+ priceNote:"Fiyatı, sipariş detaylarınızı inceledikten sonra şirket bildirecektir.",resume:"Sorgunuza devam etmek için: ",invalid:"Bu değeri doğru anlayamadım. Lütfen tekrar söyleyin: ",cancelled:"Sorgu iptal edildi. Başka sorunuz için buradayım.",
  wa:"WhatsApp ile gönder",tg:"Telegram ile gönder",human:"İnsanla konuş"},
 hi:{dir:"ltr",title:"पेट्रो पार्स सहायक",sub:"स्वचालित ग्राहक सहायता",ph:"अपना प्रश्न लिखें…",send:"भेजें",
  greet:"नमस्ते! पेट्रो पार्स डियाको सनात में आपका स्वागत है। हम ईरान के एश्तेहार्ड में पुनर्चक्रित, पुनः-परिष्कृत बेस ऑयल SN150, SN180, SN350 और SN500 के प्रत्यक्ष निर्माता हैं। ग्रेड, विश्लेषण, पैकेजिंग, निर्यात या नमूने के बारे में पूछें।",
@@ -218,6 +226,8 @@ hi:{dir:"ltr",title:"पेट्रो पार्स सहायक",sub:"�
  explain:{v:"श्यानता 100°C पर तेल की मोटाई है; अधिक मतलब गाढ़ा तेल, भारी काम के लिए।",vi:"श्यानता सूचकांक (VI) बताता है कि तापमान बदलने पर मोटाई कितनी स्थिर रहती है; अधिक अधिक स्थिर।",f:"फ्लैश पॉइंट वह तापमान है जहाँ तेल वाष्प जलता है; अधिक बेहतर ताप सुरक्षा।",p:"पोर पॉइंट सबसे कम तापमान है जिस पर तेल बहता है।",c:"बेस ऑयल का रंग ASTM पैमाने पर मापा जाता है; कम मतलब हल्का।",d:"घनत्व प्रति लीटर द्रव्यमान है और टन को लीटर में बदलने में उपयोग होता है।"},
  compare:function(a,b){return a+" बनाम "+b+":\n• "+a+": श्यानता "+SPEC[a].v+" cSt, VI "+SPEC[a].vi+", फ्लैश "+SPEC[a].f+" °C — "+APP.hi[a]+"\n• "+b+": श्यानता "+SPEC[b].v+" cSt, VI "+SPEC[b].vi+", फ्लैश "+SPEC[b].f+" °C — "+APP.hi[b]},
  recommend:function(g,why){return why+" के लिए ग्रेड "+g+" सबसे उपयुक्त है ("+APP.hi[g]+")। पूरा विश्लेषण भेजूँ या मूल्य पूछताछ तैयार करूँ?"},
+ cert:"गुणवत्ता के लिए हर बैच का प्रयोगशाला परीक्षण होता है और उस शिपमेंट का COA दिया जाता है; अनुरोध पर SGS या Bureau Veritas निरीक्षण उपलब्ध है। ISO 9001 जैसे आधिकारिक प्रमाणपत्रों के बारे में कंपनी पूछताछ के साथ सटीक जानकारी देगी — सही दस्तावेज़ के लिए WhatsApp पर पूछें।",
+ priceNote:"आपके ऑर्डर विवरण की समीक्षा के बाद कंपनी मूल्य बताएगी।",resume:"पूछताछ जारी रखने के लिए: ",invalid:"यह मान सही से समझ नहीं आया। कृपया फिर बताइए: ",cancelled:"पूछताछ रद्द हुई। किसी अन्य प्रश्न के लिए मैं यहाँ हूँ।",
  wa:"WhatsApp पर भेजें",tg:"Telegram पर भेजें",human:"इंसान से बात करें"}};
 /* intent keywords (normalized, lowercase) */
 var KW=[
@@ -244,6 +254,7 @@ var KW=[
 ["pack",["بسته بندی","بسته‌بندی","بستهبندی","پکینگ","فله","فلکسی","بشکه","packag","bulk","flexi","ibc","drum","iso tank","تعبئه","سائب","برامیل","ambalaj","dökme","varil","पैकेजिंग","बल्क","ड्रम"]],
 ["moq",["حداقل","ظرفیت","تولید ماهانه","moq","minimum","capacity","production","حد أدنى","طاقه","إنتاج","minimum","kapasite","üretim","न्यूनतम","क्षमता","उत्पादन"]],
 ["docs",["سند","اسناد","مدرک","گواهی مبدأ","بارنامه","document","certificate of origin","packing list","bill of lading","وثائق","شهاده منشأ","بولیصه","belge","menşe","konşimento","दस्तावेज़","प्रमाणपत्र"]],
+["cert",["iso","ایزو","گواهی","certificate","certification","شهاده","شهادة","sertifika","belgesi","आईएसओ"]],
 ["insp",["بازرسی","sgs","bureau veritas","inspection","فحص","معاینه","denetim","निरीक्षण"]],
 ["customs",["گمرک","ترخیص","اظهار","customs","clearance","جمرک","تخلیص","gümrük","सीमा शुल्क","कस्टम"]],
 ["dest",["صادرات","مقصد","کشور","export","destination","ship to","deliver","تصدیر","وجهه","ihracat","varış","निर्यात","गंतव्य"]],
@@ -266,25 +277,25 @@ function detectLang(s,cur){
  if(/[\u0900-\u097F]/.test(s))return "hi";
  if(/[çğışöüİ]/i.test(s)||/\b(fiyat|merhaba|teşekkür|ambalaj|kalite)\b/i.test(s))return "tr";
  if(/[\u0600-\u06FF]/.test(s)){
-   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل)/.test(s))return "ar";
+   if(/(مرحبا|شكرا|سعر|تحليل|تعبئة|تصدير|عينة|وثائق|اتصل|هل|لديكم|شهادة|كمية|سائب|براميل|طن|تركيا|العراق)/.test(s))return "ar";
    return "fa";}
- if(/[a-z]/i.test(s.replace(/sn\s*-?\s*(150|180|350|500)/gi,"").replace(/\b(coa|sgs|ibc|b\/l)\b/gi,"")))return "en";
+ if(/[a-z]/i.test(s.replace(/sn\s*-?\s*\d+/gi,"").replace(/\b(coa|sgs|ibc|iso|b\/l)\b/gi,"").replace(/\d+/g,"")))return "en";
  return cur;}
 function gradeOf(s){var m=s.match(/sn(150|180|350|500)/);return m?("SN"+m[1]):null;}
 function intentOf(s){for(var i=0;i<KW.length;i++){var ks=KW[i][1];
   for(var j=0;j<ks.length;j++){if(s.indexOf(ks[j])>-1)return KW[i][0];}}return null;}
 /* parse grade/quantity/destination/packaging already given in a message,
    so the price/sample flow only asks for what is actually missing */
-var DESTS=["ترکیه","turkey","türkiye","ترکیا","پاکستان","pakistan","باکستان","افغانستان","afghanistan","عراق","iraq","هند","india","امارات","uae","الإمارات","الامارات","دبی","dubai","عمان","oman","قطر","qatar","کویت","kuwait","عربستان","saudi","آذربایجان","azerbaijan","ازبکستان","uzbekistan","ترکمنستان","turkmenistan","قزاقستان","kazakhstan","روسیه","russia","چین","china","کنیا","kenya","نیجریه","nigeria","گرجستان","georgia","ارمنستان","armenia","تاجیکستان","tajikistan","قرقیزستان","kyrgyzstan","چابهار","دوغارون","dogharon","ریمدان","rimdan","بندرعباس","تهران","tehran"];
-var PACKS=[[{fa:"فله",en:"bulk",ar:"سائب",tr:"dökme",hi:"बल्क"},["فله","bulk","سائب","dökme","बल्क"]],
+var DESTS=["ترکیه","turkey","türkiye","ترکیا","پاکستان","pakistan","باکستان","افغانستان","afghanistan","عراق","iraq","هند","india","امارات","uae","الإمارات","الامارات","دبی","dubai","عمان","oman","قطر","qatar","کویت","kuwait","عربستان","saudi","آذربایجان","azerbaijan","ازبکستان","uzbekistan","ترکمنستان","turkmenistan","قزاقستان","kazakhstan","روسیه","russia","چین","china","کنیا","kenya","نیجریه","nigeria","گرجستان","georgia","ارمنستان","armenia","تاجیکستان","tajikistan","قرقیزستان","kyrgyzstan","تركيا","العراق","الهند","باكستان","तुर्की","इराक","पाकिस्तान","अफगानिस्तान","भारत","दुबई","چابهار","دوغارون","dogharon","ریمدان","rimdan","بندرعباس","تهران","tehran"];
+var PACKS=[[{fa:"فله",en:"bulk",ar:"سائب",tr:"dökme",hi:"बल्क"},["فله","bulk","سائب","dökme","बल्क","تانکر فله"]],
 [{fa:"فلکسی‌تانک",en:"flexitank",ar:"فليكسي تانك",tr:"flexitank",hi:"फ्लेक्सीटैंक"},["فلکسی","flexi","فلیکسی"]],
 [{fa:"IBC",en:"IBC",ar:"IBC",tr:"IBC",hi:"IBC"},["ibc"]],
-[{fa:"بشکه",en:"drums",ar:"برامیل",tr:"varil",hi:"ड्रम"},["بشکه","drum","برامیل","varil","ड्रम"]],
-[{fa:"ایزوتانک",en:"ISO tank",ar:"إيزو تانك",tr:"ISO tank",hi:"ISO टैंक"},["ایزوتانک","iso tank","isotank","إیزو"]]];
+[{fa:"بشکه",en:"drums",ar:"برامیل",tr:"varil",hi:"ड्रम"},["بشکه","drum","برامیل","varil","ड्रम","درام"]],
+[{fa:"ایزوتانک",en:"ISO tank",ar:"إيزو تانك",tr:"ISO tank",hi:"ISO टैंक"},["ایزوتانک","ایزو تانک","iso tank","isotank","إیزو"]]];
 var NOTDEST=["چقدر","است","قیمت","نرخ","برای","به","از","تن","tons","ton","فله","bulk","فلکسی","ibc","بشکه","drum","ایزوتانک","نمونه","سمپل","نمونهش","استعلام","میخواهم","می‌خواهم","لطفا","لطفاً","please","price","how","much"];
 function parseDetails(s,lg){
  var out={},x=s.replace(/sn(150|180|350|500)/g," ");
- var q=x.match(/(\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|kg|کیلوگرم|کیلو|t\b)/);
+ var q=x.match(/(\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|टन|kg|کیلوگرم|کیلو|t\b)/);
  if(q)out.qty=q[0].trim();
  for(var i=0;i<PACKS.length;i++){for(var j=0;j<PACKS[i][1].length;j++){
    if(s.indexOf(PACKS[i][1][j])>-1){out.pack=PACKS[i][0][lg]||PACKS[i][0].en;break;}}if(out.pack)break;}
@@ -306,6 +317,8 @@ css.textContent=
 "#ppChatBtn .ppDot{position:absolute;top:2px;inset-inline-end:2px;width:14px;height:14px;border-radius:50%;background:#f2c96b;border:2px solid #fff}"+
 "#ppChat{position:fixed;inset-inline-start:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:97;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);background:#fff;color:#14232a;font-family:inherit}"+
 "#ppChat.open{display:flex}"+
+".float-btns{transition:opacity .2s ease,visibility .2s}"+
+"body.ppChatOpen .float-btns{opacity:0!important;visibility:hidden!important;pointer-events:none!important}"+
 "html[data-theme=dark] #ppChat{background:#12262b;color:#eef6f7}"+
 "#ppChatHead{background:linear-gradient(135deg,#0e7c86,#0a4d55);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}"+
 "#ppChatHead b{font-size:16px;display:block}#ppChatHead small{opacity:.85;font-size:12px}"+
@@ -331,7 +344,7 @@ css.textContent=
 "@media(max-width:640px){#ppChatBtn{inset-inline-start:12px;width:44px;height:44px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}#ppChatBtn svg{width:24px;height:24px}#ppChat{inset-inline-start:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px))}"+
 ".float-btns{gap:8px!important;inset-inline-end:12px!important;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}"+
 ".float-btn{width:44px!important;height:44px!important}.float-btn svg{width:24px!important;height:24px!important;margin:0 10px!important}"+
-"body{padding-bottom:72px}}";
+"body{padding-bottom:132px}}";
 document.head.appendChild(css);
 var lang=(function(){try{var s=localStorage.getItem("petropars-lang");if(L[s])return s;}catch(e){}
  var h=(document.documentElement.lang||"en").slice(0,2);return L[h]?h:"en";})();
@@ -355,13 +368,13 @@ function renderChips(){chips.innerHTML="";L[lang].chips.forEach(function(c){
  b.onclick=function(){ask(c);};chips.appendChild(b);});}
 /* in RTL answers wrap numeric ranges/units/Latin terms in LTR-isolated spans
    so e.g. 8.4–8.9 cSt never displays reversed as 8.9–8.4 */
-var LTR_RE=/(SN\d{3}|@[\w.]+|−?\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?(?:\s*(?:cSt|°C|g\/cm³|%))?|\+\d[\d ]*\d|°C|[A-Za-z][A-Za-z0-9@._\/-]*(?:\s+[A-Za-z][A-Za-z0-9@._\/-]*)*)/g;
+var LTR_RE=/(ISO\s*\d{4}|SN\d{3}|@[\w.]+|[-−+]?\d+(?:\.\d+)?(?:\s*[–-]\s*[-−+]?\d+(?:\.\d+)?)?(?:\s*(?:cSt|°C|g\/cm³|%))?|\+\d[\d ]*\d|°C|[A-Za-z][A-Za-z0-9@._\/-]*(?:\s+(?:[A-Za-z][A-Za-z0-9@._\/-]*|\d[\d.]*))*)/g;
 function setRich(el,text){
  if(L[lang].dir!=="rtl"){el.textContent=text;return;}
  el.textContent="";var last=0,m;LTR_RE.lastIndex=0;
  while((m=LTR_RE.exec(text))!==null){
    if(m.index>last)el.appendChild(document.createTextNode(text.slice(last,m.index)));
-   var sp=document.createElement("span");sp.className="ppLtr";sp.dir="ltr";
+   var sp=document.createElement("span");sp.className="ppLtr";sp.dir="ltr";sp.style.unicodeBidi="isolate";
    sp.textContent=m[0];el.appendChild(sp);last=m.index+m[0].length;}
  if(last<text.length)el.appendChild(document.createTextNode(text.slice(last)));}
 function add(text,who){var d=document.createElement("div");
@@ -415,7 +428,7 @@ function textFor(it,g,s){var t=L[lang];
   case "dest":return t.dest;case "recycled":return t.recycled;
   case "loc":return t.loc;case "contact":return t.contact;
   case "company":return t.company;case "process":return t.process;
-  case "quality":return t.quality;case "payment":return t.payment;
+  case "quality":return t.quality;case "cert":return t.cert;case "payment":return t.payment;
   case "delivery":return t.delivery;case "lead":return t.lead;
   case "catalog":return t.catalog;case "channels":return t.channels;
   case "visit":return t.visit;case "order":return t.order;
@@ -424,14 +437,86 @@ function textFor(it,g,s){var t=L[lang];
   case "thanks":return t.thanks;case "bye":return t.bye;
   case "greet":return t.greet;}
  return null;}
+
+/* ---- flow safety: a question asked mid-flow is answered, never recorded
+   as a field value; field values are validated against allowed sets ---- */
+var ANSWER_INTENTS=["complaint","cert","payment","lead","delivery","catalog","channels","visit","process","quality","company","order","calc","hours","why","compare","spec","app","grades","moq","docs","insp","customs","recycled","loc","contact","thanks","bye","greet"];
+function isQuestionMsg(raw,s){
+ return /[؟?]/.test(raw)||/(^|\s)(آیا|چرا|چطور|چگونه|چیست|چیه|کدام|کجا|کی|چقدر|دارید|میشه|می‌شود|هل|لماذا|كيف|متى|أين|do you|can you|is there|are there|what|why|how|when|where|which|neden|nasıl|hangi|var mı|क्या|क्यों|कैसे|कब|कहाँ)(?=\s|[؟?.,،؛:]|$)/.test(s);}
+function promptFor(step){var t=L[lang];
+ if(step==="grade")return flow.kind==="price"?t.price0:t.sample0;
+ if(step==="qty")return t.priceQ;
+ if(step==="dest")return flow.kind==="price"?t.priceD:t.sampleD;
+ return t.priceP;}
+function missingStep(){var a=flow.a;
+ if(!a.grade)return "grade";
+ if(flow.kind==="price"&&!a.qty)return "qty";
+ if(!a.dest)return "dest";
+ if(flow.kind==="price"&&!a.pack)return "pack";
+ return null;}
+function validQty(s){var pd=parseDetails(s,lang);
+ if(pd.qty)return pd.qty;
+ var m=s.trim().match(/^(\d+(?:\.\d+)?)$/);
+ if(m){var n=parseFloat(m[1]);
+   if(n>0&&n<=100000)return m[1]+" "+({fa:"تن",en:"tons",ar:"طن",tr:"ton",hi:"टन"})[lang];}
+ return null;}
+function validDest(raw,s){var v=raw.trim().replace(/[؟?.,،؛:]+$/,"").replace(/\s+/g," ");
+ if(!v||v.length>40||v.split(" ").length>4)return null;
+ if(/[؟?]/.test(raw)||/\d/.test(v))return null;
+ if(isQuestionMsg(raw,s))return null;
+ var its=intentsOf(s);
+ for(var i=0;i<its.length;i++)if(ANSWER_INTENTS.indexOf(its[i])>-1)return null;
+ if(!/[A-Za-z\u0600-\u06FF\u0900-\u097Fçğışöüİ]/.test(v))return null;
+ if(/^[a-z]/.test(v))v=v.charAt(0).toUpperCase()+v.slice(1);
+ return v;}
+function interruptText(raw,s,its,g){var t=L[lang],useG=g||ctx.grade;
+ if(/(^|\s)iso(\s|$|\d)|ایزو/.test(s)&&s.indexOf("iso tank")<0&&s.indexOf("ایزوتانک")<0)return t.cert;
+ var gs=gradesOf(s);
+ if(gs.length>=2&&(its.indexOf("compare")>-1||its.indexOf("spec")>-1))
+   return t.compare(gs[0],gs[1]);
+ var term=termOf(s);
+ if(term){var ex=t.explain[term];
+   if(useG)ex+="\n"+useG+": "+SPEC[useG][term]+(term==="v"?" cSt":term==="f"||term==="p"?" °C":term==="d"?" g/cm³":"");
+   return ex;}
+ var rec=recommendOf(s);
+ if(rec&&!g&&(its.indexOf("app")>-1||its.indexOf("grades")>-1))
+   return t.recommend(rec,raw.trim().slice(0,60));
+ var texts=[];
+ for(var i=0;i<its.length&&texts.length<2;i++){
+   if(its[i]==="price"||its[i]==="sample")continue;
+   var tx=textFor(its[i],useG,s);
+   if(tx&&texts.indexOf(tx)<0)texts.push(tx);}
+ if(texts.length)return texts.join("\n\n");
+ if(g)return t.spec(g,SPEC[g]);
+ return t.unknown;}
+function flowInterrupt(raw,s,its,g){var t=L[lang];
+ /* merge only explicit details volunteered alongside the question;
+    a pure question about the current field records nothing */
+ var pd=parseDetails(s,lang);
+ var pureQ=isQuestionMsg(raw,s)&&!/[,،;؛]/.test(raw);
+ if(pd.qty)mergeParsed({qty:pd.qty});
+ if(pd.dest&&validDest(pd.dest,norm(pd.dest)))mergeParsed({dest:pd.dest});
+ if(pd.pack&&!(pureQ&&flow.step==="pack"))mergeParsed({pack:pd.pack});
+ var ans=interruptText(raw,s,its,g);
+ var miss=missingStep();
+ if(!miss){var done=flow.kind==="price"?t.priceDone(flow.a):t.sampleDone(flow.a);
+   flow=null;return reply(ans+"\n\n"+done,true);}
+ flow.step=miss;
+ return reply(ans+"\n\n"+t.resume+promptFor(miss));}
 function answer(raw){
  var s=norm(raw),gs=gradesOf(s),g=gs[0]||null,t=L[lang];
  var its=intentsOf(s);
  if(flow){
-   var pd=parseDetails(s,lang);
-   var other=its.filter(function(x){return x!=="price"&&x!=="sample";});
-   if(other.length&&!g&&!pd.qty&&!pd.dest&&!pd.pack){flow=null;}
-   else{if(g)ctx.grade=g;return flowStep(raw,s,g);}}
+   if(/(لغو|کنسل|cancel|iptal|إلغاء|रद्द)/.test(s)){flow=null;return reply(t.cancelled);}
+   var other=its.filter(function(x){return ANSWER_INTENTS.indexOf(x)>-1;});
+   var fieldIntent=(flow.step==="pack"&&its.indexOf("pack")>-1)||
+     (flow.step==="dest"&&its.indexOf("dest")>-1);
+   if(other.length||(isQuestionMsg(raw,s)&&(fieldIntent||other.length||
+       (its.indexOf("pack")>-1&&flow.step!=="pack")||
+       !parseDetails(s,lang).qty&&!parseDetails(s,lang).dest&&
+       !parseDetails(s,lang).pack&&!g)))
+     return flowInterrupt(raw,s,its,g);
+   if(g)ctx.grade=g;return flowStep(raw,s,g);}
  /* negation: "price no, just analysis" -> drop negated price/sample */
  if(/(نمیخواهم|نمی خواهم|نه قیمت|قیمت نه|no price|not price|لا سعر)/.test(s))
    its=its.filter(function(x){return x!=="price";});
@@ -479,6 +564,7 @@ function ackLine(){var a=flow.a,parts=[];
  if(a.dest)parts.push(a.dest);if(a.pack)parts.push(a.pack);
  return parts.length?("✓ "+parts.join(" · ")+"\n"):"";}
 function nextStep(first){var t=L[lang],f=flow,a=f.a,ack=first?ackLine():"";
+ if(first&&f.kind==="price"&&a.grade)ack=t.priceNote+"\n"+ack;
  if(!a.grade){f.step="grade";
    return reply(f.kind==="price"?t.price0:t.sample0);}
  if(f.kind==="price"&&!a.qty){f.step="qty";return reply(ack+t.priceQ);}
@@ -488,13 +574,21 @@ function nextStep(first){var t=L[lang],f=flow,a=f.a,ack=first?ackLine():"";
  var done=f.kind==="price"?t.priceDone(a):t.sampleDone(a);
  flow=null;return reply(done,true);}
 function flowStep(raw,s,g){var t=L[lang],f=flow;
- if(g&&!f.a.grade)f.a.grade=g;
- mergeParsed(parseDetails(s,lang));
- if(f.step==="grade"&&!f.a.grade)
-   return reply(f.kind==="price"?t.price0:t.sample0);
- if(f.step==="qty"&&!f.a.qty)f.a.qty=raw.trim();
- if(f.step==="dest"&&!f.a.dest)f.a.dest=raw.trim();
- if(f.step==="pack"&&!f.a.pack)f.a.pack=raw.trim();
+ var pd=parseDetails(s,lang);
+ if(pd.qty)mergeParsed({qty:pd.qty});
+ if(pd.dest&&validDest(pd.dest,norm(pd.dest)))mergeParsed({dest:pd.dest});
+ if(pd.pack)mergeParsed({pack:pd.pack});
+ if(g&&!f.a.grade&&f.step==="grade")f.a.grade=g;
+ else if(g&&!f.a.grade)f.a.grade=g;
+ var miss=missingStep();
+ if(miss===f.step||(miss&&!f.a[miss])){
+   var v=null;
+   if(miss==="qty")v=validQty(s);
+   else if(miss==="dest")v=validDest(raw,s);
+   else if(miss==="pack")v=pd.pack||null;
+   else if(miss==="grade")v=g;
+   if(v)f.a[miss]=v;
+   else{f.step=miss;return reply(t.invalid+promptFor(miss));}}
  return nextStep(false);}
 /* ---- Real-AI layer (secure backend) with rule-based fallback ---- */
 var aiHistory=[];
@@ -551,11 +645,12 @@ function ask(text){text=(text||"").trim();if(!text)return;
 panel.querySelector("#ppForm").addEventListener("submit",function(e){
  e.preventDefault();var v=input.value;input.value="";ask(v);});
 btn.onclick=function(){var open=panel.classList.toggle("open");
+ document.body.classList.toggle("ppChatOpen",open);
  btn.querySelector(".ppDot").style.display="none";
  if(open&&!started){started=true;applyLang();reply(L[lang].greet);}
  if(open)setTimeout(function(){input.focus();},80);};
-panel.querySelector("#ppChatClose").onclick=function(){panel.classList.remove("open");};
+panel.querySelector("#ppChatClose").onclick=function(){panel.classList.remove("open");document.body.classList.remove("ppChatOpen");};
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape")panel.classList.remove("open");});
+ if(e.key==="Escape"){panel.classList.remove("open");document.body.classList.remove("ppChatOpen");}});
 applyLang();
 })();
