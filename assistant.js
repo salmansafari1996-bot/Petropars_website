@@ -1,7 +1,11 @@
-/* Petro Pars customer assistant — client-side, closed knowledge base.
-   No prices/payment/ISO claims. Unknown topics hand off to WhatsApp/Telegram. */
+/* Petro Pars customer assistant — hybrid: real AI (secure Cloudflare Worker
+   backend, closed knowledge base) with rule-based fallback. No API key here.
+   No prices/payment/ISO claims. Unknown topics hand off to WhatsApp/Telegram.
+   Set AI_ENDPOINT to the deployed Worker URL to enable the AI layer;
+   empty = rule-based only (site never breaks). */
 (function(){
 "use strict";
+var AI_ENDPOINT="https://petropars-assistant.salmansafari1996.workers.dev";
 var WA="https://wa.me/989029090743", TG="https://t.me/EhsanRaptorbot";
 var SPEC={
  SN150:{v:"6–7.5",vi:"115–125",f:"180–185",p:"−3",c:"1.5–2.5",d:"0.780–0.880"},
@@ -492,10 +496,58 @@ function flowStep(raw,s,g){var t=L[lang],f=flow;
  if(f.step==="dest"&&!f.a.dest)f.a.dest=raw.trim();
  if(f.step==="pack"&&!f.a.pack)f.a.pack=raw.trim();
  return nextStep(false);}
+/* ---- Real-AI layer (secure backend) with rule-based fallback ---- */
+var aiHistory=[];
+var AI_ALLOWED=[150,180,350,500,100,6,7.5,115,125,120,130,185,190,200,8,8.5,205,210,8.4,8.9,215,225,-3,3,1.5,2.5,2,0.78,0.88,0.79,0.89,2000,98,902,909,743,1];
+var AI_BANNED=[/(\$|€|£|usd|eur|dollar|تومان|ریال|درهم)\s*[\d۰-۹]/i,
+ /[\d۰-۹][\d۰-۹,.]*\s*(\$|€|£|usd|eur|dollars?|تومان|ریال|درهم|per ton|per tonne|\/t\b|هر تن)/i,
+ /iso\s*\d{4}/i,/(certified|گواهی\s*iso|دارای\s*گواهی)/i,
+ /(\d+\s*%\s*(advance|prepayment|پیش\s*پرداخت))|(پیش\s*پرداخت\s*\d+)/i,
+ /\b(l\/c|letter of credit|اعتبار اسنادی)\b/i];
+function aiSafe(text){
+ if(!text||typeof text!=="string")return false;
+ var t=text.trim();if(t.length<2||t.length>1800)return false;if(/[\u3000-\u9fff]/.test(t))return false;
+ for(var i=0;i<AI_BANNED.length;i++)if(AI_BANNED[i].test(t))return false;
+ var norm=t.replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);})
+  .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);})
+  .replace(/(\d),(\d)/g,"$1$2").replace(/\+?98[\s-]?902[\s-]?909[\s-]?0743/g," ").replace(/902[\s-]?909[\s-]?0743/g," ");
+ var nums=norm.match(/-?\d+(?:\.\d+)?/g)||[];
+ for(var j=0;j<nums.length;j++){var v=parseFloat(nums[j]),ok=false;
+  for(var k=0;k<AI_ALLOWED.length;k++)if(Math.abs(AI_ALLOWED[k]-v)<0.0005){ok=true;break;}
+  if(!ok)return false;}
+ return true;}
+function aiAnswer(text){
+ var ty=add("","bot");
+ ty.innerHTML='<span class="ppTyping"><i></i><i></i><i></i></span>';
+ msgs.scrollTop=msgs.scrollHeight;
+ var done=false;
+ function fallback(){if(done)return;done=true;ty.remove();answer(text);}
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=setTimeout(function(){if(ctrl)ctrl.abort();fallback();},12000);
+ fetch(AI_ENDPOINT,{method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:text.slice(0,800),history:aiHistory.slice(-6)}),
+  signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){if(!r.ok)throw new Error("ai");return r.json();})
+ .then(function(d){clearTimeout(timer);if(done)return;
+  if(!d||!aiSafe(d.reply))return fallback();
+  done=true;ty.remove();
+  aiHistory.push({role:"user",content:text});
+  aiHistory.push({role:"assistant",content:d.reply});
+  if(aiHistory.length>12)aiHistory=aiHistory.slice(-12);
+  var gs=gradesOf(norm(text));if(gs[0])ctx.grade=gs[0];
+  add(d.reply,"bot");})
+ .catch(function(){clearTimeout(timer);fallback();});}
 function ask(text){text=(text||"").trim();if(!text)return;
  var nl=detectLang(text,lang);
  if(nl!==lang){lang=nl;applyLang();}
- add(text,"user");answer(text);}
+ add(text,"user");
+ /* Price/sample flows stay deterministic (exact collection + handoff);
+    everything else goes to the real AI first, rules as fallback. */
+ var its=intentsOf(norm(text));
+ if(!AI_ENDPOINT||flow||its.indexOf("price")>-1||its.indexOf("sample")>-1)
+  return answer(text);
+ aiAnswer(text);}
 panel.querySelector("#ppForm").addEventListener("submit",function(e){
  e.preventDefault();var v=input.value;input.value="";ask(v);});
 btn.onclick=function(){var open=panel.classList.toggle("open");
