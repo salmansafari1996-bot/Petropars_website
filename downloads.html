@@ -25,12 +25,12 @@
 <meta name="twitter:title" content="Catalog &amp; Lab Analysis Downloads | Petro Pars Diyako Sanat">
 <meta name="twitter:description" content="Product catalog PDF and verified lab analysis for recycled base oil SN150 SN180 SN350 SN500.">
 <meta name="twitter:image" content="https://petroparsdiyakosanat.loc.cc/og-image.jpg">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <script>(function(){var l=new URLSearchParams(location.search).get("lang");if(["fa","en","ar","tr","hi"].indexOf(l)>-1){var u="https://petroparsdiyakosanat.loc.cc/downloads.html?lang="+l;var c=document.querySelector('link[rel="canonical"]');if(c)c.href=u;var o=document.querySelector('meta[property="og:url"]');if(o)o.content=u;}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Catalog & Lab Analysis Downloads","url":"https://petroparsdiyakosanat.loc.cc/downloads.html","isPartOf":{"@type":"WebSite","url":"https://petroparsdiyakosanat.loc.cc/"},"about":{"@type":"Organization","name":"Petro Pars Diyako Sanat","logo":"https://petroparsdiyakosanat.loc.cc/logo.png"}}</script>
 <style>
 :root{--bg:#f7f5f0;--card:#fff;--text:#17323a;--muted:#5b6b70;--teal:#0e6b6e;--gold:#c39a3b;--border:#e3ddd0}
-@media (prefers-color-scheme:dark){:root{--bg:#10161a;--card:#182126;--text:#eef3f2;--muted:#a9b6b4;--border:#2b3a40}}
+@media (prefers-color-scheme:dark){:root{--bg:#10161a;--card:#182126;--text:#eef3f2;--muted:#a9b6b4;--border:#2b3a40}.btn.ghost{color:#4fc3c7;border-color:#4fc3c7}tbody th{color:#4fc3c7}footer a{color:#4fc3c7}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -76,7 +76,7 @@ footer a{color:var(--teal)}
 <body>
 <div class="wrap">
 <header>
-<a href="./" aria-label="Petro Pars Diyako Sanat"><img class="logo" src="logo.png" alt="Petro Pars Diyako Sanat" width="512" height="372" decoding="async"></a>
+<a href="./" aria-label="Petro Pars Diyako Sanat"><img class="logo" src="logo.svg" onerror="this.onerror=null;this.src='logo.png';" alt="Petro Pars Diyako Sanat" width="512" height="373" decoding="async"></a>
 <nav class="langs" aria-label="Language">
 <button data-lang="fa">فارسی</button><button data-lang="en">English</button><button data-lang="ar">العربية</button><button data-lang="tr">Türkçe</button><button data-lang="hi">हिन्दी</button>
 </nav>
@@ -127,11 +127,11 @@ document.getElementById("dlCsv").addEventListener("click",function(){var t=T[lan
 save("petropars-lab-analysis-"+lang+".csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8");});
 document.getElementById("dlHtml").addEventListener("click",function(){var t=T[lang];
 var rows=["SN150","SN180","SN350","SN500"].map(function(g){return "<tr><th>"+g+"</th>"+SPECS[g].map(function(v){return '<td dir="ltr">'+v+"</td>";}).join("")+"</tr>";}).join("");
-var doc='<!DOCTYPE html><html lang="'+lang+'" dir="'+t.dir+'"><head><meta charset="utf-8"><title>'+t.analysis+' | Petro Pars Diyako Sanat</title><style>body{font-family:system-ui,sans-serif;color:#17323a;max-width:900px;margin:32px auto;padding:0 16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:10px;text-align:center}thead th{background:#0e6b6e;color:#fff}img{height:72px}</style></head><body><img src="https://petroparsdiyakosanat.loc.cc/logo.png" alt="Petro Pars Diyako Sanat"><h1>'+t.analysis+"</h1><p>"+t.analysisText+"</p><table><thead><tr><th>"+t.grade+"</th><th>"+t.visc+"</th><th>"+t.vi+"</th><th>"+t.flash+"</th><th>"+t.pour+"</th><th>"+t.color+"</th><th>"+t.density+"</th></tr></thead><tbody>"+rows+"</tbody></table><p>"+t.pack+'</p><p dir="ltr">‎+98 902 909 0743‎ · salmansafari1996@gmail.com · https://petroparsdiyakosanat.loc.cc</p><script src="assistant.js?v=6a755cf3d5" defer></script>
-</body></html>';
+var doc='<!DOCTYPE html><html lang="'+lang+'" dir="'+t.dir+'"><head><meta charset="utf-8"><title>'+t.analysis+' | Petro Pars Diyako Sanat</title><style>body{font-family:system-ui,sans-serif;color:#17323a;max-width:900px;margin:32px auto;padding:0 16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:10px;text-align:center}thead th{background:#0e6b6e;color:#fff}img{height:72px}</style></head><body><img src="https://petroparsdiyakosanat.loc.cc/logo.png" alt="Petro Pars Diyako Sanat"><h1>'+t.analysis+"</h1><p>"+t.analysisText+"</p><table><thead><tr><th>"+t.grade+"</th><th>"+t.visc+"</th><th>"+t.vi+"</th><th>"+t.flash+"</th><th>"+t.pour+"</th><th>"+t.color+"</th><th>"+t.density+"</th></tr></thead><tbody>"+rows+"</tbody></table><p>"+t.pack+'</p><p dir="ltr">‎+98 902 909 0743‎ · salmansafari1996@gmail.com · https://petroparsdiyakosanat.loc.cc</p></body></html>';
 save("petropars-lab-analysis-"+lang+".html",doc,"text/html;charset=utf-8");});
 document.getElementById("printBtn").addEventListener("click",function(){window.print();});
 render();
 </script>
+<script src="assistant.js?v=0c8c7291d8" defer></script>
 </body>
 </html>
