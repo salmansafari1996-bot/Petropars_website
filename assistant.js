@@ -23,7 +23,7 @@ fa:{dir:"rtl",title:"دستیار پترو پارس",sub:"پاسخ‌گوی خو
  greet:"سلام! به پترو پارس دیاکو صنعت خوش آمدید. تولیدکننده مستقیم روغن پایه بازیافتی (تصفیه دوم) SN150، SN180، SN350 و SN500 در اشتهارد هستیم. درباره گریدها، آنالیز، بسته‌بندی، صادرات یا نمونه بپرسید.",
  chips:["آنالیز SN500","گریدها و کاربردها","حداقل سفارش و ظرفیت","بسته‌بندی","اسناد صادرات","درخواست نمونه","استعلام قیمت","تماس با ما"],
  spec:function(g,s){return "آنالیز آزمایشگاهی "+g+" (روغن پایه بازیافتی):\n• ویسکوزیته در ۱۰۰°C: "+s.v+" cSt\n• شاخص ویسکوزیته (VI): "+s.vi+"\n• نقطه اشتعال: "+s.f+" °C\n• نقطه ریزش: "+s.p+" °C\n• رنگ: "+s.c+"\n• چگالی: "+s.d+" g/cm³\nبرای هر محموله COA همان بچ صادر می‌شود."},
- grades:"چهار گرید روغن پایه بازیافتی (تصفیه دوم) تولید می‌کنیم:\n• SN150 — "+APP.fa.SN150+"\n• SN180 — "+APP.fa.SN180+"\n• SN350 — "+APP.fa.SN350+"\n• SN500"+APP.fa.SN500+"\nبرای آنالیز هر گرید نامش را بنویسید، مثلاً «آنالیز SN350».",
+ grades:"چهار گرید روغن پایه بازیافتی (تصفیه دوم) تولید می‌کنیم:\n• SN150 — "+APP.fa.SN150+"\n• SN180 — "+APP.fa.SN180+"\n• SN350 — "+APP.fa.SN350+"\n• SN500 — "+APP.fa.SN500+"\nبرای آنالیز هر گرید نامش را بنویسید، مثلاً «آنالیز SN350».",
  app:function(g){return g+" برای "+APP.fa[g]+" مناسب است. آنالیز کاملش را هم می‌توانم بفرستم؛ فقط بنویسید «آنالیز "+g+"»."},
  pack:"بسته‌بندی: فله (bulk)، فلکسی‌تانک، IBC هزار لیتری، بشکه ۲۰۰ لیتری و ایزوتانک؛ متناسب با امکانات دریافت شما.",
  moq:"ظرفیت تولید ماهانه ۲٬۰۰۰ تن و حداقل سفارش ۱۰۰ تن است. عرضه فله در بیشتر گمرکات ایران و خاورمیانه انجام می‌شود.",
@@ -33,7 +33,7 @@ fa:{dir:"rtl",title:"دستیار پترو پارس",sub:"پاسخ‌گوی خو
  customs:"کارهای اظهار و ترخیص گمرکی برای مشتریان انجام می‌شود و عرضه در بیشتر گمرکات ایران و خاورمیانه ممکن است.",
  recycled:"محصول ما روغن پایه بازیافتیِ تصفیه دوم (re-refined) است، نه روغن ویرجین (بکر). با آنالیز آزمایشگاهی و COA هر محموله عرضه می‌شود.",
  loc:"کارخانه در اشتهارد، ایران است؛ عرضه فله در بیشتر گمرکات ایران و خاورمیانه و صادرات به سراسر جهان.",
- contact:"تماس مستقیم:\n• واتساپ: ‎+98 902 909 0743‎\n• تلگرام: @EhsanRaptorbot\n• ایمیل: salmansafari1996@gmail.com",
+ contact:"تماس مستقیم:\n• مدیر کارخانه: محمد زارع (Mohammad Zare)\n• واتساپ: ‎+98 902 909 0743‎\n• تلگرام: @EhsanRaptorbot\n• ایمیل: salmansafari1996@gmail.com",
  price0:"قیمت نهایی را شرکت بعد از بررسی اعلام می‌کند. برای استعلام سریع، چند سؤال کوتاه می‌پرسم. کدام گرید؟ (SN150 / SN180 / SN350 / SN500)",
  priceQ:"چه مقدار لازم دارید؟ (مثلاً ۱۰۰ تن)",priceD:"مقصد تحویل کجاست؟ (شهر/کشور یا گمرک)",priceP:"بسته‌بندی؟ (فله، فلکسی‌تانک، IBC، بشکه، ایزوتانک)",
  priceDone:function(a){return "درخواست استعلام شما آماده شد:\n• گرید: "+a.grade+"\n• مقدار: "+a.qty+"\n• مقصد: "+a.dest+"\n• بسته‌بندی: "+a.pack+"\nبا دکمه زیر مستقیم در واتساپ یا تلگرام بفرستید؛ قیمت را شرکت اعلام می‌کند."},
@@ -65,7 +65,7 @@ en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"
  greet:"Hello! Welcome to Petro Pars Diyako Sanat. We are the direct manufacturer of recycled, re-refined base oil SN150, SN180, SN350 and SN500 in Eshtehard, Iran. Ask me about grades, analysis, packaging, export or samples.",
  chips:["SN500 analysis","Grades & applications","MOQ & capacity","Packaging","Export documents","Request a sample","Price inquiry","Contact us"],
  spec:function(g,s){return "Laboratory analysis of "+g+" (recycled base oil):\n• Viscosity @100°C: "+s.v+" cSt\n• Viscosity Index (VI): "+s.vi+"\n• Flash point: "+s.f+" °C\n• Pour point: "+s.p+" °C\n• Color: "+s.c+"\n• Density: "+s.d+" g/cm³\nA batch COA is issued with every shipment."},
- grades:"We produce four recycled, re-refined base oil grades:\n• SN150 — "+APP.en.SN150+"\n• SN180 — "+APP.en.SN180+"\n• SN350 — "+APP.en.SN350+"\n• SN500"+APP.en.SN500+"\nType a grade name for its full analysis, e.g. “SN350 analysis”.",
+ grades:"We produce four recycled, re-refined base oil grades:\n• SN150 — "+APP.en.SN150+"\n• SN180 — "+APP.en.SN180+"\n• SN350 — "+APP.en.SN350+"\n• SN500 — "+APP.en.SN500+"\nType a grade name for its full analysis, e.g. “SN350 analysis”.",
  app:function(g){return g+" is suited for "+APP.en[g]+". I can also send its full analysis — just type “"+g+" analysis”."},
  pack:"Packaging: bulk, flexitank, 1000-litre IBC, 200-litre drums and ISO tank — matched to your receiving facilities.",
  moq:"Monthly production capacity is 2,000 tons and the minimum order is 100 tons. Bulk supply is available at most customs points in Iran and the Middle East.",
@@ -75,7 +75,7 @@ en:{dir:"ltr",title:"Petro Pars Assistant",sub:"Automatic customer support",ph:"
  customs:"Customs declaration and clearance work is handled for our customers, with bulk supply at most customs points in Iran and the Middle East.",
  recycled:"Our product is recycled, re-refined (second-refinement) base oil — not virgin base oil. It is supplied with laboratory analysis and a COA for every shipment.",
  loc:"Our factory is in Eshtehard, Iran, with bulk supply at most Iranian and Middle East customs points and export worldwide.",
- contact:"Direct contact:\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• Email: salmansafari1996@gmail.com",
+ contact:"Direct contact:\n• Factory Manager: Mohammad Zare\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• Email: salmansafari1996@gmail.com",
  price0:"The final price is given by the company after review. For a fast inquiry I will ask a few short questions. Which grade? (SN150 / SN180 / SN350 / SN500)",
  priceQ:"What quantity do you need? (e.g. 100 tons)",priceD:"Where is the delivery destination? (city/country or customs point)",priceP:"Packaging? (bulk, flexitank, IBC, drums, ISO tank)",
  priceDone:function(a){return "Your price inquiry is ready:\n• Grade: "+a.grade+"\n• Quantity: "+a.qty+"\n• Destination: "+a.dest+"\n• Packaging: "+a.pack+"\nSend it directly via WhatsApp or Telegram below; the company will reply with the price."},
@@ -107,7 +107,7 @@ ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعمل
  greet:"مرحباً! أهلاً بكم في بترو بارس دياكو صنعت. نحن المصنّع المباشر لزيت الأساس المعاد تكريره SN150 وSN180 وSN350 وSN500 في اشتهارد، إيران. اسألني عن الدرجات أو التحليل أو التعبئة أو التصدير أو العينات.",
  chips:["تحليل SN500","الدرجات والتطبيقات","الحد الأدنى والطاقة","التعبئة","وثائق التصدير","طلب عينة","استعلام سعر","اتصل بنا"],
  spec:function(g,s){return "التحليل المخبري لـ "+g+" (زيت أساس معاد تكريره):\n• اللزوجة عند 100°C: "+s.v+" cSt\n• مؤشر اللزوجة (VI): "+s.vi+"\n• نقطة الوميض: "+s.f+" °C\n• نقطة الانسكاب: "+s.p+" °C\n• اللون: "+s.c+"\n• الكثافة: "+s.d+" g/cm³\nتصدر شهادة تحليل (COA) لكل شحنة."},
- grades:"ننتج أربع درجات من زيت الأساس المعاد تكريره :\n• SN150 — "+APP.ar.SN150+"\n• SN180 — "+APP.ar.SN180+"\n• SN350 — "+APP.ar.SN350+"\n• SN500"+APP.ar.SN500+"\nاكتب اسم الدرجة لتحليلها الكامل، مثل «تحليل SN350».",
+ grades:"ننتج أربع درجات من زيت الأساس المعاد تكريره :\n• SN150 — "+APP.ar.SN150+"\n• SN180 — "+APP.ar.SN180+"\n• SN350 — "+APP.ar.SN350+"\n• SN500 — "+APP.ar.SN500+"\nاكتب اسم الدرجة لتحليلها الكامل، مثل «تحليل SN350».",
  app:function(g){return g+" مناسب لـ"+APP.ar[g]+". يمكنني أيضاً إرسال تحليله الكامل — اكتب «تحليل "+g+"»."},
  pack:"التعبئة: سائب (bulk)، فليكسي تانك، IBC بسعة 1000 لتر، براميل 200 لتر وإيزو تانك — حسب إمكانيات الاستلام لديكم.",
  moq:"الطاقة الإنتاجية الشهرية 2000 طن والحد الأدنى للطلب 100 طن. التوريد السائب متاح في معظم منافذ إيران والشرق الأوسط الجمركية.",
@@ -117,7 +117,7 @@ ar:{dir:"rtl",title:"مساعد بترو بارس",sub:"دعم آلي للعمل
  customs:"نتولى أعمال التصريح والتخليص الجمركي لعملائنا، مع توريد سائب في معظم منافذ إيران والشرق الأوسط.",
  recycled:"منتجنا زيت أساس معاد تدويره وتكريره (التكرير الثاني) — وليس زيتاً بكراً. يُورَّد مع تحليل مخبري وشهادة COA لكل شحنة.",
  loc:"مصنعنا في اشتهارد، إيران، مع توريد سائب في معظم المنافذ الجمركية الإيرانية والشرق أوسطية وتصدير للعالم.",
- contact:"تواصل مباشر:\n• واتساب: ‎+98 902 909 0743‎\n• تلغرام: @EhsanRaptorbot\n• البريد: salmansafari1996@gmail.com",
+ contact:"تواصل مباشر:\n• مدير المصنع: محمد زارع (Mohammad Zare)\n• واتساب: ‎+98 902 909 0743‎\n• تلغرام: @EhsanRaptorbot\n• البريد: salmansafari1996@gmail.com",
  price0:"السعر النهائي تقدمه الشركة بعد المراجعة. لاستعلام سريع سأطرح أسئلة قصيرة. أي درجة؟ (SN150 / SN180 / SN350 / SN500)",
  priceQ:"ما الكمية التي تحتاجها؟ (مثلاً 100 طن)",priceD:"ما وجهة التسليم؟ (مدينة/دولة أو منفذ جمركي)",priceP:"التعبئة؟ (سائب، فليكسي تانك، IBC، براميل، إيزو تانك)",
  priceDone:function(a){return "استعلام السعر جاهز:\n• الدرجة: "+a.grade+"\n• الكمية: "+a.qty+"\n• الوجهة: "+a.dest+"\n• التعبئة: "+a.pack+"\nأرسله مباشرة عبر واتساب أو تلغرام أدناه؛ سترد الشركة بالسعر."},
@@ -149,7 +149,7 @@ tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:
  greet:"Merhaba! Petro Pars Diyako Sanat'a hoş geldiniz. İran Eshtehard'da geri dönüştürülmüş, yeniden rafine baz yağ SN150, SN180, SN350 ve SN500'ün doğrudan üreticisiyiz. Kaliteler, analiz, ambalaj, ihracat veya numune hakkında sorun.",
  chips:["SN500 analizi","Kaliteler ve kullanım","MOQ ve kapasite","Ambalaj","İhracat belgeleri","Numune iste","Fiyat sorgusu","İletişim"],
  spec:function(g,s){return g+" laboratuvar analizi (geri dönüştürülmüş baz yağ):\n• 100°C'de viskozite: "+s.v+" cSt\n• Viskozite indeksi (VI): "+s.vi+"\n• Parlama noktası: "+s.f+" °C\n• Akma noktası: "+s.p+" °C\n• Renk: "+s.c+"\n• Yoğunluk: "+s.d+" g/cm³\nHer sevkiyatla parti COA'sı verilir."},
- grades:"Dört kalite geri dönüştürülmüş, yeniden rafine baz yağ üretiyoruz:\n• SN150 — "+APP.tr.SN150+"\n• SN180 — "+APP.tr.SN180+"\n• SN350 — "+APP.tr.SN350+"\n• SN500"+APP.tr.SN500+"\nTam analiz için kalite adını yazın, örn. “SN350 analizi”.",
+ grades:"Dört kalite geri dönüştürülmüş, yeniden rafine baz yağ üretiyoruz:\n• SN150 — "+APP.tr.SN150+"\n• SN180 — "+APP.tr.SN180+"\n• SN350 — "+APP.tr.SN350+"\n• SN500 — "+APP.tr.SN500+"\nTam analiz için kalite adını yazın, örn. “SN350 analizi”.",
  app:function(g){return g+", "+APP.tr[g]+" için uygundur. Tam analizini de gönderebilirim — “"+g+" analizi” yazın."},
  pack:"Ambalaj: dökme (bulk), flexitank, 1000 litrelik IBC, 200 litrelik variller ve ISO tank — teslim alma imkanlarınıza uygun.",
  moq:"Aylık üretim kapasitesi 2.000 ton, minimum sipariş 100 tondur. İran ve Orta Doğu'nun çoğu gümrük noktasında dökme tedarik mümkündür.",
@@ -159,7 +159,7 @@ tr:{dir:"ltr",title:"Petro Pars Asistanı",sub:"Otomatik müşteri desteği",ph:
  customs:"Müşterilerimiz için gümrük beyanı ve işlemleri yapılır; İran ve Orta Doğu'nun çoğu gümrüğünde dökme tedarik vardır.",
  recycled:"Ürünümüz geri dönüştürülmüş, yeniden rafine (ikinci rafinasyon) baz yağdır — virgin baz yağ değildir. Laboratuvar analizi ve her sevkiyatta COA ile verilir.",
  loc:"Fabrikamız İran Eshtehard'dadır; İran ve Orta Doğu gümrüklerinin çoğunda dökme tedarik ve dünyaya ihracat yapılır.",
- contact:"Doğrudan iletişim:\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• E-posta: salmansafari1996@gmail.com",
+ contact:"Doğrudan iletişim:\n• Fabrika Müdürü: Mohammad Zare\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• E-posta: salmansafari1996@gmail.com",
  price0:"Nihai fiyatı inceleme sonrası şirket verir. Hızlı sorgu için birkaç kısa soru soracağım. Hangi kalite? (SN150 / SN180 / SN350 / SN500)",
  priceQ:"Ne kadar miktara ihtiyacınız var? (örn. 100 ton)",priceD:"Teslimat yeri neresi? (şehir/ülke veya gümrük)",priceP:"Ambalaj? (dökme, flexitank, IBC, varil, ISO tank)",
  priceDone:function(a){return "Fiyat sorgunuz hazır:\n• Kalite: "+a.grade+"\n• Miktar: "+a.qty+"\n• Varış: "+a.dest+"\n• Ambalaj: "+a.pack+"\nAşağıdan WhatsApp veya Telegram ile doğrudan gönderin; şirket fiyatla cevap verecek."},
@@ -201,7 +201,7 @@ hi:{dir:"ltr",title:"पेट्रो पार्स सहायक",sub:"�
  customs:"हमारे ग्राहकों के लिए सीमा-शुल्क घोषणा और निकासी का कार्य किया जाता है; ईरान और मध्य पूर्व के अधिकांश बिंदुओं पर बल्क आपूर्ति है।",
  recycled:"हमारा उत्पाद पुनर्चक्रित, पुनः-परिष्कृत (दूसरा परिष्करण) बेस ऑयल है — वर्जिन बेस ऑयल नहीं। यह प्रयोगशाला विश्लेषण और हर शिपमेंट के COA के साथ दिया जाता है।",
  loc:"हमारा कारखाना ईरान के एश्तेहार्ड में है; ईरान और मध्य पूर्व के अधिकांश सीमा-शुल्क बिंदुओं पर बल्क आपूर्ति और विश्व भर में निर्यात होता है।",
- contact:"सीधा संपर्क:\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• ईमेल: salmansafari1996@gmail.com",
+ contact:"सीधा संपर्क:\n• फ़ैक्टरी प्रबंधक: Mohammad Zare\n• WhatsApp: +98 902 909 0743\n• Telegram: @EhsanRaptorbot\n• ईमेल: salmansafari1996@gmail.com",
  price0:"अंतिम मूल्य समीक्षा के बाद कंपनी देती है। तेज़ पूछताछ के लिए कुछ छोटे प्रश्न पूछूँगा। कौन-सा ग्रेड? (SN150 / SN180 / SN350 / SN500)",
  priceQ:"आपको कितनी मात्रा चाहिए? (जैसे 100 टन)",priceD:"डिलीवरी गंतव्य कहाँ है? (शहर/देश या सीमा-शुल्क बिंदु)",priceP:"पैकेजिंग? (बल्क, फ्लेक्सीटैंक, IBC, ड्रम, ISO टैंक)",
  priceDone:function(a){return "आपकी मूल्य पूछताछ तैयार है:\n• ग्रेड: "+a.grade+"\n• मात्रा: "+a.qty+"\n• गंतव्य: "+a.dest+"\n• पैकेजिंग: "+a.pack+"\nनीचे WhatsApp या Telegram से सीधे भेजें; कंपनी मूल्य के साथ उत्तर देगी।"},
@@ -269,7 +269,7 @@ function norm(s){return (" "+s.toLowerCase()+" ")
  .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c)})
  .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})
  .replace(/sn\s*-?\s*(150|180|350|500)/g,"sn$1")
- .replace(/[\u200c\u0640]/g," ").replace(/(.)\1{2,}/g,"$1$1")
+ .replace(/[\u200c\u0640]/g," ").replace(/([^\d])\1{2,}/g,"$1$1")
  .replace(/قیمط/g,"قیمت").replace(/انالیز/g,"آنالیز").replace(/مشخصاط/g,"مشخصات")
  .replace(/ویسکوزیتهه/g,"ویسکوزیته").replace(/viscocity/g,"viscosity")
  .replace(/analisys/g,"analysis").replace(/packeging/g,"packaging");}
@@ -293,10 +293,15 @@ var PACKS=[[{fa:"فله",en:"bulk",ar:"سائب",tr:"dökme",hi:"बल्क"},
 [{fa:"بشکه",en:"drums",ar:"برامیل",tr:"varil",hi:"ड्रम"},["بشکه","drum","برامیل","varil","ड्रम","درام"]],
 [{fa:"ایزوتانک",en:"ISO tank",ar:"إيزو تانك",tr:"ISO tank",hi:"ISO टैंक"},["ایزوتانک","ایزو تانک","iso tank","isotank","إیزو"]]];
 var NOTDEST=["چقدر","است","قیمت","نرخ","برای","به","از","تن","tons","ton","فله","bulk","فلکسی","ibc","بشکه","drum","ایزوتانک","نمونه","سمپل","نمونهش","استعلام","میخواهم","می‌خواهم","لطفا","لطفاً","please","price","how","much"];
+function qtyTons(numStr,unit){var n=parseFloat(String(numStr).replace(/[,٬]/g,""));if(!isFinite(n))return NaN;
+ if(/^(kg|کیلوگرم|کیلو)$/i.test(unit))n=n/1000;return n;}
+function qtyOk(numStr,unit){var n=qtyTons(numStr,unit);return isFinite(n)&&n>0&&n<=100000;}
+function qtyStringOk(q){if(!q)return false;var m=String(q).trim().match(/^(-?\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|टन|kg|کیلوگرم|کیلو|t)$/i);
+ return !!m&&qtyOk(m[1],m[2]);}
 function parseDetails(s,lg){
  var out={},x=s.replace(/sn(150|180|350|500)/g," ");
- var q=x.match(/(\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|टन|kg|کیلوگرم|کیلو|t\b)/);
- if(q)out.qty=q[0].trim();
+ var q=x.match(/(-?\d[\d,٬]*(?:\.\d+)?)\s*(تن|tons?|tonnes?|طن|टन|kg|کیلوگرم|کیلو|t\b)/);
+ if(q&&qtyOk(q[1],q[2]))out.qty=q[0].trim();
  for(var i=0;i<PACKS.length;i++){for(var j=0;j<PACKS[i][1].length;j++){
    if(s.indexOf(PACKS[i][1][j])>-1){out.pack=PACKS[i][0][lg]||PACKS[i][0].en;break;}}if(out.pack)break;}
  for(var d=0;d<DESTS.length;d++){if(s.indexOf(DESTS[d])>-1){out.dest=DESTS[d];break;}}
@@ -322,23 +327,25 @@ css.textContent=
 "html[data-theme=dark] #ppChat{background:#12262b;color:#eef6f7}"+
 "#ppChatHead{flex:0 0 auto;background:linear-gradient(135deg,#0e7c86,#0a4d55);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}"+
 "#ppChatHead b{font-size:16px;display:block}#ppChatHead small{opacity:.85;font-size:12px}"+
-"#ppChatClose{margin-inline-start:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}"+
-"#ppMsgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f4f8f8}"+
+"#ppChatClose{margin-inline-start:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:16px}"+
+"#ppMsgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px 14px 14px;scroll-padding-top:18px;display:flex;flex-direction:column;align-content:flex-start;gap:10px;background:#f4f8f8}"+
+".ppLine{display:block;unicode-bidi:plaintext}"+
 "html[data-theme=dark] #ppMsgs{background:#0d1d21}"+
 ".ppMsg{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word}"+
 ".ppLtr{direction:ltr;unicode-bidi:isolate}"+
 ".ppBot{align-self:flex-start;background:#fff;border:1px solid #dde8e8;border-start-start-radius:4px}"+
 "html[data-theme=dark] .ppBot{background:#1a343a;border-color:#27474f}"+
 ".ppUser{align-self:flex-end;background:#0e7c86;color:#fff;border-end-end-radius:4px}"+
-".ppChips{flex:0 0 auto;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;padding:10px 14px;background:#f4f8f8;scrollbar-width:thin}"+
+".ppChips{flex:0 0 auto;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;padding:10px 18px;scroll-padding-inline:18px;-webkit-overflow-scrolling:touch;background:#f4f8f8;scrollbar-width:thin;-webkit-mask-image:linear-gradient(to left,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to left,transparent,#000 14px,#000 calc(100% - 14px),transparent)}"+
 "html[data-theme=dark] .ppChips{background:#0d1d21}"+
-".ppChip{flex:0 0 auto;white-space:nowrap;border:1px solid #0e7c86;color:#0a5a62;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}"+
+".ppChip{flex:0 0 auto;white-space:nowrap;min-height:40px;border:1px solid #0e7c86;color:#0a5a62;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit}"+
 "html[data-theme=dark] .ppChip{background:#1a343a;color:#9fd8de}"+
-".ppLinks{display:flex;gap:8px;flex-wrap:wrap}.ppLinks a{flex:1;text-align:center;padding:10px;border-radius:12px;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px}"+
+".ppLinks{display:flex;gap:8px;flex-wrap:wrap}.ppLinks a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:10px;border-radius:12px;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px}"+
 "#ppForm{flex:0 0 auto;display:flex;gap:8px;padding:10px;border-top:1px solid #dde8e8;background:#fff}"+
 "html[data-theme=dark] #ppForm{background:#12262b;border-color:#27474f}"+
 "#ppInput{flex:1;border:1px solid #c9dcdc;border-radius:999px;padding:10px 14px;font-size:14.5px;font-family:inherit;background:transparent;color:inherit;min-width:0}"+
-"#ppSend{border:0;border-radius:999px;background:#0e7c86;color:#fff;padding:0 18px;font-weight:700;cursor:pointer;font-family:inherit}"+
+"#ppSend{border:0;border-radius:999px;background:#0e7c86;color:#fff;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;font-family:inherit}"+
+"#ppInput{min-height:44px}"+
 ".ppTyping{display:inline-flex;gap:4px}.ppTyping i{width:7px;height:7px;border-radius:50%;background:#0e7c86;animation:ppB 1s infinite}.ppTyping i:nth-child(2){animation-delay:.15s}.ppTyping i:nth-child(3){animation-delay:.3s}"+
 "@keyframes ppB{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}"+
 "@media(max-width:640px){#ppChatBtn{inset-inline-start:12px;width:44px;height:44px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}#ppChatBtn svg{width:24px;height:24px}#ppChat{inset-inline-start:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px))}"+
@@ -346,14 +353,16 @@ css.textContent=
 ".float-btn{width:44px!important;height:44px!important}.float-btn svg{width:24px!important;height:24px!important;margin:0 10px!important}"+
 "body{padding-bottom:132px}}";
 document.head.appendChild(css);
-var lang=(function(){try{var s=localStorage.getItem("petropars-lang");if(L[s])return s;}catch(e){}
- var h=(document.documentElement.lang||"en").slice(0,2);return L[h]?h:"en";})();
+var lang=(function(){try{var q=new URLSearchParams(location.search).get("lang");if(L[q])return q;}catch(e){}
+ var h=(document.documentElement.lang||"").slice(0,2);if(L[h])return h;
+ try{var s=localStorage.getItem("petropars-lang");if(L[s])return s;}catch(e){}
+ return "en";})();
 var btn=document.createElement("button");btn.id="ppChatBtn";btn.type="button";
-btn.setAttribute("aria-label",L[lang].title);
+btn.setAttribute("aria-label",L[lang].title);btn.title=L[lang].title;btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","ppChat");
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg><span class="ppDot"></span>';
-var panel=document.createElement("div");panel.id="ppChat";panel.setAttribute("role","dialog");
+var panel=document.createElement("div");panel.id="ppChat";panel.setAttribute("role","dialog");panel.setAttribute("aria-labelledby","ppTitle");
 panel.innerHTML='<div id="ppChatHead"><div><b id="ppTitle"></b><small id="ppSub"></small></div><button id="ppChatClose" type="button" aria-label="Close">✕</button></div>'+
-'<div id="ppMsgs"></div><div class="ppChips" id="ppChips"></div>'+
+'<div id="ppMsgs" aria-live="polite" aria-atomic="false"></div><div class="ppChips" id="ppChips"></div>'+
 '<form id="ppForm"><input id="ppInput" autocomplete="off"><button id="ppSend" type="submit"></button></form>';
 document.body.appendChild(btn);document.body.appendChild(panel);
 var msgs=panel.querySelector("#ppMsgs"),chips=panel.querySelector("#ppChips"),
@@ -361,8 +370,8 @@ var msgs=panel.querySelector("#ppMsgs"),chips=panel.querySelector("#ppChips"),
 function applyLang(){var t=L[lang];panel.dir=t.dir;
  panel.querySelector("#ppTitle").textContent=t.title;
  panel.querySelector("#ppSub").textContent=t.sub;
- input.placeholder=t.ph;panel.querySelector("#ppSend").textContent=t.send;
- btn.setAttribute("aria-label",t.title);renderChips();}
+ input.placeholder=t.ph;input.setAttribute("aria-label",t.ph);panel.querySelector("#ppSend").textContent=t.send;
+ btn.setAttribute("aria-label",t.title);btn.title=t.title;renderChips();}
 function renderChips(){chips.innerHTML="";L[lang].chips.forEach(function(c){
  var b=document.createElement("button");b.type="button";b.className="ppChip";setRich(b,c);
  b.onclick=function(){ask(c);};chips.appendChild(b);});}
@@ -377,6 +386,8 @@ function setRich(el,text){
    .replace(/(\d+(?:\.\d+)?)\s*°C\s*[-−]/g,"−$1 °C")
    .replace(/°C\s*[-−]\s*(\d+(?:\.\d+)?)/g,"−$1 °C");
  if(L[lang].dir!=="rtl"){el.textContent=text;return;}
+ if(text.indexOf("\n")>-1){el.textContent="";text.split("\n").forEach(function(line){
+   var dv=document.createElement("div");dv.className="ppLine";dv.dir="rtl";setRich(dv,line);el.appendChild(dv);});return;}
  el.textContent="";var last=0,m;LTR_RE.lastIndex=0;
  while((m=LTR_RE.exec(text))!==null){
    if(m.index>last)el.appendChild(document.createTextNode(text.slice(last,m.index)));
@@ -392,8 +403,13 @@ function addLinks(text){var t=L[lang],d=document.createElement("div");
  var p=document.createElement("div");setRich(p,text);d.appendChild(p);
  var row=document.createElement("div");row.className="ppLinks";row.style.marginTop="10px";
  var a=document.createElement("a");a.href=WA+"?text="+encodeURIComponent(text);
- a.style.background="#1faa55";a.textContent=t.wa;
- var b=document.createElement("a");b.href=TG;b.style.background="#229ed9";b.textContent=t.tg;
+ a.style.background="#147a3c";a.textContent=t.wa;
+ var b=document.createElement("a");b.href=TG;b.style.background="#14719e";b.textContent=t.tg;
+ b.addEventListener("click",function(){try{
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(function(){});
+   var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();
+ }catch(e){}});
  row.appendChild(a);row.appendChild(b);d.appendChild(row);
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
 function reply(text,links){var ty=add("","bot");
@@ -593,7 +609,7 @@ function answer(raw){
    return reply(t.spec(g,SPEC[g]));
  return reply(t.unknown,true);}
 function mergeParsed(p){var a=flow.a;
- if(p.qty&&!a.qty)a.qty=p.qty;
+ if(p.qty&&qtyStringOk(p.qty)&&!a.qty)a.qty=p.qty;
  if(p.dest&&!a.dest)a.dest=p.dest;
  if(p.pack&&!a.pack)a.pack=p.pack;}
 function ackLine(){var a=flow.a,parts=[];
@@ -630,10 +646,11 @@ function flowStep(raw,s,g){var t=L[lang],f=flow;
  return nextStep(false);}
 /* ---- Real-AI layer (secure backend) with rule-based fallback ---- */
 var aiHistory=[];
-var AI_ALLOWED=[150,180,350,500,100,6,7.5,115,125,120,130,185,190,200,8,8.5,205,210,8.4,8.9,215,225,-3,3,1.5,2.5,2,0.78,0.88,0.79,0.89,2000,98,902,909,743,1];
+var AI_ALLOWED=[150,180,350,500,100,6,7.5,115,125,120,130,185,190,200,8,8.5,205,210,8.4,8.9,215,225,-3,3,1.5,2.5,2,0.78,0.88,0.79,0.89,2000,98,902,909,743,1,1000,36,2026,2025,24,5,4,14,13];
 var AI_BANNED=[/(\$|€|£|usd|eur|dollar|تومان|ریال|درهم)\s*[\d۰-۹]/i,
  /[\d۰-۹][\d۰-۹,.]*\s*(\$|€|£|usd|eur|dollars?|تومان|ریال|درهم|per ton|per tonne|\/t\b|هر تن)/i,
- /iso\s*\d{4}/i,/(certified|گواهی\s*iso|دارای\s*گواهی)/i,
+ /iso\s*\d{4}/i,/\biso\b[^.\n]{0,40}\b(certification|certified|certificate)\b/i,/\b(certification|certified)\b[^.\n]{0,40}\biso\b/i,/(certified|گواهی\s*iso|دارای\s*گواهی)/i,
+ /\b(payment in advance|advance payment|prepayment|pre-payment|pay in advance|paid in advance)\b/i,
  /(\d+\s*%\s*(advance|prepayment|پیش\s*پرداخت))|(پیش\s*پرداخت\s*\d+)/i,
  /\b(l\/c|letter of credit|اعتبار اسنادی)\b/i,/\bgroup\s*(i|1)\b/i,/(گروه\s*یک|المجموعة\s*الأولى|grup\s*1|समूह\s*1)/];
 function aiSafe(text){
@@ -682,13 +699,19 @@ function ask(text){text=(text||"").trim();if(!text)return;
  aiAnswer(text);}
 panel.querySelector("#ppForm").addEventListener("submit",function(e){
  e.preventDefault();var v=input.value;input.value="";ask(v);});
+function closeChat(){if(!panel.classList.contains("open"))return;
+ panel.classList.remove("open");document.body.classList.remove("ppChatOpen");
+ btn.setAttribute("aria-expanded","false");btn.focus();}
 btn.onclick=function(){var open=panel.classList.toggle("open");
  document.body.classList.toggle("ppChatOpen",open);
+ btn.setAttribute("aria-expanded",open?"true":"false");
  btn.querySelector(".ppDot").style.display="none";
  if(open&&!started){started=true;applyLang();reply(L[lang].greet);}
- if(open)setTimeout(function(){input.focus();},80);};
-panel.querySelector("#ppChatClose").onclick=function(){panel.classList.remove("open");document.body.classList.remove("ppChatOpen");};
+ if(open)setTimeout(function(){input.focus();},80);else btn.focus();};
+panel.querySelector("#ppChatClose").onclick=closeChat;
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){panel.classList.remove("open");document.body.classList.remove("ppChatOpen");}});
+ if(e.key==="Escape")closeChat();});
+try{new MutationObserver(function(){var h=(document.documentElement.lang||"").slice(0,2);
+ if(L[h]&&h!==lang){lang=h;applyLang();}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}catch(e){}
 applyLang();
 })();
